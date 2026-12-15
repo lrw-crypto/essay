@@ -83,7 +83,7 @@ a{color:var(--blue)}
       <ol class="gsteps" id="gPub">
         <li><div><b>登入你自己的 Claude</b><span>在瀏覽器登入 claude.ai，免費版也可以。批改的用量算在你自己的帳號。</span></div></li>
         <li><div><b>貼上學生內容，按「複製批改指令」</b><span>選一節、貼上學生寫的內容後按下按鈕，再到 Claude 開一個新對話，貼上送出。</span></div></li>
-        <li><div><b>把 Claude 的回覆貼回來</b><span>複製 Claude 的整段回覆，貼到右側的框裡，按「顯示批改結果」。</span></div></li>
+        <li><div><b>把 Claude 的回覆貼回來</b><span>按 Claude 回覆中程式碼區塊的複製按鈕，貼到右側的框裡，按「顯示批改結果」。</span></div></li>
       </ol>
       <ol class="gsteps" id="gAI" hidden>
         <li><div><b>已在 claude.ai 開啟</b><span>這個視窗可以直接呼叫你的 Claude。</span></div></li>
@@ -533,8 +533,8 @@ function render(){
     o.innerHTML='<div class="top"><span class="tag">等你貼回 Claude 的回覆</span></div><p class="sum" id="pMsg">批改指令已準備好。</p>'+
       '<ol class="steps"><li><b>貼到你的 Claude</b><span>開啟 <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude 新對話 ↗</a>，貼上批改指令後送出。</span><button class="btn go" id="cpP">複製批改指令</button>'+
       '<details><summary>無法複製時，從這裡手動全選</summary><textarea id="pText" readonly rows="6" aria-label="批改指令"></textarea></details></li>'+
-      '<li><b>複製 Claude 的回覆</b><span>等 Claude 回覆完，按回覆下方的複製按鈕，把整段複製起來。</span></li>'+
-      '<li><b>貼回這裡</b><textarea id="paste" rows="6" placeholder="把 Claude 的回覆整段貼在這裡（以 { 開頭）" aria-label="Claude 的回覆"></textarea><button class="btn go" id="showFb">顯示批改結果</button><span id="pErr" class="perr"></span></li></ol>'+
+      '<li><b>複製 Claude 的回覆</b><span>Claude 會回一個程式碼區塊。等它寫完，按區塊右上角的複製（Copy），或按回覆下方的複製按鈕。</span></li>'+
+      '<li><b>貼回這裡</b><textarea id="paste" rows="6" placeholder="把 Claude 的回覆貼在這裡" aria-label="Claude 的回覆"></textarea><button class="btn go" id="showFb">顯示批改結果</button><span id="pErr" class="perr"></span></li></ol>'+
       '<p class="mut">用量算在你自己的 Claude 帳號。'+(c.fb?'貼回後會取代上一次的批改結果。':'')+'</p>';
     $('#pText').value=c.pending.prompt;
     return;
@@ -616,6 +616,9 @@ function switchTo(id){if(!BY[id]||id===curId&&$('#secName').textContent===BY[id]
 const COMMON='- 六大段落依序為：壹、前言；貳、文獻探討；參、研究方法；肆、研究分析與結果；伍、研究結論與建議；陸、參考文獻。\n- 標題層次依序為：一、→（一）→1、→（1）。\n- 內文引註用「姓名（年代）」或「（姓名，年代）」；三位以上作者只寫第一位加「等」；不使用註一、頁下註。\n- 直接引用要加「」並用粗體，同一處原文不得超過 50 字（不含標點）；改寫（間接引用）不加「」但仍要註明出處。\n- 圖表的編號與標題放在圖表上方靠左；引用的圖表在下方註明資料來源，自製的註明研究者自行繪製。\n- 嚴禁引用論壇、問答或聊天網站；引用維基百科應引其列出的原始文獻。\n- 內文引用的資料都要列入參考文獻，沒有引用的不能列。';
 
 const bench=s=>'\n\n【商業類得獎作品的常見做法】（逐篇分析中學生網站 110 到 115 學年度商業類特優、優等作品共 978 篇的統計。可以拿來和學生比較、指出差距；這些是相關性，不要說成保證得獎，也不要聲稱讀過某一篇作品的全文）\n'+(s.obs||[]).map(x=>'- '+x).join('\n');
+const OUT_DIRECT='只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
+const OUT_PASTE='只輸出一個 JSON 物件，放在一個 ```json 程式碼區塊裡，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
+let OUT=OUT_DIRECT;
 function modeText(){return st.mode==='hint'
     ?'每一處的 revised 欄位不要寫出完整改好的句子，而是寫「改寫提示」：先用一句話說往哪個方向改，再給一個用＿＿＿留空的句型，讓學生自己填寫。'
     :'每一處給 original（照抄學生原文片段）與 revised（修訂後）。revised 只改必要的字句，其餘保留原文。';}
@@ -626,7 +629,7 @@ function buildMulti(s,c){
   if(st.topic)ctx+='商業主題：'+st.topic+'\n';
   return '你是台灣高中職「小論文」的指導老師，專長商業類（行銷、消費者行為、企業經營、會計財務、國際貿易、電子商務、創業）。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」。\n\n學生貼上同一篇小論文的研究目的、研究方法、研究結論與建議。請檢查三者有沒有逐條對上。\n\n【評審向度（每項 1 到 5 分）】\n1. 研究方法能回答每個目的（對應評審要點「研究方法及流程適宜」）\n2. 研究結論逐條呼應目的（對應「研究結論呼應目的／問題」與「研究問題獲得解決」）\n3. 前後用詞與範圍一致（篇名、目的、方法、結論中的研究對象、地區、變項或構面名稱要一致）\n\n【檢查步驟】\n1. 依學生的編號把研究目的逐條拆開，每一條是 rows 的一列，goal 照抄原文。\n2. 從研究方法找出能回答這條目的的內容（問卷構面或題目、訪談問題、文獻、個案資料），method 摘錄原文 40 字以內；methodOk 判定「對上」「部分」「沒有」。只寫方法名稱（例如「問卷調查法」）卻看不出用哪些內容回答這條目的，算「部分」。\n3. 從結論找出回答這條目的的內容，conclusion 摘錄原文 40 字以內；conclusionOk 判定「對上」「部分」「沒有」。有提到但沒有真正回答，或對象、用詞、範圍和目的不一致，算「部分」。\n4. note 用一兩句說這一列的問題和改法；都對上就簡短肯定。\n5. extras 列出方法、結論或建議中沒有對應任何目的的內容（where 填「方法」「結論」或「建議」），並建議刪除或回頭補進研究目的。沒有就給空陣列。\n6. 有篇名時，檢查篇名的關鍵詞和研究對象是否出現在目的裡；有研究建議時，檢查建議是否從結論推出。\n7. 摘錄必須一字不改照抄學生原文；找不到就留空字串，不要自己補寫。'+bench(s)+'\n\n【批改原則】\n1. strengths：先寫做得好的地方，evidence 摘錄原文，並說明為什麼好。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. issues：最多 5 項，依重要性排序，level 只能是「重要」「建議」「格式」其中之一。\n3. revisions：挑 2 到 4 處最需要對齊的句子（目的、方法或結論都可以）。'+modeText()+
   '\n4. 保留高中職學生的語氣：沿用學生原本的用詞、句型與人稱，句子短而清楚，不要改成大學論文或官方腔調。\n5. 絕對不可編造文獻、數據、研究發現或樣本數。結論需要的研究發現，用【請補：說明】讓學生從自己的分析結果填入。\n6. 比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。\n\n【背景資料】\n'+ctx+
-  '\n【研究目的】\n<<<\n'+c.goal.trim()+'\n>>>\n\n【研究方法】\n<<<\n'+c.meth.trim()+'\n>>>\n\n【研究結論與建議】\n<<<\n'+c.conc.trim()+'\n>>>\n\n只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"rows":[{"goal":"目的原文","method":"方法摘錄","methodOk":"對上","conclusion":"結論摘錄","conclusionOk":"部分","note":"說明與改法"}],"extras":[{"where":"結論","text":"原文摘錄","note":"建議"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面三個評審向度，item 用上面的名稱。';
+  '\n【研究目的】\n<<<\n'+c.goal.trim()+'\n>>>\n\n【研究方法】\n<<<\n'+c.meth.trim()+'\n>>>\n\n【研究結論與建議】\n<<<\n'+c.conc.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"rows":[{"goal":"目的原文","method":"方法摘錄","methodOk":"對上","conclusion":"結論摘錄","conclusionOk":"部分","note":"說明與改法"}],"extras":[{"where":"結論","text":"原文摘錄","note":"建議"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面三個評審向度，item 用上面的名稱。';
 }
 
 function buildPrompt(s,c){
@@ -641,13 +644,18 @@ function buildPrompt(s,c){
   '\n\n【全篇共通規則】\n'+COMMON+
   '\n\n【批改原則】\n1. 先寫優點。每個優點都要引用學生原文當證據（evidence 直接摘錄原文片段，40 字以內，一字不改），並說明符合哪個評審向度。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. 再寫問題。指出原文片段、說明為什麼是問題（連到評審向度或格式規定），並給具體可行的改法。依重要性排序，最多 6 項。level 只能是「重要」「建議」「格式」其中之一。\n3. 修訂對照：挑最需要改的 2 到 4 處。'+mode+
   '\n4. 保留高中職學生的語氣：沿用學生原本的用詞、句型與人稱（「我們」「本研究」照原文），句子短而清楚，不要改成大學論文或官方腔調，不要加華麗詞藻。\n5. 絕對不可編造文獻、作者、年份、統計數字、網址或店家資訊。需要學生自己查證補上的，用【請補：說明】標示。\n6. 不要寫出整節的完整範文。比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 如果內容看起來不是這一節（例如貼成別的章節），在 summary 說明，並在 issues 第一項指出。\n8. 使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。\n\n【背景資料】\n'+ctx+model+
-  '\n【學生的「'+s.name+'」】\n<<<\n'+c.txt.trim()+'\n>>>\n\n只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"format":["格式提醒"],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面每一個評審向度，item 用上面的名稱。';
+  '\n【學生的「'+s.name+'」】\n<<<\n'+c.txt.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"format":["格式提醒"],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面每一個評審向度，item 用上面的名稱。';
 }
 
+function fixQuotes(x){return x.replace(/([{\[,]\s*)[“”＂]/g,'$1"').replace(/[“”＂](\s*[:：])/g,'"$1').replace(/([:：]\s*)[“”＂]/g,'$1"').replace(/[“”＂](\s*[,}\]])/g,'"$1').replace(/"\s*：\s*/g,'":');}
 function parseFb(t){
-  let a=t.indexOf('{'),b=t.lastIndexOf('}');
+  const raw=String(t).replace(/```[a-zA-Z]*/g,'');
+  const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
   if(a<0||b<a)throw new Error('nojson');
-  const v=JSON.parse(t.slice(a,b+1));
+  const body=raw.slice(a,b+1),noTrail=x=>x.replace(/,\s*([}\]])/g,'$1');
+  let v=null;
+  for(const f of [x=>x,fixQuotes,x=>fixQuotes(x).replace(/[“”＂]/g,'\\"')]){try{v=JSON.parse(noTrail(f(body)));break;}catch(e){}}
+  if(!v||typeof v!=='object')throw new Error('badjson');
   ['scores','strengths','issues','revisions','format','extras'].forEach(k=>{if(!Array.isArray(v[k]))v[k]=[]});
   return v;
 }
@@ -665,8 +673,8 @@ async function run(){
     c.txt=$('#txt').value;c.ex=$('#ex').value;c.model=$('#model').value;save();
     if(c.txt.replace(/\s/g,'').length<20){status('內容太短了，請貼上至少一段完整的「'+s.name+'」。',true);return;}
   }
-  const mode=st.mode,prompt=s.multi?buildMulti(s,c):buildPrompt(s,c);
-  if(canAI===false){startPaste(curId,prompt,mode,!!s.multi);return;}
+  const mode=st.mode,mk=out=>{OUT=out;const p=s.multi?buildMulti(s,c):buildPrompt(s,c);OUT=OUT_DIRECT;return p;},prompt=mk(OUT_DIRECT),pastePrompt=mk(OUT_PASTE);
+  if(canAI===false){startPaste(curId,pastePrompt,mode,!!s.multi);return;}
   delete c.pending;
   busy=true;reqId=curId;progN=0;ctl=new AbortController();
   $('#go').disabled=true;$('#stop').hidden=false;status('');render();
@@ -688,7 +696,7 @@ async function run(){
   }finally{
     busy=false;reqId=null;ctl=null;load(curId===id);
   }
-  if(paste)startPaste(id,prompt,mode,!!s.multi);
+  if(paste)startPaste(id,pastePrompt,mode,!!s.multi);
 }
 
 function startPaste(id,prompt,mode,multi){
@@ -715,7 +723,7 @@ $('#out').addEventListener('click',e=>{
   const c=sec(curId);
   if(e.target.id==='cpP'&&c.pending){const b=e.target;copyText(c.pending.prompt).then(ok=>{if(ok){b.textContent='已複製';setTimeout(()=>{b.textContent='複製批改指令'},2000);}else{const t=$('#pText');t.closest('details').open=true;t.focus();t.select();b.textContent='請手動複製下方文字';}});return;}
   if(e.target.id==='showFb'&&c.pending){const raw=$('#paste').value.trim();if(!raw){$('#pErr').textContent='請先貼上 Claude 的回覆。';return;}
-    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容，請確認貼上的是 Claude 回覆的整段文字（以 { 開頭、以 } 結尾）。';return;}
+    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容。請按 Claude 回覆中程式碼區塊的複製按鈕，整段貼上；如果 Claude 還沒寫完，請等它寫完再複製。';return;}
     if(c.pending.multi&&!Array.isArray(fb.rows))fb.rows=[];fb.mode=c.pending.mode;c.fb=fb;delete c.pending;save();load();status('批改完成。');return;}
   if(e.target.id!=='cp')return;const fb=sec(curId).fb;if(!fb)return;const b=e.target;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製回饋'},1800)};
