@@ -172,7 +172,7 @@ legend{font-weight:500;padding:0;margin-bottom:6px}
 .wait .bar i{display:block;height:100%;width:30%;background:var(--red);animation:sl 1.4s ease-in-out infinite}
 @keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
 pre{white-space:pre-wrap;font-size:14px}
-.btn.open{display:inline-flex;align-items:center;text-decoration:none;margin:6px 0}
+
 .tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
 .tally div{display:flex;align-items:baseline;gap:8px}
 .tally b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--red)}
@@ -458,7 +458,6 @@ const rich=s=>esc(s).replace(/【請補：([^】]*)】/g,'<span class="fill">請
 let blocked=null;
 let curId='intro',busy=false,reqId=null,ctl=null,sampP=null,progN=0;
 
-const PAGE_URL='https://claude.ai/artifact/GZ7Nc3E6WhJHiB9fEiwCSb';
 async function getSample(){
   for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
   if(!(window.claude&&window.claude.use))return null;
@@ -518,7 +517,7 @@ function render(){
   if(blocked&&blocked.id===curId){
     o.innerHTML=blocked.code==='not_granted'
       ?'<div class="top"><span class="tag">無法批改</span></div><p class="sum">沒有取得使用 Claude 的許可。</p><p>請重新整理頁面後再按一次「請老師批改」，在詢問是否允許這個頁面使用 Claude 時按「允許」。</p>'
-      :'<div class="top"><span class="tag">無法批改</span></div><p class="sum">這個視窗不能直接呼叫 Claude。請在瀏覽器新分頁開啟批改室，再按一次「請老師批改」。</p><p><a class="btn go open" href="'+PAGE_URL+'" target="_blank" rel="noopener">在新分頁開啟小論文批改室 ↗</a></p><p class="mut">開啟前請先登入 claude.ai。第一次批改會詢問是否允許使用 Claude，請按「允許」。如果新分頁沒有出現剛才貼的內容，請重新貼上。</p>';
+      :'<div class="top"><span class="tag">無法批改</span></div><p class="sum">這個視窗不能批改。</p><p>請先登入 claude.ai，再用收到的分享連結在瀏覽器分頁開啟批改室，不要用聊天旁邊的預覽窗。開啟後按「請老師批改」，右側就會出現批改結果；第一次會詢問是否允許使用 Claude，請按「允許」。</p>';
     return;
   }
   const fb=c.fb;
@@ -662,7 +661,7 @@ async function run(){
     if(curId===id)status(r.truncated?'回饋太長被截斷，可以把內容分段再批改。':'批改完成。');
   }catch(e){
     const code=e&&e.code,msg=code==='not_granted'?'需要先允許這個頁面使用 Claude，才能批改。':code==='rate_limited'?'送出太頻繁了，請等一分鐘再試。':code==='unavailable'?'這個檢視無法呼叫 Claude，請在 claude.ai 開啟這個頁面再試。':(e&&e.name==='AbortError')||ctl.signal.aborted?'已停止批改。':'批改沒有完成，請再試一次。';
-    if(code==='unavailable'||code==='not_granted'){blocked={id,code};if(curId===id)status(code==='not_granted'?'沒有取得使用 Claude 的許可。':'這個視窗不能直接呼叫 Claude，請在新分頁開啟批改室。',true);}
+    if(code==='unavailable'||code==='not_granted'){blocked={id,code};if(curId===id)status(code==='not_granted'?'沒有取得使用 Claude 的許可。':'這個視窗不能批改，請用分享連結在瀏覽器分頁開啟。',true);}
     else if(curId===id)status(msg,true);
   }finally{
     busy=false;reqId=null;ctl=null;load(curId===id);
