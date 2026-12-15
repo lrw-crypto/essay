@@ -142,6 +142,14 @@ legend{font-weight:500;padding:0;margin-bottom:6px}
 .wait .bar i{display:block;height:100%;width:30%;background:var(--red);animation:sl 1.4s ease-in-out infinite}
 @keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
 pre{white-space:pre-wrap;font-size:14px}
+.steps{margin:14px 0 0;padding-left:1.4em}
+.steps li{margin:0 0 20px}
+.steps b{display:block;font-size:17px}
+.steps span{display:block;margin:2px 0 8px;color:var(--mut)}
+.steps a{font-weight:700}
+.steps textarea{margin:6px 0 10px;font-size:14px}
+.steps details{margin-top:10px}
+.perr{color:var(--red)!important}
 .tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
 .tally div{display:flex;align-items:baseline;gap:8px}
 .tally b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--red)}
@@ -426,11 +434,14 @@ const rich=s=>esc(s).replace(/【請補：([^】]*)】/g,'<span class="fill">請
 
 let curId='intro',busy=false,reqId=null,ctl=null,sampP=null,progN=0;
 
-function getSample(){
-  if(sampP)return sampP;
-  if(!(window.claude&&window.claude.use))return Promise.resolve(null);
-  sampP=window.claude.use('sample').then(s=>s||null,()=>null);
-  return sampP;
+const PAGE_URL='https://claude.ai/artifact/GZ7Nc3E6WhJHiB9fEiwCSb';
+async function getSample(){
+  for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  if(!(window.claude&&window.claude.use))return null;
+  if(!sampP)sampP=window.claude.use('sample').then(x=>x||null,()=>null);
+  const got=await Promise.race([sampP,new Promise(r=>setTimeout(()=>r(undefined),8000))]);
+  if(got===null)sampP=null;
+  return got||null;
 }
 
 const SUB=/^\s*(?:（[一二三四五六七八九十]+）|\([一二三四五六七八九十0-9]+\)|[0-9０-９]+\s*[、.．])/;
@@ -478,6 +489,16 @@ function render(){
   const s=BY[curId],c=sec(curId),o=$('#out');
   if(busy&&reqId===curId){
     o.innerHTML='<div class="wait"><div class="top"><span class="tag">批改中</span></div><p class="sum">'+(s.multi?'老師正在逐條對照目的、方法和結論…':'老師正在讀「'+esc(s.name)+'」…')+'</p><div class="bar"><i></i></div><p class="mut" id="prog">已寫 '+progN+' 字回饋</p></div>';
+    return;
+  }
+  if(c.pending){
+    o.innerHTML='<div class="top"><span class="tag">手動批改</span></div><p class="sum">這個視窗不能直接呼叫 Claude。用下面任一個方法，一樣拿得到批改示範。</p>'+
+      '<ol class="steps"><li><b>方法一：開完整頁面再按一次</b><span>在新分頁<a href="'+PAGE_URL+'" target="_blank" rel="noopener">開啟小論文批改室 ↗</a>，你貼的內容會留在同一台電腦的瀏覽器裡。第一次批改會詢問是否允許使用 Claude，請按允許。</span></li>'+
+      '<li><b>方法二：複製指令給 Claude</b><span>按下面的按鈕複製批改指令，貼到任何一個 Claude 對話送出。</span><button class="btn go" id="cpP">複製批改指令</button>'+
+      '<details><summary>無法複製時，從這裡手動全選</summary><textarea id="pText" readonly rows="6"></textarea></details></li>'+
+      '<li><b>把 Claude 的回覆貼回來</b><span>Claude 會回一段以 { 開頭的文字，整段貼進來，按「顯示批改結果」。</span><textarea id="paste" rows="6" placeholder="把 Claude 的回覆整段貼在這裡"></textarea><button class="btn go" id="showFb">顯示批改結果</button><span id="pErr" class="perr"></span></li></ol>'+
+      (c.fb?'<p class="mut">上一次的批改結果會在貼回新結果後被取代。</p>':'');
+    $('#pText').value=c.pending.prompt;
     return;
   }
   const fb=c.fb;
@@ -608,11 +629,12 @@ async function run(){
   }
   busy=true;reqId=curId;progN=0;ctl=new AbortController();
   $('#go').disabled=true;$('#stop').hidden=false;status('');render();
-  const id=reqId,mode=st.mode;
+  const id=reqId,mode=st.mode,prompt=s.multi?buildMulti(s,c):buildPrompt(s,c);
+  delete c.pending;
   try{
     const samp=await getSample();
     if(!samp)throw{code:'unavailable'};
-    const r=await samp(s.multi?buildMulti(s,c):buildPrompt(s,c),{signal:ctl.signal,modelTier:'default',onText:({text})=>{
+    const r=await samp(prompt,{signal:ctl.signal,modelTier:'default',onText:({text})=>{
       if(!text||text==='Thinking...')return;progN=text.length;const p=document.getElementById('prog');if(p&&curId===id)p.textContent='已寫 '+progN+' 字回饋';}});
     let fb;
     try{fb=parseFb(r.text||'');if(s.multi&&!Array.isArray(fb.rows))fb.rows=[];}catch(e){fb={raw:r.text||''};}
@@ -620,7 +642,8 @@ async function run(){
     if(curId===id)status(r.truncated?'回饋太長被截斷，可以把內容分段再批改。':'批改完成。');
   }catch(e){
     const code=e&&e.code,msg=code==='not_granted'?'需要先允許這個頁面使用 Claude，才能批改。':code==='rate_limited'?'送出太頻繁了，請等一分鐘再試。':code==='unavailable'?'這個檢視無法呼叫 Claude，請在 claude.ai 開啟這個頁面再試。':(e&&e.name==='AbortError')||ctl.signal.aborted?'已停止批改。':'批改沒有完成，請再試一次。';
-    if(curId===id)status(msg,true);
+    if(code==='unavailable'||code==='not_granted'){sec(id).pending={prompt,mode,multi:!!s.multi};save();if(curId===id)status(code==='not_granted'?'沒有取得使用 Claude 的許可，改用右邊的手動批改。':'這個視窗不能直接呼叫 Claude，改用右邊的手動批改，一樣拿得到批改示範。',true);}
+    else if(curId===id)status(msg,true);
   }finally{
     busy=false;reqId=null;ctl=null;load(curId===id);
   }
@@ -640,6 +663,13 @@ $('#stop').addEventListener('click',()=>{if(ctl)ctl.abort();});
 [['mGoal','goal'],['mMeth','meth'],['mConc','conc']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{sec(curId)[k]=$('#'+id).value;mquick();save();}));
 $('#clr').addEventListener('click',()=>{if(busy&&reqId===curId)return;st.secs[curId]=blank();save();load();$(BY[curId].multi?'#mGoal':'#txt').focus();});
 $('#out').addEventListener('click',e=>{
+  const c=sec(curId);
+  if(e.target.id==='cpP'&&c.pending){const b=e.target,done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製批改指令'},2000)};
+    const manual=()=>{const t=$('#pText');t.closest('details').open=true;t.focus();t.select();let ok=false;try{ok=document.execCommand('copy')}catch(err){}done(ok?'已複製':'請手動複製下方文字');};
+    try{navigator.clipboard.writeText(c.pending.prompt).then(()=>done('已複製，去 Claude 貼上'),manual);}catch(err){manual();}return;}
+  if(e.target.id==='showFb'&&c.pending){const raw=$('#paste').value.trim();if(!raw){$('#pErr').textContent='請先貼上 Claude 的回覆。';return;}
+    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容，請確認貼上的是 Claude 回覆的整段文字（以 { 開頭、以 } 結尾）。';return;}
+    if(c.pending.multi&&!Array.isArray(fb.rows))fb.rows=[];fb.mode=c.pending.mode;c.fb=fb;delete c.pending;save();load();status('批改完成。');return;}
   if(e.target.id!=='cp')return;const fb=sec(curId).fb;if(!fb)return;const b=e.target;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製回饋'},1800)};
   try{navigator.clipboard.writeText(plain(BY[curId],fb)).then(()=>done('已複製'),()=>done('無法複製'));}catch(err){done('無法複製');}
