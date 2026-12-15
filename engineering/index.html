@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小論文批改室（工程技術類）</title>
+<meta name="claude:search" content="高中職工程技術類小論文的批改工具，供老師使用：適合作品設計、原型製作、功能測試與使用者實測類的題目，例如高齡智慧產品、輔具、物聯網裝置。貼上學生內容後複製批改指令到自己的 Claude，再把回覆貼回來顯示批改結果。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，附上 600 篇工程技術類特優、優等作品的統計，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，可把批改結果下載成 PDF 給學生。頁面是藍色主題的稿紙，用來和商業類的紅色版區分。也可稱為小論文審閱、專題寫作批改助手。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131517);--ink:light-dark(#1b1b1d,#ecebe7);--mut:light-dark(#5d6168,#a6aab0);--red:light-dark(#c8102e,#ff7385);--acc:light-dark(#1557b0,#7fb3ff);--go:light-dark(#1557b0,#2f6fd0);--head:light-dark(#1557b0,#0b2a55);--blue:light-dark(#0a7c6b,#6fd6c2);--hl:light-dark(#ffe45c,#5a4b00);--rule:light-dark(#c9dbf3,#26303d);--zone:light-dark(#f0f5fd,#1b1e21);--line:light-dark(#dce2ea,#30343a);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a{color:var(--blue)}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.head{background:var(--head);color:#fff;padding-bottom:0}
+.head .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:clamp(34px,5vw,50px);font-weight:900;line-height:1.05}
+.head p{margin:8px 0 0;max-width:46em;opacity:.95}
+.head a{color:#fff;font-weight:500}
+.tabs{display:flex;gap:4px;margin:22px auto 0;max-width:1240px;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;color:#fff;padding:10px 16px 12px;min-height:46px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:500;opacity:.88;font-size:16px}
+.tabs button b{font-family:var(--serif);margin-right:6px;font-weight:900}
+.tabs button:hover{opacity:1;background:rgba(255,255,255,.12)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs button[aria-selected=true] b{color:var(--acc)}
+.tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hl);margin-left:6px;vertical-align:middle}
+</style>
+<header class="band head">
+  <div class="wrap">
+    <div>
+      <h1>小論文批改室</h1>
+      <p>工程技術類・老師專用｜選一節、貼上學生寫的內容，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題、改法與修訂對照。</p>
+    </div>
+    <p><a href="../">← 回首頁，改選商業類</a><br><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站得獎作品查詢 ↗</a></p>
+  </div>
+  <nav class="tabs scroll" id="tabs" role="tablist" aria-label="小論文六大段落">
+    <button role="tab" data-id="intro"><b>壹</b>前言</button>
+    <button role="tab" data-id="literature"><b>貳</b>文獻探討</button>
+    <button role="tab" data-id="method"><b>參</b>研究方法</button>
+    <button role="tab" data-id="analysis"><b>肆</b>研究分析與結果</button>
+    <button role="tab" data-id="conclusion"><b>伍</b>研究結論與建議</button>
+    <button role="tab" data-id="references"><b>陸</b>參考文獻</button>
+    <button role="tab" data-id="consistency"><b>全</b>全篇一致性檢查</button>
+  </nav>
+</header>
+
+<style>
+.guide{background:var(--zone);border-bottom:1px solid var(--line);padding-block:18px 20px}
+.gh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.gh h2{font-size:clamp(19px,2.2vw,22px);margin-right:auto}
+#ready{font-size:14px;border-radius:999px;padding:2px 12px;border:1.5px solid var(--mut);color:var(--mut);white-space:nowrap}
+#ready.ok{border-color:var(--blue);color:var(--blue)}
+#ready.no{border-color:var(--red);color:var(--red);font-weight:700}
+#gToggle{min-height:40px;padding:6px 14px;font-size:15px}
+.gsteps{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin:14px 0 10px;padding:0;list-style:none;counter-reset:g}
+@media(min-width:860px){.gsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.gsteps li{counter-increment:g;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px}
+.gsteps li::before{content:counter(g);font-family:var(--serif);font-weight:900;font-size:28px;color:var(--acc);line-height:1.05}
+.gsteps b{display:block}
+.gsteps span{display:block;font-size:15px;color:var(--mut)}
+.gnote{font-size:14px;color:var(--mut);margin:0}
+</style>
+<section class="band guide" aria-labelledby="gH">
+  <div class="wrap">
+    <div class="gh"><h2 id="gH">怎麼批改：複製指令給你自己的 Claude</h2><span id="ready">檢查中…</span><button class="btn" id="gToggle" aria-expanded="true" aria-controls="gBody">收起</button></div>
+    <div id="gBody">
+      <ol class="gsteps" id="gPub">
+        <li><div><b>登入你自己的 Claude</b><span>在瀏覽器登入 claude.ai，免費版也可以。批改的用量算在你自己的帳號。</span></div></li>
+        <li><div><b>貼上學生內容，按「複製批改指令」</b><span>選一節、貼上學生寫的內容後按下按鈕，再到 Claude 開一個新對話，貼上送出。</span></div></li>
+        <li><div><b>把 Claude 的回覆貼回來</b><span>按 Claude 回覆中程式碼區塊的複製按鈕，貼到右側的框裡，按「顯示批改結果」。</span></div></li>
+      </ol>
+      <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「下載 PDF」或「複製回饋」轉交。給學生的回饋建議選「只給改寫提示」，因為比賽規定內文不得以 AI 生成。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.work .wrap{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:980px){.work .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(28px,3.6vw,38px)}
+.sec-h h2 span{color:var(--acc);margin-right:8px}
+.rub{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0;list-style:none}
+.rub li{border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 12px;font-size:14px}
+label,.lb{display:block;font-weight:500;margin:16px 0 6px}
+.row{display:grid;gap:0 14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:560px){.row{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+input,select,textarea{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px}
+textarea{resize:vertical;line-height:1.7}
+#txt,.ln{line-height:2em;padding:0 14px;border:2px solid var(--rule);background:var(--bg) linear-gradient(transparent calc(2em - 1px),var(--rule) calc(2em - 1px)) 0 0/100% 2em local}
+#txt{min-height:360px}
+label .mut{font-weight:400;font-size:14px;margin-left:4px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.note .warn{color:var(--red)}
+.samp{display:inline-block;font-size:13px;background:var(--hl);color:var(--ink);padding:0 8px;border-radius:4px;margin-left:8px;font-weight:400}
+details{margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:0 12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+details p{margin:0 0 8px;font-size:14px;color:var(--mut)}
+details textarea{margin-bottom:12px;min-height:120px}
+fieldset{border:0;padding:0;margin:16px 0 0}
+legend{font-weight:500;padding:0;margin-bottom:6px}
+.mode{display:flex;flex-wrap:wrap;gap:8px}
+.mode label{margin:0;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-weight:400;cursor:pointer;flex:1 1 220px}
+.mode label:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mode input{width:auto;min-height:0;accent-color:var(--acc)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{min-height:44px;padding:9px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:700;padding-inline:26px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+#st{font-size:14px;color:var(--mut);margin:10px 0 0;min-height:1.5em}
+#st.err{color:var(--red)}
+</style>
+<style>
+.out{background:var(--zone);border-radius:14px;padding:clamp(18px,2.6vw,30px)}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tag{display:inline-block;font-size:13px;background:var(--hl);color:var(--ink);padding:1px 9px;border-radius:4px}
+.sum{font-family:var(--serif);font-size:clamp(20px,2.4vw,26px);line-height:1.45;margin:10px 0 6px}
+.out h3{font-size:20px;margin:28px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.out h3 small{font-family:inherit;font-weight:400;font-size:14px;color:var(--mut)}
+.out ol,.out ul{margin:0;padding-left:1.4em}
+.out li{margin:0 0 14px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sr:last-child{border-bottom:0}
+.sr .si{font-weight:500}
+.sr p{grid-column:1/-1;margin:0;font-size:15px;color:var(--mut)}
+.cells{display:flex;gap:3px;align-items:center}
+.cells i{width:22px;height:22px;border:1.5px solid var(--acc);display:block}
+.cells i.on{background:var(--acc)}
+.cells b{margin-left:8px;font-family:var(--serif);font-size:20px;color:var(--acc);min-width:1ch}
+.flag{font-style:normal;color:var(--red);font-weight:700;margin-left:6px}
+.pt{font-weight:700}
+.ev{display:block;margin:4px 0;font-size:15px}
+.ev.good{text-decoration:underline 2px var(--blue);text-underline-offset:5px}
+.ev.bad{text-decoration:underline wavy var(--red);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.why{display:block;font-size:15px;color:var(--mut)}
+.good-l li::marker{content:"✓  ";color:var(--blue);font-weight:700}
+.lv{display:inline-block;font-size:13px;border-radius:4px;padding:0 7px;margin-right:6px;font-weight:700;vertical-align:1px}
+.lv.hi{background:var(--red);color:#fff}
+.lv.mid{border:1.5px solid var(--red);color:var(--red)}
+.lv.fmt{border:1.5px solid var(--mut);color:var(--mut)}
+.fix{display:block;margin-top:4px}
+.fix b{color:var(--acc)}
+.ai{font-size:14px;color:var(--mut);margin:0 0 12px}
+.rv{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 18px;padding:14px 0;border-top:1px solid var(--line)}
+@media(min-width:700px){.rv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rv h4{margin:0 0 2px;font-size:13px;font-weight:500;color:var(--mut)}
+.rv .o{white-space:pre-line;color:var(--mut)}
+.rv .n{white-space:pre-line}
+.rv mark{background:var(--hl);color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+.rv .why{grid-column:1/-1}
+.fill{border:1.5px dashed var(--red);color:var(--red);border-radius:4px;padding:0 4px;font-size:.92em;background:var(--bg)}
+.next{margin-top:26px;padding-top:16px;border-top:2px solid var(--acc);font-family:var(--serif);font-size:19px;line-height:1.5}
+.next b{color:var(--acc);margin-right:8px}
+.tb{display:flex;gap:8px;flex-wrap:wrap}
+.pdfbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:22px}
+.pdfbar .mut{font-size:14px}
+.wait .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
+.wait .bar i{display:block;height:100%;width:30%;background:var(--acc);animation:sl 1.4s ease-in-out infinite}
+@keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+pre{white-space:pre-wrap;font-size:14px}
+.steps{margin:14px 0 0;padding-left:1.4em}
+.steps li{margin:0 0 20px}
+.steps b{display:block;font-size:17px}
+.steps span{display:block;margin:2px 0 8px;color:var(--mut)}
+.steps a{font-weight:700}
+.steps textarea{margin:6px 0 10px;font-size:14px}
+.steps details{margin-top:10px}
+.perr{color:var(--red)!important}
+
+.tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
+.tally div{display:flex;align-items:baseline;gap:8px}
+.tally b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--acc)}
+.tally b.all{color:var(--blue)}
+.tally span{font-size:15px;color:var(--mut)}
+.mr{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 16px;padding:14px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.mr{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}}
+.mr h4{margin:0 0 2px;font-size:13px;font-weight:500;color:var(--mut)}
+.mr .g{font-weight:500;white-space:pre-line}
+.mr .c{font-size:15px;white-space:pre-line}
+.mr .c .none{color:var(--mut)}
+.mr .why{grid-column:1/-1}
+.ok{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:0 7px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.ok.y{border:1.5px solid var(--blue);color:var(--blue)}
+.ok.p{border:1.5px solid var(--red);color:var(--red)}
+.ok.n{background:var(--red);color:#fff;border:1.5px solid var(--red)}
+</style>
+<main class="band work">
+  <div class="wrap">
+    <section aria-labelledby="secT">
+      <div class="sec-h"><h2 id="secT"><span id="secNo">壹</span><span id="secName" style="color:inherit;margin:0">前言</span></h2></div>
+      <ul class="rub" id="rub" aria-label="評審向度"></ul>
+      <div class="row">
+        <div><label for="ttl">篇名</label><input id="ttl" placeholder="例如：「按時吃藥不再忘」長輩智慧提醒藥盒之設計與實測" autocomplete="off"></div>
+        <div><label for="tpc">研究類型</label>
+          <select id="tpc">
+            <option value="">未指定</option>
+            <option>作品設計製作型（做出裝置或系統再測試）</option>
+            <option>實驗探討型（比較變因對結果的影響）</option>
+            <option>調查分析型（問卷、案例或文獻分析）</option>
+          </select></div>
+      </div>
+      <div id="single">
+      <label for="txt">學生寫的「<span id="lbName">前言</span>」<span class="samp" id="sampTag" hidden>範例：虛構的學生前言，直接改成你的內容</span></label>
+      <textarea id="txt" spellcheck="false"></textarea>
+      <p class="note" id="quick"></p>
+      <label for="ex" id="exL">補充資料</label>
+      <textarea id="ex" rows="3"></textarea>
+      <details id="mdl">
+        <summary>對照範本（選填）：貼上得獎作品的同一節</summary>
+        <p>到中學生網站查詢工程技術類特優、優等作品，複製同一節貼在這裡。批改只會參考它的結構與寫法，不會要學生照抄。</p>
+        <textarea id="model" aria-label="對照範本"></textarea>
+      </details>
+      </div>
+      <div id="multi" hidden>
+        <label for="mGoal">研究目的<span class="mut">（從前言複製，保留編號）</span></label>
+        <textarea id="mGoal" class="ln" rows="6" placeholder="（一）了解……&#10;（二）探討……&#10;（三）比較……"></textarea>
+        <label for="mMeth">研究方法<span class="mut">（可貼整節，或只貼方法、對象、問卷構面）</span></label>
+        <textarea id="mMeth" class="ln" rows="7" placeholder="一、研究流程……&#10;二、功能測試：每顆按鍵各按 50 次……&#10;三、使用者實測：社區 8 位長輩……"></textarea>
+        <label for="mConc">研究結論與建議</label>
+        <textarea id="mConc" class="ln" rows="7" placeholder="一、研究結論&#10;（一）……&#10;二、研究建議……"></textarea>
+        <p class="note" id="mQuick"></p>
+      </div>
+      <fieldset>
+        <legend>回饋方式</legend>
+        <div class="mode">
+          <label><input type="radio" name="mode" id="mFull" value="full" checked>完整修訂對照（老師示範）</label>
+          <label><input type="radio" name="mode" id="mHint" value="hint">只給改寫提示（學生自己改）</label>
+        </div>
+      </fieldset>
+      <div class="acts">
+        <button class="btn go" id="go">請老師批改</button>
+        <button class="btn" id="stop" hidden>停止</button>
+        <button class="btn" id="clr">清空這一節</button>
+      </div>
+      <p id="st" role="status"></p>
+    </section>
+
+    <section class="out" id="out" aria-live="polite" aria-label="批改回饋"></section>
+  </div>
+</main>
+
+<style>
+.lad{border-top:1px solid var(--line)}
+.lad h2{font-size:clamp(26px,3.4vw,38px)}
+.lad .lead{margin:8px 0 0;max-width:62em}
+.steps3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:24px 0 8px}
+@media(min-width:760px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}}
+.st3{border-radius:12px;padding:14px 16px;background:var(--zone);border:2px solid var(--line);position:relative;overflow:hidden}
+.st3 b{display:block;font-family:var(--serif);font-size:20px}
+.st3 span{font-size:14px;color:var(--mut)}
+@media(min-width:760px){.st3:nth-child(1){min-height:96px}.st3:nth-child(2){min-height:122px}.st3:nth-child(3){min-height:148px}}
+.cols4{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:26px}
+@media(min-width:640px){.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.col4 h3{font-size:19px;margin:0 0 2px}
+.col4 .sub{font-size:14px;color:var(--mut);margin:0 0 6px}
+.it{padding:10px 0;border-bottom:1px solid var(--line)}
+.it p{margin:0;font-size:15px;line-height:1.5}
+.it .num{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:3px}
+.it .num b{font-family:var(--serif);color:var(--acc);font-size:15px;white-space:nowrap}
+.bars2{display:grid;gap:3px;margin-top:5px;position:relative}
+.bars2 u{display:block;height:8px;border-radius:2px;text-decoration:none;background:var(--acc)}
+.bars2 u.g{background:var(--line)}
+.bars2 .avg{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink);opacity:.55}
+.lad .foot{font-size:14px;color:var(--mut);margin:20px 0 0;max-width:72em}
+</style>
+<section class="band lad" aria-labelledby="ladH">
+  <div class="wrap">
+    <h2 id="ladH">想拿優等、特優，作品要具備什麼</h2>
+    <p class="lead mut">依 110 到 115 學年度工程技術類得獎作品整理（特優 161 篇、優等 441 篇，可分析全文 600 篇）。</p>
+    <div class="steps3" aria-label="得獎階梯">
+      <div class="st3"><b>① 優等基本盤</b><span>得獎作品幾乎都有，缺一項就先補</span></div>
+      <div class="st3"><b>② 特優加分</b><span>有做的作品，特優比例較高</span></div>
+      <div class="st3"><b>③ 拉開差距</b><span>多數得獎作品沒做到，做到就突出</span></div>
+    </div>
+    <div class="cols4" id="cols4"></div>
+    <p class="foot">長條代表的意思：① 和 ③ 是得獎作品中做到的比例；② 是有做和沒做的作品中特優所占的比例；「避開地雷」是有這個問題的作品中特優所占的比例，虛線是整體平均 27%。數字由程式辨識全文關鍵詞得出，是概略統計；這是統計整理，不是評分公式。</p>
+  </div>
+</section>
+
+<style>
+.ref{border-top:1px solid var(--line)}
+.ref h2{font-size:clamp(24px,3vw,32px)}
+.ref .lead{margin:8px 0 0;max-width:60em}
+.rg{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin-top:24px}
+@media(min-width:900px){.rg{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.rh{font-size:20px;margin:0 0 6px}
+#obs{margin:0 0 28px;padding:0;list-style:none}
+#obs li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+#obs li::before{content:"";width:10px;height:10px;background:var(--hl);border:1.5px solid var(--ink);margin-top:.55em}
+#tips{margin:0;padding:0;list-style:none;counter-reset:t}
+#tips li{counter-increment:t;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+#tips li::before{content:counter(t);font-family:var(--serif);font-weight:900;font-size:22px;color:var(--acc);line-height:1.3}
+.mines{background:var(--zone);border-radius:14px;padding:clamp(18px,2.4vw,26px)}
+.mines h3{font-size:20px;margin:0 0 4px}
+.mines h4{margin:18px 0 6px;font-size:15px;color:var(--red)}
+.mines ul{margin:0;padding-left:1.2em;font-size:15px}
+.mines li{margin-bottom:6px}
+</style>
+<section class="band ref" aria-labelledby="refH">
+  <div class="wrap">
+    <h2 id="refH">前言：怎麼寫</h2>
+    <p class="lead mut">逐篇分析中學生網站 110 到 115 學年度工程技術類特優、優等作品共 600 篇，並精讀其中約 10 篇（含長者相關題目），再對照評審要點整理。特優、優等作品不能有任何一個評分項目被兩位評審同時給 1 分，所以先補最弱的一項，比把強項寫得更強有用。</p>
+    <div class="rg">
+      <div>
+        <h3 class="rh">全國得獎作品的數據</h3>
+        <ul id="obs"></ul>
+        <h3 class="rh">照著做的寫法</h3>
+        <ol id="tips"></ol>
+      </div>
+      <aside class="mines" aria-label="格式地雷">
+        <h3>全篇格式地雷</h3>
+        <h4>直接淘汰</h4>
+        <ul>
+          <li>不是六大段落，或段落順序錯誤</li>
+          <li>篇幅少於 4 頁或超過 10 頁（含附錄）</li>
+          <li>參考文獻少於 3 篇，或全部是網路資源</li>
+          <li>報名篇名和頁首篇名不一致；全篇沒有頁首；上傳檔含封面頁</li>
+          <li>內文或附錄出現可辨識作者身分的資料（學校名稱除外）</li>
+          <li>作品已在校外出版、發表或得獎</li>
+        </ul>
+        <h4>每類扣 1 分</h4>
+        <ul>
+          <li>版面不符：新細明體 12 級、單行間距、邊界各 2 公分、頁首篇名與頁尾頁碼 10 級置中</li>
+          <li>引註或參考文獻格式錯誤</li>
+          <li>同一處直接引用超過 50 字（不含標點）</li>
+          <li>段落標題寫錯</li>
+        </ul>
+        <h4>扣 4 分</h4>
+        <ul>
+          <li>內文有引用卻沒列入參考文獻，或列了卻沒在內文引用</li>
+          <li>引用來源標示錯誤或不存在</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--zone);font-size:14px;color:var(--mut)}
+footer h2{font-size:17px;color:var(--ink);margin-bottom:8px}
+footer ul{margin:0 0 12px;padding-left:1.2em}
+footer li{margin-bottom:4px}
+footer p{margin:0;max-width:70em}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <h2>依據</h2>
+    <ul>
+      <li><a href="https://www.hs.ntnu.edu.tw/static/webroot/G162269158722735/application/NN176904473304626.pdf" target="_blank" rel="noopener">全國高級中等學校小論文寫作比賽格式說明暨評審要點（114 學年度修正）</a></li>
+      <li><a href="https://www.hs.ntnu.edu.tw/static/webroot/G162269158722735/application/NN170717733058793.pdf" target="_blank" rel="noopener">全國高級中等學校小論文寫作比賽引註及參考文獻格式範例</a></li>
+      <li><a href="https://www.pshs.ntct.edu.tw/ischool/rfile/9f08f48c10c49855e4ed7eefa2d5d0f5" target="_blank" rel="noopener">115 學年度全國高級中等學校小論文寫作比賽實施計畫</a></li>
+      <li><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站小論文得獎作品：工程技術類 1101015 到 1151015 共 11 梯次，特優 161 篇、優等 441 篇（2026 年 12 月 15 日查詢）</a></li>
+    </ul>
+    <p>115 學年度實施計畫規定，文章內容（含摘要、改寫、圖表）不得以任何 AI 工具生成。本頁的修訂對照是老師示範改法，學生理解後要用自己的話重寫。每屆規定可能微調，投稿前請以中學生網站公告為準。草稿只存在這台裝置的瀏覽器。</p>
+  </div>
+</footer>
+
+<script>
+{
+const S=[
+ {id:'intro',no:'壹',name:'前言',items:['研究背景／動機','研究目的／問題'],
+  ph:'貼上「壹、前言」，例如：\n一、研究背景\n……\n二、研究動機\n……\n三、研究目的\n（一）……',
+  exL:'預計的作品、測試方式與對象（選填）',exP:'例如：做一台長輩用的提醒藥盒原型，先做功能測試，再請社區 8 位長輩試用',
+  chk:'- 研究背景／動機：是否從具體的使用情境或痛點切入（看到誰、在什麼情況下、遇到什麼困難），並有可查證的數據或文獻（附引註）支持；是否說明現有做法或市售產品哪裡不足，所以需要這個作品或改良（研究缺口）；是否由大背景收斂到本研究的使用者與情境，而不是「科技越來越進步」這類空話。\n- 研究目的／問題：是否以動詞開頭（設計、製作、測試、比較、改良、評估），具體到可以用測試或實測回答；工程類常見的目的順序是「設計與製作 → 功能或性能測試 → 使用者實測 → 依結果改良或提出建議」；目的中的指標是否量得到（例如判定準確率、反應時間、首次操作成功率、耗電），而不是「讓長輩更健康」這類研究回答不了的目標；是否與篇名一致。\n- 先判斷研究類型：作品設計製作型（做出裝置或系統）、實驗探討型（比較變因對結果的影響）或調查分析型，再依類型檢查目的是否合適。作品型的目的不要只是功能清單（例如「語音控制」「智慧導航」），要包含「測試或驗證」這一步。\n- 研究範圍：是否說清楚作品目前在哪個階段（概念、原型、改良版），以及本研究不評估什麼（例如未測健康或長期效果），避免結論過度推論。\n- 若研究方法、研究流程寫在前言，提醒移到「參、研究方法」（現行為六大段落格式）。',
+  obs:["動機有引註（作者，年代）的作品 33% 拿特優，沒有的 25%；動機裡放數據本身不會加分（23% 對 27%），重點是有出處。", "研究目的 4 點以上的作品 31% 拿特優，2 點以下只有 21%；得獎作品平均約 3 點，約 3 成只寫 2 點以下。", "精讀特優作品的動機多半是：生活中具體的困擾 → 現有工具或產品哪裡不夠 → 本作品要解決什麼。", "長者相關的得獎作品（拐杖、居家監測、門鎖、病床照護等）約 8 篇，只有 1 篇特優（拐彎貘腳），它先用問卷了解長者為什麼不用拐杖，再依結果設計。"],
+  tips:['開頭寫一個真實觀察到的使用情境：誰、在哪裡、遇到什麼困難，再補一個可查證的數據並加上（作者，年代）。','說明現有做法或市售產品哪裡不足，這就是你做這個作品的理由（研究缺口）。','研究目的用動詞開頭：設計與製作、測試功能、請使用者實測、比較改良前後、提出建議。每一點都要量得到。','把目的裡的指標先想好：準確率、反應時間、首次操作成功率、完成率、使用者回饋，後面方法和結果都會用到。','加一段研究範圍：作品目前在原型階段，本研究測什麼、不測什麼（例如不評估健康效果）。','作品的詳細規格和研究流程放到「參、研究方法」，前言只放背景、動機和目的。']},
+ {id:'literature',no:'貳',name:'文獻探討',items:['引用文獻與研究問題相關','敘述客觀且有系統','相關概念正確'],
+  ph:'貼上「貳、文獻探討」，例如：\n一、高齡者的視覺與操作特性\n……（作者，年代）\n二、……',
+  exL:'研究目的（選填）',exP:'貼上研究目的，老師會檢查文獻有沒有對準目的',
+  chk:'- 引用文獻與研究問題相關：每一段是否服務研究目的；工程類常見三個面向：(1) 使用者的需求或特性（例如高齡者的視覺、聽覺、手部動作、數位使用經驗）；(2) 作品用到的技術或原理（感測器、微控制器、材料、通訊方式等）；(3) 相關研究或市售產品的做法與不足。不要寫成產品型錄、元件規格表或百科式剪貼。\n- 敘述客觀且有系統：是否依概念分節，整合兩位以上作者的觀點並寫出「綜合上述」的整理；最後是否連回本研究，說明文獻如何決定設計規格、測試指標或改良方向（例如「依據某某（年代），按鍵直徑設為……」）。\n- 相關概念正確：技術名詞、原理與單位是否用對（例如電壓與電流、感測器種類與用途、取樣與判定方式、準確率與成功率的定義）；人因或高齡相關概念是否有出處，不憑印象下結論。\n- 每段是否有引註；直接引用是否超過 50 字、是否加「」與粗體；是否引用論壇、問答、聊天網站或維基百科條目文字；是否大段照抄廠商網頁或元件說明書。',
+  obs:["文獻探討有 6 處以上引註的作品 32% 拿特優，2 處以下只有 21%；約 3 成得獎作品的文獻引註不到 3 處。", "特優作品的文獻常分三塊：原理（機構、電路、感測原理）、元件或技術介紹、相關產品或專利比較。", "只列市售產品比較的作品，特優比例反而較低（23% 對 29%）；比較要連到「所以我們的設計改了哪裡」。", "參考文獻有碩博士論文的作品 36% 拿特優，沒有的 24%；用專利檢索比較的約 6%，是少見的加分做法。"],
+  tips:['依三個面向分節：使用者的需求或特性、作品用到的技術或原理、相關研究或市售產品的做法與不足。','每一段都要有（作者，年代）；同一個概念最好整合兩位以上作者，再用「綜合上述」寫出你自己的整理。','技術名詞、原理和單位要用對；不要把元件說明書整段搬進來。','每一節最後一句連回本研究：這篇文獻讓你決定了哪個設計（尺寸、顏色、提示方式）或哪個測試指標。','直接引用不超過 50 字，要加「」和粗體；改寫別人的話也要註明出處。','不引用論壇、問答或聊天網站；用到維基百科，改引它列出的原始資料。']},
+ {id:'method',no:'參',name:'研究方法',items:['研究架構／概念陳述清晰','研究方法及流程適宜'],
+  ph:'貼上「參、研究方法」，例如：\n一、研究流程\n二、作品設計與製作\n三、功能測試\n四、使用者實測',
+  exL:'研究目的（選填）',exP:'貼上研究目的，檢查每個目的是不是都有方法回答',
+  chk:'- 研究架構／流程：是否交代「需求分析 → 設計 → 製作 → 測試 → 改良」的流程，最好有研究流程圖（圖的編號與標題放在上方靠左，並註明研究者自行繪製）。\n- 研究類型對應的寫法：作品型要有設計構想、設計圖（CAD 或手繪）、材料與器材表、製作或加工過程；實驗探討型要有研究假設、變因（操縱、控制、應變）、器材與精度、實驗步驟與重複次數。\n- 作品設計與製作：是否說明設計規格與理由（為什麼選這個尺寸、材料、元件、顏色或提示方式，最好連回文獻或使用者需求）；是否有系統方塊圖、電路圖、程式流程圖或實體照片；是否交代主要元件、材料與製作方式，讓別人能大致重做；必要時寫成本。\n- 功能或性能測試：是否說明測什麼、怎麼測、測幾次、用什麼工具量、成功或失敗的判定標準；是否控制條件（同一環境、同一設定），比較時只改變一個因素（操縱變因、控制變因、應變變因）。\n- 使用者實測：是否交代對象（人數、年齡範圍、招募方式與地點）、測試流程與時間、協助方式（何時提示、提示了什麼要另外記錄）、記錄方式（觀察表、計時、訪談大綱）；比較改良前後時是否處理順序影響（例如一半先用舊版、一半先用新版）；是否取得受測者或家屬同意、個人資料是否匿名（以代碼稱呼）。\n- 每一個研究目的是否都有對應的方法與指標；是否交代研究範圍與限制。\n- 只寫「實驗法：利用實驗驗證」這類一句話定義的，要指出不足。',
+  obs:["約 65% 有研究流程圖，有畫的特優比例 29%，沒有的 23%。", "作品製作型約占 8 成，特優比例 25%；有研究假設或變因設計的實驗探討型約 15%，特優比例 36%。", "作品型常見內容：設計圖（約 45% 用 Inventor、SolidWorks、Tinkercad 等）、加工或 3D 列印（約 45%）、電路或程式（約 3 到 4 成）、材料與器材表（約 3 成）。", "做問卷的作品約 1 成，請使用者實際試用的不到 1 成；有問卷的特優比例 31%。"],
+  tips:['先畫研究流程圖：需求分析 → 設計 → 製作 → 測試 → 改良，編號和標題放在圖的上方靠左。','設計規格要寫理由：為什麼這個尺寸、這個顏色、這種提示，最好連回文獻或使用者需求。','附上系統方塊圖或電路圖、程式流程圖和實體照片，並用表格列出材料與器材（名稱、規格、數量）。','實驗探討型：寫出研究假設，並列出操縱變因、控制變因和應變變因。','功能測試寫清楚：測什麼、測幾次、用什麼量、怎樣算成功；比較時只改變一個因素。','使用者實測寫清楚：幾位、什麼對象、在哪裡、流程多久、誰在旁邊協助、怎麼記錄；受測者以代碼稱呼，並取得同意。','逐條檢查：每一個研究目的都要有對應的方法和指標。']},
+ {id:'analysis',no:'肆',name:'研究分析與結果',items:['研究分析完整具邏輯性','研究結果闡釋合宜','圖表表述正確'],
+  ph:'貼上「肆、研究分析與結果」。圖表請用文字描述或貼上表格內容，例如：\n表1 按鍵判定測試結果（每色 50 次）\n紅 50/50（100%）……',
+  exL:'研究目的與研究方法摘要（選填）',exP:'例如：目的一測判定準確率，每色按 50 次；目的二請社區 8 位長輩試玩',
+  chk:'- 分析完整具邏輯性：是否依研究目的分節，每節回答一個目的；推論是否有根據，有無過度推論（小樣本、單一場域不能推論到所有長輩；原型測試不能說成健康或臨床效果；通關或完成不等於能獨立操作）。\n- 結果闡釋合宜：圖表後是否有文字解讀「代表什麼」，而不只是重念數字；測試失敗或異常是否說明可能原因與處理方式；是否與文獻、設計目標或市售產品比較；使用者回饋是否歸納成重點，而不是逐字稿；改良前後比較是否說清楚差異與可能原因。\n- 圖表表述正確：圖表是否有編號與標題（放在上方靠左）、是否註明來源；數據是否有單位、次數或樣本數（n）；百分比與平均計算是否合理；圖表類型是否合適（比較用長條圖、變化用折線圖）；照片是否清楚並說明看什麼。\n- 設計歷程：若有第一代、第二代，是否說明每一代因為哪個測試結果或問題而改，而不只是列出版本照片。\n- 程式與電路：程式碼截圖或電路圖是否有文字說明它做什麼，而不是整段貼上；重點是說明判斷邏輯與參數怎麼決定。\n- 學生的數字若有明顯計算錯誤要指出，但不要自己創造新數據。',
+  obs:["有測試或實驗的作品 29% 拿特優；只展示成品功能、沒有任何測試的 21%。", "測試結果有量化數據（秒、公分、次數、百分比等）的作品 32% 拿特優；寫出準確率、成功率或誤差的也是 32%。", "重複測試再取平均或算標準差的只有約 8%，特優比例 35%，是拉開差距的做法。", "約 3 成作品寫出設計歷程（第一代、第二代），特優和優等比例一樣；只列版本不夠，要說明每一代因為哪個測試結果而改。", "精讀的長者相關作品多在模型屋或模擬情境測試，很少請長者本人試用。"],
+  tips:['依研究目的分節，每節開頭先說這一節要回答哪一個目的。','每張圖表都有編號和標題（上方靠左），數據要有單位和次數或人數（n=）。','圖表後寫「代表什麼」：達到設計目標了嗎？和文獻或市售產品比起來如何？','同一個測試重複幾次，再寫平均值或成功率；得獎作品只有約 8% 做到，做到就拉開差距。','寫設計歷程時，每一代都說明：上一代測出什麼問題、這一代改了什麼、改完測得怎樣。','失敗或異常也要寫：發生幾次、可能原因、怎麼改。這正是工程研究的價值。','程式碼不要整頁截圖，挑關鍵片段，旁邊寫它在判斷什麼。','使用者回饋歸納成幾個重點，每個重點附一兩句代表性的原話（以代碼標示，例如長輩A）。','樣本少就照實寫，結論只說「在本次測試中」，不要推論到所有人或健康效果。']},
+ {id:'conclusion',no:'伍',name:'研究結論與建議',items:['研究結論呼應目的／問題','研究問題獲得解決','研究建議合宜'],
+  ph:'貼上「伍、研究結論與建議」，例如：\n一、研究結論\n（一）……\n二、研究建議\n（一）作品改良方向……',
+  exL:'研究目的（建議填寫）',exP:'貼上研究目的，檢查結論是不是逐條呼應',
+  chk:'- 結論呼應目的／問題：結論是否逐條對應研究目的（目的一 → 結論一）；若學生有提供研究目的，逐條比對並指出漏掉或多出的。\n- 研究問題獲得解決：每個目的是否都有明確答案，最好帶出關鍵數據（例如準確率、首次成功人數）；結論是否來自分析結果，而不是放新資料、新文獻或心得感想（例如「我們學到團隊合作」）；是否誇大作品效果。\n- 研究建議合宜：建議是否從結果推出、具體可行；工程類常見三種建議：下一版作品的改良方向、應用場域與推廣方式（例如社區據點、家庭、照護機構，必要時談成本與量產可能）、後續研究方向；是否交代研究限制（樣本少、單一場域、原型階段、測試時間短）。',
+  obs:["95% 的得獎作品寫了未來改良或建議，是基本要求。", "寫研究限制的只有約 14%，特優比例 31%，高於平均 27%。", "約 16% 的作品在結論寫心得（學到很多、團隊合作），評審要點不看這些，不如拿來寫測試結果。", "精讀的特優作品常把結論逐條對應研究目的，並寫出成品實際做到什麼、還做不到什麼。"],
+  tips:['結論逐條對應研究目的：目的一 → 結論一，一條都不要漏。','把結論小標寫成一句發現，並帶出關鍵數據，例如「加深色圈後，長輩首次按對黃鍵的人數由 3 位增為 7 位」。','結論只寫研究發現，不放新資料、不再引新文獻，也不寫心得（學到很多、團隊合作）。','建議分三類寫：下一版作品怎麼改、可以用在哪裡和怎麼推廣、後續研究可以做什麼。','交代研究限制：樣本人數、測試場域、原型階段、測試時間；得獎作品只有約 14% 寫，寫了就突出。','不要把作品效果說得比測試結果更大。']},
+ {id:'references',no:'陸',name:'參考文獻',items:['正確引註並詳列參考文獻','符合主辦單位所訂格式'],
+  ph:'貼上「陸、參考文獻」，一行一筆，例如：\n王小明（2023）。高齡者產品設計。○○出版社。',
+  exL:'內文中的引註（選填）',exP:'貼上內文出現的引註，例如（王小明，2023）、林○○（2021），檢查兩邊對不對得上',
+  chk:'- 篇數至少 3 篇，且不能全部是網路資源（鼓勵圖書、期刊、學位論文；工程類可引用元件技術手冊、專利或標準，但不能只有這些）。\n- 每筆格式依格式範例：書籍「作者（年）。書名。出版者。」；期刊「作者（年）。篇名。期刊名，卷（期），頁碼。」；報紙「作者（年月日）。篇名。報紙名，版次。」；學位論文「作者（年）。篇名。研究所名：碩（博）士論文。」；網路「作者或網站名稱（登載年月日）。文章名稱。網址。」，沒有日期寫「（無日期）」並寫「擷取日期，取自網址」。英文文獻依 APA 精神（Author, A. A. (Year). Title. Journal, Volume(Issue), pages.）。中文用全形標點。\n- 是否有論壇、問答、聊天網站、維基百科條目或 AI 生成內容等不宜引用的來源；是否只列了販售頁面或影片。\n- 若學生提供內文引註，逐一比對：內文有引用卻沒列入、列入卻沒在內文引用（這兩種會被扣 4 分）、作者或年代不一致。\n- 你無法上網查證，不可斷定某筆來源存在或不存在，只能提醒學生自行確認。\n- 訪談資料只在內文引註，不需列入參考文獻。\n- 修訂對照直接示範正確格式（只調整格式與標點，不可更改或補造作者、年代、書名等內容；缺的資訊用【請補：…】）。',
+  obs:["每篇平均約 8 筆（中位數 7.5 筆），特優和優等差不多。", "約 2/3 引用書籍，多為機件原理、Arduino 等教科書；有期刊或學報的約 4 成。", "有碩博士論文的作品 36% 拿特優，沒有的 24%。", "約 1 成引用 YouTube 影片、約 9% 引用維基百科；依規定維基百科要改引它列出的原始資料。"],
+  tips:['至少 3 篇，而且不能全部是網路資源；得獎作品平均約 8 筆，最好混入書籍、期刊或碩博士論文。','元件技術手冊、專利或標準可以引用，但不能只靠這些，也不要只列販售頁面或影片。','內文有引用的才列，列了的內文一定要出現；兩邊對不上會被扣 4 分。','書籍：作者（年）。書名。出版者。期刊：作者（年）。篇名。期刊名，卷（期），頁碼。','網路：作者或網站名稱（登載年月日）。文章名稱。網址。沒有日期寫（無日期），並寫擷取日期。','訪談只在內文引註，不必列入參考文獻。']},
+ {id:'consistency',no:'全',name:'全篇一致性檢查',multi:true,items:['研究方法能回答每個目的','研究結論逐條呼應目的','前後用詞與範圍一致'],
+  refT:'全篇一致性：讓目的、方法、結論對上',
+  obs:["研究目的 4 點以上的作品 31% 拿特優，2 點以下只有 21%。", "精讀發現：作品型常把目的寫成功能清單（例如「語音控制」「智慧導航」），結論再寫一次「已完成」，中間缺少測試證據。", "有測試且有量化數據的作品 34% 拿特優；目的、測試、結論三者對上，才看得出作品真的做到。"],
+  tips:['先把研究目的編號，全篇沿用同一組編號，不要中途改寫或增減。','研究方法逐條對應：目的一用哪一個測試回答、測什麼指標、怎麼判定。','研究分析與結果依目的分節，節名直接用目的裡的關鍵詞，評審一眼就能對上。','目的有幾點，結論至少就有幾點，順序也相同；每條結論開頭可以先點出它回答哪個目的。','用詞前後一致：作品名稱、功能、指標（例如「首次按對率」）全篇用同一個說法。','方法或結論裡多出來、沒有對應任何目的的內容，不是刪掉，就是回頭補進研究目的。','建議要從結論推出來，每一條建議都找得到它根據的是哪一條結論。']}
+];
+const BY={};S.forEach(s=>BY[s.id]=s);
+
+const SAMPLE_TXT='一、研究動機\n現在科技越來越進步，人口老化也越來越嚴重。我們發現阿公常常忘記吃藥，家人每天都要打電話提醒他。所以我們想做一個智慧藥盒，用Arduino和蜂鳴器，時間到了就會響，讓長輩不會再忘記吃藥，也可以讓長輩更健康。\n\n二、研究目的\n（一）製作智慧藥盒。\n（二）讓長輩不會忘記吃藥。\n（三）讓長輩更健康。\n\n三、研究方法\n本研究使用文獻分析法和實驗法。';
+const SAMPLE_FB={sample:true,mode:'full',
+ summary:'從家人的真實困擾出發，方向對了；但動機缺少資料和現有做法的比較，目的有兩點研究回答不了。',
+ scores:[{item:'研究背景／動機',score:3,reason:'有具體的家庭觀察，但「人口老化越來越嚴重」沒有數據或出處，也沒說市售提醒工具哪裡不夠。'},{item:'研究目的／問題',score:2,reason:'只有「製作」是能完成的目的；「不會忘記吃藥」「更健康」研究量不到，結論無法對應。'}],
+ strengths:[{point:'從真實的使用情境切入',evidence:'阿公常常忘記吃藥，家人每天都要打電話提醒他',why:'說出了誰、遇到什麼困難，比「科技進步」有說服力，也點出作品的使用者是長輩和家人，符合「清楚描述研究動機」。'},{point:'作品構想清楚',evidence:'用Arduino和蜂鳴器，時間到了就會響',why:'讀者一看就知道作品做什麼，後面的研究方法可以接著寫設計與測試。'}],
+ issues:[{level:'重要',title:'動機缺少資料，也沒比較現有做法',evidence:'現在科技越來越進步，人口老化也越來越嚴重',problem:'評審會問：老化多嚴重？長輩忘記吃藥有多常見？手機鬧鐘、市售藥盒為什麼不夠用？沒有回答就看不出這個作品的必要性。',fix:'補一筆可查證的數據，寫成「根據某某（年代）……」；再說明現有提醒方式對阿公不好用的地方（例如手機字太小、鬧鐘按掉就忘），這就是你的研究缺口。'},{level:'重要',title:'目的（二）（三）研究量不到',evidence:'讓長輩更健康',problem:'「更健康」需要長期追蹤和醫療指標，小論文的原型測試做不到；「不會忘記吃藥」也沒有說怎麼量，結論無法逐條回答，不符合「清楚具體」。',fix:'改成測得到的目的：設計與製作、功能測試（提醒準時嗎）、請長輩實測（聽得到、看得懂、會操作嗎），最後依結果提出改良建議。'},{level:'格式',title:'研究方法放在前言',evidence:'本研究使用文獻分析法和實驗法',problem:'現行格式是六大段落，研究方法要獨立寫在「參、研究方法」，前言只放背景／動機和目的／問題。',fix:'把這段移到第參章，並補上作品設計、測試次數、實測對象與流程。'},{level:'建議',title:'缺少研究範圍',evidence:'',problem:'讀者不知道這次只做到原型和短期試用，容易期待你證明健康效果。',fix:'加一段研究範圍：本研究完成原型並做功能測試與短期試用，不評估長期服藥情形或健康效果。'}],
+ revisions:[{original:'現在科技越來越進步，人口老化也越來越嚴重。',revised:'根據【請補：資料來源（作者或機關，年代）】，臺灣 65 歲以上人口比率已達【請補：數字】，許多長輩每天需要按時服藥。',note:'把「越來越嚴重」換成可查證的數據，並直接連到「按時服藥」這個主題。'},{original:'所以我們想做一個智慧藥盒，用Arduino和蜂鳴器，時間到了就會響，讓長輩不會再忘記吃藥，也可以讓長輩更健康。',revised:'阿公試過手機鬧鐘，但常常按掉後就忘了。所以我們想做一個智慧藥盒，時間到了會亮燈又發出聲音，直到打開藥格才停止，並想知道長輩實際使用時聽不聽得到、看不看得懂、會不會操作。',note:'保留「阿公」的真實情境，補上現有做法的不足，並把「更健康」改成研究真正能回答的問題。'},{original:'（一）製作智慧藥盒。\n（二）讓長輩不會忘記吃藥。\n（三）讓長輩更健康。',revised:'（一）設計並製作具聲光提醒功能的長輩智慧藥盒。\n（二）測試藥盒提醒的準時性與開蓋偵測的準確率。\n（三）邀請長輩實際試用，了解提醒的辨識情形與操作困難。\n（四）依測試與試用結果，提出藥盒的改良方向。',note:'每一點都用動詞開頭、都能用測試或試用回答，結論可以逐條對應。'}],
+ format:['標題層次「一、」「（一）」用得正確，繼續保持。','動機裡的數據都要加上（作者，年代），並列入參考文獻。','「三、研究方法」整段移到「參、研究方法」。'],
+ next:'先把研究目的定下來（4 點左右），並想好每一點要量什麼，之後的測試設計和結論都會跟著它走。'};
+
+const KEY='xlw-shs-eng-v1';
+let st={title:'',topic:'',mode:'full',secs:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')st=Object.assign(st,v);}catch(e){}
+if(!st.secs||typeof st.secs!=='object')st.secs={};
+if(!st.secs.intro)st.secs.intro={txt:SAMPLE_TXT,ex:'',model:'',fb:SAMPLE_FB};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function blank(){return {txt:'',ex:'',model:'',goal:'',meth:'',conc:'',fb:null}}
+function sec(id){if(!st.secs[id])st.secs[id]=blank();return st.secs[id];}
+
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/【請補：([^】]*)】/g,'<span class="fill">請補：$1</span>');
+
+let canAI=null;
+const goLabel=s=>canAI===false?'複製批改指令':(s.multi?'檢查一致性':'請老師批改');
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){}try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
+let curId='intro',busy=false,reqId=null,ctl=null,sampP=null,progN=0;
+
+async function getSample(){
+  for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  if(!(window.claude&&window.claude.use))return null;
+  if(!sampP)sampP=window.claude.use('sample').then(x=>x||null,()=>null);
+  const got=await Promise.race([sampP,new Promise(r=>setTimeout(()=>r(undefined),8000))]);
+  if(got===null)sampP=null;
+  return got||null;
+}
+
+const SUB=/^\s*(?:（[一二三四五六七八九十]+）|\([一二三四五六七八九十0-9]+\)|[0-9０-９]+\s*[、.．])/;
+const TOP=/^\s*[一二三四五六七八九十]+、/;
+function nItems(t){const L=t.split('\n');const a=L.filter(l=>SUB.test(l)).length;return a||L.filter(l=>TOP.test(l)).length}
+function concPart(t){const m=t.search(/^\s*[一二三四五六七八九十]+、[^\n]*建議/m);return m>0?t.slice(0,m):t}
+function mquick(){
+  const g=$('#mGoal').value,c=$('#mConc').value,ng=nItems(g),nc=nItems(concPart(c)),out=[];
+  if(g.trim())out.push('<span>研究目的 '+ng+' 點</span>');
+  if(c.trim())out.push('<span>研究結論約 '+nc+' 點</span>');
+  if(ng&&nc&&nc<ng)out.push('<span class="warn">結論比目的少，可能有目的沒被回答</span>');
+  $('#mQuick').innerHTML=out.join('');
+}
+function quick(){
+  if(BY[curId].multi){mquick();return;}
+  const t=$('#txt').value,s=BY[curId],out=[];
+  out.push('<span>'+t.replace(/\s/g,'').length+' 字</span>');
+  const cites=(t.match(/[（(][^（）()]{0,40}?(?:19|20)\d{2}[^（）()]{0,12}[）)]/g)||[]).length;
+  if(s.id!=='references')out.push('<span>內文引註約 '+cites+' 處</span>');
+  let long=0;(t.match(/「[^」]{1,600}」/g)||[]).forEach(q=>{const n=q.replace(/[\p{P}\p{S}\s]/gu,'').length;if(n>50)long=Math.max(long,n)});
+  if(long)out.push('<span class="warn">有一段「」引用約 '+long+' 字，超過 50 字上限</span>');
+  if(s.id==='references'){
+    const lines=t.split('\n').map(x=>x.trim()).filter(Boolean);
+    const web=lines.filter(x=>/https?:\/\/|www\./i.test(x)).length;
+    out.push('<span>約 '+lines.length+' 筆，網路資源 '+web+' 筆</span>');
+    if(lines.length&&lines.length<3)out.push('<span class="warn">少於 3 篇會被淘汰</span>');
+    else if(lines.length&&web===lines.length)out.push('<span class="warn">全部是網路資源會被淘汰</span>');
+  }
+  $('#quick').innerHTML=out.join('');
+}
+
+function emptyView(s){
+  if(s.multi)return '<div class="top"><span class="tag">尚未檢查</span></div><p class="sum">貼上研究目的、研究方法和研究結論，按「檢查一致性」。</p><h3>會逐條對照</h3>'+
+    '<div class="mr"><div><h4>研究目的</h4><div class="g">（一）……</div></div><div><h4>研究方法</h4><div class="c"><span class="ok y">對上</span><span class="none">哪個方法、哪些題目回答它</span></div></div><div><h4>研究結論</h4><div class="c"><span class="ok p">部分對上</span><span class="none">哪一條結論回答它</span></div></div></div>'+
+    '<h3>評審會看</h3>'+s.items.map(x=>'<div class="sr"><span class="si">'+esc(x)+'</span><span class="cells">'+'<i></i>'.repeat(5)+'<b></b></span></div>').join('')+
+    '<p class="mut" style="margin-top:18px">每一條目的都會標出方法和結論是「對上」「部分對上」還是「沒有對應」，再列出多出來的內容、問題與改法和修訂對照。</p>';
+  return '<div class="top"><span class="tag">尚未批改</span></div><p class="sum">貼上學生的「'+esc(s.name)+'」，按「請老師批改」。</p><h3>評審會看</h3>'+
+    s.items.map(x=>'<div class="sr"><span class="si">'+esc(x)+'</span><span class="cells">'+'<i></i>'.repeat(5)+'<b></b></span></div>').join('')+
+    '<p class="mut" style="margin-top:18px">回饋依序列出：各評審向度的預估分、有根據的優點、問題與改法、修訂對照、格式提醒與下一步。</p>';
+}
+
+function lvC(l){return l==='重要'?'hi':l==='格式'?'fmt':'mid'}
+
+function render(){
+  const s=BY[curId],c=sec(curId),o=$('#out');
+  if(busy&&reqId===curId){
+    o.innerHTML='<div class="wait"><div class="top"><span class="tag">批改中</span></div><p class="sum">'+(s.multi?'老師正在逐條對照目的、方法和結論…':'老師正在讀「'+esc(s.name)+'」…')+'</p><div class="bar"><i></i></div><p class="mut" id="prog">已寫 '+progN+' 字回饋</p></div>';
+    return;
+  }
+  if(c.pending){
+    o.innerHTML='<div class="top"><span class="tag">等你貼回 Claude 的回覆</span></div><p class="sum" id="pMsg">批改指令已準備好。</p>'+
+      '<ol class="steps"><li><b>貼到你的 Claude</b><span>開啟 <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude 新對話 ↗</a>，貼上批改指令後送出。</span><button class="btn go" id="cpP">複製批改指令</button>'+
+      '<details><summary>無法複製時，從這裡手動全選</summary><textarea id="pText" readonly rows="6" aria-label="批改指令"></textarea></details></li>'+
+      '<li><b>複製 Claude 的回覆</b><span>Claude 會回一個程式碼區塊。等它寫完，按區塊右上角的複製（Copy），或按回覆下方的複製按鈕。</span></li>'+
+      '<li><b>貼回這裡</b><textarea id="paste" rows="6" placeholder="把 Claude 的回覆貼在這裡" aria-label="Claude 的回覆"></textarea><button class="btn go" id="showFb">顯示批改結果</button><span id="pErr" class="perr"></span></li></ol>'+
+      '<p class="mut">用量算在你自己的 Claude 帳號。'+(c.fb?'貼回後會取代上一次的批改結果。':'')+'</p>';
+    $('#pText').value=c.pending.prompt;
+    return;
+  }
+  const fb=c.fb;
+  if(!fb){o.innerHTML=emptyView(s);return;}
+  if(fb.raw){o.innerHTML='<div class="top"><span class="tag">回覆無法整理成表格</span></div><p class="mut">以下是原始回覆：</p><pre>'+esc(fb.raw)+'</pre>';return;}
+  const hint=fb.mode==='hint';
+  const sc=(fb.scores||[]).map(x=>{const n=Math.max(0,Math.min(5,parseInt(x.score,10)||0));
+    return '<div class="sr"><span class="si">'+esc(x.item)+(n&&n<=2?'<em class="flag">先補這裡</em>':'')+'</span><span class="cells" aria-label="'+n+' 分">'+[1,2,3,4,5].map(k=>'<i class="'+(k<=n?'on':'')+'"></i>').join('')+'<b>'+n+'</b></span><p>'+esc(x.reason)+'</p></div>'}).join('');
+  const gd=(fb.strengths||[]).map(x=>'<li><span class="pt">'+esc(x.point)+'</span>'+(x.evidence?'<span class="ev good">「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.why)+'</span></li>').join('');
+  const is=(fb.issues||[]).map(x=>'<li><span class="pt"><span class="lv '+lvC(x.level)+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev bad">「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+rich(x.fix)+'</span></li>').join('');
+  const rv=(fb.revisions||[]).map(x=>'<div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(hint?'改寫提示':'修訂後')+'</h4><div class="n"><mark>'+rich(x.revised)+'</mark></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
+  const fm=(fb.format||[]).map(x=>'<li>'+rich(x)+'</li>').join('');
+  let mx='';
+  if(Array.isArray(fb.rows)){
+    const R=fb.rows,N=R.length,okc=v=>v==='對上'?'y':v==='部分'?'p':'n',okt=v=>v==='對上'?'對上':v==='部分'?'部分對上':'沒有對應';
+    const nm=R.filter(r=>r.methodOk==='對上').length,nc=R.filter(r=>r.conclusionOk==='對上').length;
+    const cell=(t,ok,miss)=>'<div class="c"><span class="ok '+okc(ok)+'">'+okt(ok)+'</span>'+(t?esc(t):'<span class="none">'+miss+'</span>')+'</div>';
+    mx=(N?'<div class="tally"><div><b class="'+(nm===N?'all':'')+'">'+nm+'/'+N+'</b><span>個目的有方法回答</span></div><div><b class="'+(nc===N?'all':'')+'">'+nc+'/'+N+'</b><span>個目的有結論呼應</span></div></div>':'')+
+      '<h3>逐條對照</h3>'+R.map(r=>'<div class="mr"><div><h4>研究目的</h4><div class="g">'+esc(r.goal)+'</div></div><div><h4>研究方法</h4>'+cell(r.method,r.methodOk,'找不到對應的方法')+'</div><div><h4>研究結論</h4>'+cell(r.conclusion,r.conclusionOk,'找不到對應的結論')+'</div>'+(r.note?'<span class="why">'+rich(r.note)+'</span>':'')+'</div>').join('')+
+      ((fb.extras||[]).length?'<h3>多出來的內容 <small>沒有對應任何目的</small></h3><ul>'+fb.extras.map(x=>'<li><span class="pt">'+esc(x.where)+'</span><span class="ev bad">「'+esc(x.text)+'」</span><span class="why">'+rich(x.note)+'</span></li>').join('')+'</ul>':'');
+  }
+  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':(mx?'一致性檢查・':'')+(hint?'改寫提示版':'完整修訂對照版'))+'</span><span class="tb"><button class="btn pdfBtn">下載 PDF</button><button class="btn" id="cp">複製回饋</button></span></div>'+
+    '<p class="sum">'+esc(fb.summary)+'</p>'+mx+
+    (sc?'<h3>評審向度預估 <small>1 到 5 分，僅供參考</small></h3>'+sc:'')+
+    (gd?'<h3>做得好的地方</h3><ol class="good-l">'+gd+'</ol>':'')+
+    (is?'<h3>問題與改法</h3><ol>'+is+'</ol>':'')+
+    (rv?'<h3>'+(hint?'改寫提示':'修訂對照')+'</h3><p class="ai">示範改法：比賽規定內文不得以 AI 工具生成，請學生理解後用自己的話改寫。虛線框是要學生自己查證補上的資料。</p>'+rv:'')+
+    (fm?'<h3>格式提醒</h3><ul>'+fm+'</ul>':'')+
+    (fb.next?'<p class="next"><b>下一步</b>'+esc(fb.next)+'</p>':'')+
+    '<div class="pdfbar"><button class="btn go pdfBtn">下載 PDF 給學生</button><span class="mut" id="pdfMsg"></span></div>';
+}
+
+function plain(s,fb){
+  const L=[s.multi?'【全篇一致性檢查】':'【'+s.no+'、'+s.name+'】批改回饋','總評：'+(fb.summary||'')];
+  if(fb.rows&&fb.rows.length){L.push('','逐條對照');fb.rows.forEach((r,i)=>L.push((i+1)+'. 目的：'+r.goal+'\n   方法〔'+(r.methodOk||'')+'〕'+(r.method||'找不到')+'\n   結論〔'+(r.conclusionOk||'')+'〕'+(r.conclusion||'找不到')+(r.note?'\n   說明：'+r.note:'')));}
+  if(fb.extras&&fb.extras.length){L.push('','多出來的內容');fb.extras.forEach(x=>L.push('・'+x.where+'：'+x.text+(x.note?'（'+x.note+'）':'')));}
+  if(fb.scores&&fb.scores.length){L.push('','評審向度預估（1–5 分）');fb.scores.forEach(x=>L.push('・'+x.item+' '+x.score+'/5：'+x.reason));}
+  if(fb.strengths&&fb.strengths.length){L.push('','做得好的地方');fb.strengths.forEach((x,i)=>L.push((i+1)+'. '+x.point+(x.evidence?'\n   原文「'+x.evidence+'」':'')+'\n   '+x.why));}
+  if(fb.issues&&fb.issues.length){L.push('','問題與改法');fb.issues.forEach((x,i)=>L.push((i+1)+'. ['+(x.level||'建議')+'] '+x.title+(x.evidence?'\n   原文「'+x.evidence+'」':'')+'\n   '+x.problem+'\n   改法：'+x.fix));}
+  if(fb.revisions&&fb.revisions.length){L.push('',fb.mode==='hint'?'改寫提示':'修訂對照（示範，請用自己的話改寫）');fb.revisions.forEach((x,i)=>L.push((i+1)+'. 原文：'+x.original+'\n   '+(fb.mode==='hint'?'提示':'修訂')+'：'+x.revised+(x.note?'\n   說明：'+x.note:'')));}
+  if(fb.format&&fb.format.length){L.push('','格式提醒');fb.format.forEach(x=>L.push('・'+x));}
+  if(fb.next)L.push('','下一步：'+fb.next);
+  return L.join('\n');
+}
+
+function load(keep){
+  const s=BY[curId],c=sec(curId);
+  document.querySelectorAll('#tabs button').forEach(b=>{
+    const on=b.dataset.id===curId;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+    const has=!!(st.secs[b.dataset.id]&&st.secs[b.dataset.id].fb&&!st.secs[b.dataset.id].fb.sample);
+    let d=b.querySelector('.dot');if(has&&!d){d=document.createElement('span');d.className='dot';d.title='已批改';b.appendChild(d)}else if(!has&&d)d.remove();
+  });
+  $('#secNo').textContent=s.multi?'':s.no+'、';$('#secName').textContent=s.name;
+  $('#rub').innerHTML=s.items.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('#single').hidden=!!s.multi;$('#multi').hidden=!s.multi;
+  if(s.multi){$('#mGoal').value=c.goal||'';$('#mMeth').value=c.meth||'';$('#mConc').value=c.conc||'';}
+  else{
+    $('#lbName').textContent=s.name;
+    $('#txt').value=c.txt||'';$('#txt').placeholder=s.ph;
+    $('#exL').textContent=s.exL;$('#ex').placeholder=s.exP;$('#ex').value=c.ex||'';
+    $('#model').value=c.model||'';$('#mdl').open=!!c.model;
+    $('#sampTag').hidden=c.txt!==SAMPLE_TXT;
+  }
+  $('#go').textContent=goLabel(s);
+  $('#clr').textContent=s.multi?'清空這三欄':'清空這一節';
+  $('#refH').textContent=s.refT||(s.name+'：怎麼寫');
+  $('#tips').innerHTML=s.tips.map(x=>'<li><span>'+esc(x)+'</span></li>').join('');
+  $('#obs').innerHTML=(s.obs||[]).map(x=>'<li><span>'+esc(x)+'</span></li>').join('');
+  const mine=busy&&reqId===curId;
+  $('#go').disabled=busy;$('#stop').hidden=!mine;
+  if(!busy){if(!keep){$('#st').textContent='';$('#st').className='';}}
+  else if(!mine){$('#st').textContent='「'+BY[reqId].name+'」正在批改中，完成後再送這一節。';$('#st').className='';}
+  quick();render();
+}
+
+function switchTo(id){if(!BY[id]||id===curId&&$('#secName').textContent===BY[id].name)return;curId=id;load();}
+
+const COMMON='- 六大段落依序為：壹、前言；貳、文獻探討；參、研究方法；肆、研究分析與結果；伍、研究結論與建議；陸、參考文獻。\n- 標題層次依序為：一、→（一）→1、→（1）。\n- 內文引註用「姓名（年代）」或「（姓名，年代）」；三位以上作者只寫第一位加「等」；不使用註一、頁下註。\n- 直接引用要加「」並用粗體，同一處原文不得超過 50 字（不含標點）；改寫（間接引用）不加「」但仍要註明出處。\n- 圖表的編號與標題放在圖表上方靠左；引用的圖表在下方註明資料來源，自製的註明研究者自行繪製。\n- 嚴禁引用論壇、問答或聊天網站；引用維基百科應引其列出的原始文獻。\n- 內文引用的資料都要列入參考文獻，沒有引用的不能列。';
+
+const bench=s=>'\n\n【工程技術類得獎作品的常見做法】（逐篇分析中學生網站 110 到 115 學年度工程技術類特優、優等作品共 600 篇的統計，加上精讀數篇的觀察。可以拿來和學生比較、指出差距；這些是相關性，不要說成保證得獎，也不要聲稱讀過某一篇作品的全文）\n'+(s.obs||[]).map(x=>'- '+x).join('\n');
+const OUT_DIRECT='只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
+const OUT_PASTE='只輸出一個 JSON 物件，放在一個 ```json 程式碼區塊裡，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
+let OUT=OUT_DIRECT;
+function modeText(){return st.mode==='hint'
+    ?'每一處的 revised 欄位不要寫出完整改好的句子，而是寫「改寫提示」：先用一句話說往哪個方向改，再給一個用＿＿＿留空的句型，讓學生自己填寫。'
+    :'每一處給 original（照抄學生原文片段）與 revised（修訂後）。revised 只改必要的字句，其餘保留原文。';}
+
+function buildMulti(s,c){
+  let ctx='投稿類別：工程技術類\n';
+  if(st.title.trim())ctx+='篇名：'+st.title.trim()+'\n';
+  if(st.topic)ctx+='研究類型：'+st.topic+'\n';
+  return '你是台灣高中職「小論文」的指導老師，專長工程技術類（電機電子與自動控制、物聯網與程式應用、機械設計與製造、材料、產品設計與人因工程，包括高齡與無障礙產品）。你看重作品的設計是否有依據、測試是否可重複且有數據、使用者實測是否交代清楚，也會提醒學生不要把原型測試推論成健康或臨床效果。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」。\n\n學生貼上同一篇小論文的研究目的、研究方法、研究結論與建議。請檢查三者有沒有逐條對上。\n\n【評審向度（每項 1 到 5 分）】\n1. 研究方法能回答每個目的（對應評審要點「研究方法及流程適宜」）\n2. 研究結論逐條呼應目的（對應「研究結論呼應目的／問題」與「研究問題獲得解決」）\n3. 前後用詞與範圍一致（篇名、目的、方法、結論中的研究對象、地區、變項或構面名稱要一致）\n\n【檢查步驟】\n1. 依學生的編號把研究目的逐條拆開，每一條是 rows 的一列，goal 照抄原文。\n2. 從研究方法找出能回答這條目的的內容（功能測試項目與指標、使用者實測的流程與記錄、問卷或訪談題目、文獻），method 摘錄原文 40 字以內；methodOk 判定「對上」「部分」「沒有」。只寫方法名稱（例如「問卷調查法」）卻看不出用哪些內容回答這條目的，算「部分」。\n3. 從結論找出回答這條目的的內容，conclusion 摘錄原文 40 字以內；conclusionOk 判定「對上」「部分」「沒有」。有提到但沒有真正回答，或對象、用詞、範圍和目的不一致，算「部分」。\n4. note 用一兩句說這一列的問題和改法；都對上就簡短肯定。\n5. extras 列出方法、結論或建議中沒有對應任何目的的內容（where 填「方法」「結論」或「建議」），並建議刪除或回頭補進研究目的。沒有就給空陣列。\n6. 有篇名時，檢查篇名的關鍵詞和研究對象是否出現在目的裡；有研究建議時，檢查建議是否從結論推出。\n7. 摘錄必須一字不改照抄學生原文；找不到就留空字串，不要自己補寫。'+bench(s)+'\n\n【批改原則】\n1. strengths：先寫做得好的地方，evidence 摘錄原文，並說明為什麼好。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. issues：最多 5 項，依重要性排序，level 只能是「重要」「建議」「格式」其中之一。\n3. revisions：挑 2 到 4 處最需要對齊的句子（目的、方法或結論都可以）。'+modeText()+
+  '\n4. 保留高中職學生的語氣：沿用學生原本的用詞、句型與人稱，句子短而清楚，不要改成大學論文或官方腔調。\n5. 絕對不可編造文獻、數據、研究發現或樣本數。結論需要的研究發現，用【請補：說明】讓學生從自己的分析結果填入。\n6. 比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。\n\n【背景資料】\n'+ctx+
+  '\n【研究目的】\n<<<\n'+c.goal.trim()+'\n>>>\n\n【研究方法】\n<<<\n'+c.meth.trim()+'\n>>>\n\n【研究結論與建議】\n<<<\n'+c.conc.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"rows":[{"goal":"目的原文","method":"方法摘錄","methodOk":"對上","conclusion":"結論摘錄","conclusionOk":"部分","note":"說明與改法"}],"extras":[{"where":"結論","text":"原文摘錄","note":"建議"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面三個評審向度，item 用上面的名稱。';
+}
+
+function buildPrompt(s,c){
+  const mode=modeText();
+  let ctx='投稿類別：工程技術類\n';
+  if(st.title.trim())ctx+='篇名：'+st.title.trim()+'\n';
+  if(st.topic)ctx+='研究類型：'+st.topic+'\n';
+  if(c.ex&&c.ex.trim())ctx+=s.exL.replace(/（.*?）/g,'')+'：\n'+c.ex.trim()+'\n';
+  const model=c.model&&c.model.trim()?'\n【對照範本】\n以下是一篇得獎作品同一節的片段。只參考它的結構與寫法（鋪陳順序、引註方式、如何對應研究目的），在回饋中可以指出學生和它的差距，但不可要求學生照抄它的文字，也不可把它的內容寫進修訂：\n<<<\n'+c.model.trim()+'\n>>>\n':'';
+  return '你是台灣高中職「小論文」的指導老師，專長工程技術類（電機電子與自動控制、物聯網與程式應用、機械設計與製造、材料、產品設計與人因工程，包括高齡與無障礙產品）。你看重作品的設計是否有依據、測試是否可重複且有數據、使用者實測是否交代清楚，也會提醒學生不要把原型測試推論成健康或臨床效果。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」與「引註及參考文獻格式範例」（參考 APA 精神）。\n\n學生貼上的是小論文的「'+s.no+'、'+s.name+'」一節，請批改這一節。\n\n【這一節的評審向度（每項 1 到 5 分）】\n'+s.items.map((x,i)=>(i+1)+'. '+x).join('\n')+
+  '\n\n【這一節要特別檢查】\n'+s.chk+bench(s)+
+  '\n\n【全篇共通規則】\n'+COMMON+
+  '\n\n【批改原則】\n1. 先寫優點。每個優點都要引用學生原文當證據（evidence 直接摘錄原文片段，40 字以內，一字不改），並說明符合哪個評審向度。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. 再寫問題。指出原文片段、說明為什麼是問題（連到評審向度或格式規定），並給具體可行的改法。依重要性排序，最多 6 項。level 只能是「重要」「建議」「格式」其中之一。\n3. 修訂對照：挑最需要改的 2 到 4 處。'+mode+
+  '\n4. 保留高中職學生的語氣：沿用學生原本的用詞、句型與人稱（「我們」「本研究」照原文），句子短而清楚，不要改成大學論文或官方腔調，不要加華麗詞藻。\n5. 絕對不可編造文獻、作者、年份、統計數字、網址或店家資訊。需要學生自己查證補上的，用【請補：說明】標示。\n6. 不要寫出整節的完整範文。比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 如果內容看起來不是這一節（例如貼成別的章節），在 summary 說明，並在 issues 第一項指出。\n8. 使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。\n\n【背景資料】\n'+ctx+model+
+  '\n【學生的「'+s.name+'」】\n<<<\n'+c.txt.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"format":["格式提醒"],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面每一個評審向度，item 用上面的名稱。';
+}
+
+function fixQuotes(x){return x.replace(/([{\[,]\s*)[“”＂]/g,'$1"').replace(/[“”＂](\s*[:：])/g,'"$1').replace(/([:：]\s*)[“”＂]/g,'$1"').replace(/[“”＂](\s*[,}\]])/g,'"$1').replace(/"\s*：\s*/g,'":');}
+function parseFb(t){
+  const raw=String(t).replace(/```[a-zA-Z]*/g,'');
+  const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
+  if(a<0||b<a)throw new Error('nojson');
+  const body=raw.slice(a,b+1),noTrail=x=>x.replace(/,\s*([}\]])/g,'$1');
+  let v=null;
+  for(const f of [x=>x,fixQuotes,x=>fixQuotes(x).replace(/[“”＂]/g,'\\"')]){try{v=JSON.parse(noTrail(f(body)));break;}catch(e){}}
+  if(!v||typeof v!=='object')throw new Error('badjson');
+  ['scores','strengths','issues','revisions','format','extras'].forEach(k=>{if(!Array.isArray(v[k]))v[k]=[]});
+  return v;
+}
+
+function status(msg,err){$('#st').textContent=msg;$('#st').className=err?'err':'';}
+
+async function run(){
+  if(busy)return;
+  const s=BY[curId],c=sec(curId);
+  if(s.multi){
+    c.goal=$('#mGoal').value;c.meth=$('#mMeth').value;c.conc=$('#mConc').value;save();
+    const miss=[['研究目的',c.goal],['研究方法',c.meth],['研究結論',c.conc]].filter(x=>x[1].replace(/\s/g,'').length<8).map(x=>x[0]);
+    if(miss.length){status('請貼上'+miss.join('、')+'，三欄都要有內容才能對照。',true);return;}
+  }else{
+    c.txt=$('#txt').value;c.ex=$('#ex').value;c.model=$('#model').value;save();
+    if(c.txt.replace(/\s/g,'').length<20){status('內容太短了，請貼上至少一段完整的「'+s.name+'」。',true);return;}
+  }
+  const mode=st.mode,mk=out=>{OUT=out;const p=s.multi?buildMulti(s,c):buildPrompt(s,c);OUT=OUT_DIRECT;return p;},prompt=mk(OUT_DIRECT),pastePrompt=mk(OUT_PASTE);
+  if(canAI===false){startPaste(curId,pastePrompt,mode,!!s.multi);return;}
+  delete c.pending;
+  busy=true;reqId=curId;progN=0;ctl=new AbortController();
+  $('#go').disabled=true;$('#stop').hidden=false;status('');render();
+  const id=reqId;
+  let paste=false;
+  try{
+    const samp=await getSample();
+    if(!samp)throw{code:'unavailable'};
+    const r=await samp(prompt,{signal:ctl.signal,modelTier:'default',onText:({text})=>{
+      if(!text||text==='Thinking...')return;progN=text.length;const p=document.getElementById('prog');if(p&&curId===id)p.textContent='已寫 '+progN+' 字回饋';}});
+    let fb;
+    try{fb=parseFb(r.text||'');if(s.multi&&!Array.isArray(fb.rows))fb.rows=[];}catch(e){fb={raw:r.text||''};}
+    fb.mode=mode;sec(id).fb=fb;save();
+    if(curId===id)status(r.truncated?'回饋太長被截斷，可以把內容分段再批改。':'批改完成。');
+  }catch(e){
+    const code=e&&e.code,msg=code==='not_granted'?'需要先允許這個頁面使用 Claude，才能批改。':code==='rate_limited'?'送出太頻繁了，請等一分鐘再試。':code==='unavailable'?'這個檢視無法呼叫 Claude，請在 claude.ai 開啟這個頁面再試。':(e&&e.name==='AbortError')||ctl.signal.aborted?'已停止批改。':'批改沒有完成，請再試一次。';
+    if(code==='unavailable'||code==='not_granted'){if(code==='unavailable')setReady(false);paste=true;}
+    else if(curId===id)status(msg,true);
+  }finally{
+    busy=false;reqId=null;ctl=null;load(curId===id);
+  }
+  if(paste)startPaste(id,pastePrompt,mode,!!s.multi);
+}
+
+let h2pP=null;
+function loadH2P(){
+  if(window.html2pdf)return Promise.resolve();
+  if(!h2pP)h2pP=new Promise((res,rej)=>{const urls=['https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js','https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'];
+    const tryAt=i=>{if(i>=urls.length){h2pP=null;rej(new Error('load'));return;}const sc=document.createElement('script');sc.src=urls[i];sc.onload=()=>window.html2pdf?res():tryAt(i+1);sc.onerror=()=>{sc.remove();tryAt(i+1);};document.head.appendChild(sc);};tryAt(0);});
+  return h2pP;
+}
+function pdfHtml(s,fb){
+  const E=x=>esc(x).replace(/【請補：([^】]*)】/g,'<b class="pfill">［請補：$1］</b>'),hint=fb.mode==='hint',d=new Date(),date=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+  const cells=n=>{let h='';for(let k=1;k<=5;k++)h+='<i class="'+(k<=n?'on':'')+'"></i>';return h;};
+  const okt=v=>v==='對上'?'對上':v==='部分'?'部分對上':'沒有對應';
+  let h='<div class="pd"><style>'+
+  '.pd{width:auto;box-sizing:border-box;padding:4px 2px;text-spacing-trim:space-all;font-kerning:none;background:#fff;color:#1b1b1d;font:14px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}'+
+  '.pd h1{font:900 26px/1.2 "Noto Serif TC","PMingLiU",serif;margin:0 0 6px;color:#1557b0}.pd .meta{color:#555;font-size:13px;margin:0 0 14px;border-bottom:2px solid #1557b0;padding-bottom:10px}'+
+  '.pd .sum{font:700 18px/1.5 "Noto Serif TC","PMingLiU",serif;margin:0 0 6px}.pd h2{font:700 17px/1.3 "Noto Serif TC","PMingLiU",serif;margin:18px 0 8px;color:#1557b0}'+
+  '.pd .pi{page-break-inside:avoid;break-inside:avoid;padding:7px 0;border-bottom:1px solid #eee}.pd .lab{font-weight:700}.pd .ev{display:block;color:#444}.pd .why{display:block;color:#555}'+
+  '.pd .fix{display:block;margin-top:2px}.pd .fix b{color:#1557b0}.pd .lv{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid #c8102e;color:#c8102e;border-radius:3px;padding:0 5px;margin-right:6px}.pd .lv.hi{background:#c8102e;color:#fff}'+
+  '.pd .cells{display:inline-flex;gap:2px;vertical-align:-2px;margin:0 6px}.pd .cells i{display:inline-block;width:13px;height:13px;border:1.5px solid #1557b0}.pd .cells i.on{background:#1557b0}'+
+  '.pd .rv{display:flex;gap:12px}.pd .rv div{flex:1;min-width:0;white-space:pre-line}.pd .rv h4{margin:0 0 2px;font-size:12px;color:#777;font-weight:500}.pd .rv .o{color:#555}.pd mark{background:#ffe45c;color:#1b1b1d}'+
+  '.pd .pfill{color:#c8102e;font-weight:700;border:0;padding:0;background:none}.pd .note{margin-top:20px;padding:10px 12px;background:#f0f5fd;border-radius:6px;font-size:12.5px;color:#444}'+
+  '.pd .ok{font-size:12px;font-weight:700;border:1.5px solid #0a7c6b;color:#0a7c6b;border-radius:3px;padding:0 5px;margin-right:4px}.pd .ok.p{border-color:#c8102e;color:#c8102e}.pd .ok.n{background:#c8102e;border-color:#c8102e;color:#fff}'+
+  '</style>';
+  h+='<h1>小論文批改回饋</h1><p class="meta">'+(st.title.trim()?'篇名：'+esc(st.title.trim())+'　':'')+'段落：'+esc(s.multi?'全篇一致性檢查':s.no+'、'+s.name)+'　投稿類別：工程技術類　日期：'+date+'　回饋方式：'+(hint?'改寫提示':'修訂對照')+'</p>';
+  h+='<p class="sum">'+esc(fb.summary)+'</p>';
+  if(Array.isArray(fb.rows)&&fb.rows.length){h+='<h2>逐條對照</h2>'+fb.rows.map((r,i)=>'<div class="pi"><span class="lab">目的'+(i+1)+'：</span>'+esc(r.goal)+'<span class="why">方法：<span class="ok '+(r.methodOk==='對上'?'':r.methodOk==='部分'?'p':'n')+'">'+okt(r.methodOk)+'</span>'+esc(r.method||'找不到對應的方法')+'</span><span class="why">結論：<span class="ok '+(r.conclusionOk==='對上'?'':r.conclusionOk==='部分'?'p':'n')+'">'+okt(r.conclusionOk)+'</span>'+esc(r.conclusion||'找不到對應的結論')+'</span>'+(r.note?'<span class="fix"><b>改法：</b>'+E(r.note)+'</span>':'')+'</div>').join('');
+    if((fb.extras||[]).length)h+='<h2>多出來的內容</h2>'+fb.extras.map(x=>'<div class="pi"><span class="lab">'+esc(x.where)+'：</span>「'+esc(x.text)+'」<span class="why">'+E(x.note)+'</span></div>').join('');}
+  if((fb.scores||[]).length)h+='<h2>評審向度預估（1 到 5 分，僅供參考）</h2>'+fb.scores.map(x=>{const n=Math.max(0,Math.min(5,parseInt(x.score,10)||0));return '<div class="pi"><span class="lab">'+esc(x.item)+'</span><span class="cells">'+cells(n)+'</span><b>'+n+'</b>'+(n&&n<=2?'　<b style="color:#c8102e">先補這裡</b>':'')+'<span class="why">'+esc(x.reason)+'</span></div>';}).join('');
+  if((fb.strengths||[]).length)h+='<h2>做得好的地方</h2>'+fb.strengths.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. '+esc(x.point)+'</span>'+(x.evidence?'<span class="ev">原文：「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.why)+'</span></div>').join('');
+  if((fb.issues||[]).length)h+='<h2>問題與改法</h2>'+fb.issues.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. <span class="lv'+(x.level==='重要'?' hi':'')+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev">原文：「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+E(x.fix)+'</span></div>').join('');
+  if((fb.revisions||[]).length)h+='<h2>'+(hint?'改寫提示':'修訂對照（示範）')+'</h2>'+fb.revisions.map(x=>'<div class="pi"><div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(hint?'改寫提示':'修訂後')+'</h4><div><mark>'+E(x.revised)+'</mark></div></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
+  if((fb.format||[]).length)h+='<h2>格式提醒</h2>'+fb.format.map(x=>'<div class="pi">・'+E(x)+'</div>').join('');
+  if(fb.next)h+='<h2>下一步</h2><div class="pi">'+esc(fb.next)+'</div>';
+  h+='<div class="note">分數依「全國高級中等學校小論文寫作比賽」評審要點預估，僅供參考。修訂對照與改寫提示是示範：比賽規定內文（含摘要、改寫、圖表）不得以 AI 工具生成，請理解後用自己的話改寫。紅字［請補：…］是要自己查證補上的資料。</div></div>';
+  return h;
+}
+async function savePdf(blob,filename){
+  if(window.claude&&window.claude.use){
+    const dl=await Promise.race([window.claude.use('downloads').then(x=>x||null,()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    if(!dl)return 'unavailable';
+    try{await dl.save({filename,data:blob});return 'saved';}catch(e){return e&&e.code==='declined'?'declined':'unavailable';}
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);return 'saved';
+}
+let pdfBusy=false;
+async function makePdf(btn){
+  const s=BY[curId],fb=sec(curId).fb;if(!fb||fb.raw||pdfBusy)return;pdfBusy=true;
+  const btns=[...document.querySelectorAll('.pdfBtn')],lbl=btns.map(b=>b.textContent),msg=t=>{const m=$('#pdfMsg');if(m)m.textContent=t;};
+  btns.forEach(b=>{b.disabled=true;b.textContent='產生 PDF 中…';});msg('');
+  try{
+    await loadH2P();
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const clean=x=>String(x||'').replace(/[^\p{L}\p{N}]+/gu,'').slice(0,20);
+    const filename='小論文批改回饋_'+clean(s.multi?'全篇一致性':s.name)+(clean(st.title)?'_'+clean(st.title):'')+'.pdf';
+    const blob=await window.html2pdf().set({margin:[12,12,14,12],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pi']}}).from(pdfHtml(s,fb),'string').outputPdf('blob');
+    const r=await savePdf(blob,filename);
+    msg(r==='saved'?'已下載：'+filename:r==='declined'?'已取消下載。':'這個視窗不能下載檔案，請在瀏覽器分頁開啟批改室再試。');
+  }catch(e){msg('PDF 產生失敗，請稍後再試，或改用「複製回饋」。');}
+  finally{pdfBusy=false;document.querySelectorAll('.pdfBtn').forEach((b,i)=>{b.disabled=false;b.textContent=lbl[i]||'下載 PDF';});}
+}
+
+function startPaste(id,prompt,mode,multi){
+  const c=sec(id);c.pending={prompt,mode,multi};save();
+  if(curId!==id)return;
+  render();
+  copyText(prompt).then(ok=>{const m=$('#pMsg');if(m)m.textContent=ok?'批改指令已複製，請貼到你的 Claude。':'請按「複製批改指令」，或從下方手動全選複製。';status(ok?'批改指令已複製。':'');});
+}
+
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;if(location.hash==='#'+b.dataset.id)switchTo(b.dataset.id);else location.hash=b.dataset.id;});
+document.getElementById('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=S.findIndex(x=>x.id===curId),n=S[(i+(e.key==='ArrowRight'?1:S.length-1))%S.length];location.hash=n.id;setTimeout(()=>{const b=document.querySelector('#tabs [data-id="'+n.id+'"]');if(b){b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'})}},0);});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(BY[h]){curId=h;load();}});
+$('#txt').addEventListener('input',()=>{sec(curId).txt=$('#txt').value;$('#sampTag').hidden=$('#txt').value!==SAMPLE_TXT;quick();save();});
+$('#ex').addEventListener('input',()=>{sec(curId).ex=$('#ex').value;save();});
+$('#model').addEventListener('input',()=>{sec(curId).model=$('#model').value;save();});
+$('#ttl').addEventListener('input',()=>{st.title=$('#ttl').value;save();});
+$('#tpc').addEventListener('change',()=>{st.topic=$('#tpc').value;save();});
+document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('change',()=>{st.mode=r.value;save();}));
+$('#go').addEventListener('click',run);
+$('#stop').addEventListener('click',()=>{if(ctl)ctl.abort();});
+[['mGoal','goal'],['mMeth','meth'],['mConc','conc']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{sec(curId)[k]=$('#'+id).value;mquick();save();}));
+$('#clr').addEventListener('click',()=>{if(busy&&reqId===curId)return;st.secs[curId]=blank();save();load();$(BY[curId].multi?'#mGoal':'#txt').focus();});
+$('#out').addEventListener('click',e=>{
+  const c=sec(curId);
+  if(e.target.id==='cpP'&&c.pending){const b=e.target;copyText(c.pending.prompt).then(ok=>{if(ok){b.textContent='已複製';setTimeout(()=>{b.textContent='複製批改指令'},2000);}else{const t=$('#pText');t.closest('details').open=true;t.focus();t.select();b.textContent='請手動複製下方文字';}});return;}
+  if(e.target.id==='showFb'&&c.pending){const raw=$('#paste').value.trim();if(!raw){$('#pErr').textContent='請先貼上 Claude 的回覆。';return;}
+    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容。請按 Claude 回覆中程式碼區塊的複製按鈕，整段貼上；如果 Claude 還沒寫完，請等它寫完再複製。';return;}
+    if(c.pending.multi&&!Array.isArray(fb.rows))fb.rows=[];fb.mode=c.pending.mode;c.fb=fb;delete c.pending;save();load();status('批改完成。');return;}
+  if(e.target.classList.contains('pdfBtn')){makePdf(e.target);return;}
+  if(e.target.id!=='cp')return;const fb=sec(curId).fb;if(!fb)return;const b=e.target;
+  const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製回饋'},1800)};
+  try{navigator.clipboard.writeText(plain(BY[curId],fb)).then(()=>done('已複製'),()=>done('無法複製'));}catch(err){done('無法複製');}
+});
+
+$('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
+(st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
+const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
+load();
+const LADDER=[
+ {name:'① 優等基本盤',sub:'得獎作品中做到的比例',kind:'pct',items:[
+  ['六大段落標題照官方名稱寫',85,'約 85%'],
+  ['有測試或實驗驗證作品',70,'約 70%'],
+  ['有研究流程圖，並註明自行繪製',65,'約 65%'],
+  ['參考文獻有書籍（教科書、專書）',66,'約 66%，平均約 8 筆'],
+  ['結論寫出未來改良或建議',95,'約 95%'],
+  ['研究目的約 3 點，以動詞開頭',null,'平均約 3 點'],
+  ['每個評審向度都不會只拿 1 分',null,'官方規定：特優、優等不能有任何一項被兩位評審同時給 1 分']]},
+ {name:'② 特優加分',sub:'特優比例：有做 對 沒做',kind:'lift',items:[
+  ['測試結果有量化數據（秒、公分、次數、百分比）',32,25],
+  ['寫出準確率、成功率或誤差',32,25],
+  ['動機有引註（作者，年代）',33,25],
+  ['文獻探討有 6 處以上引註（對 2 處以下）',32,21],
+  ['參考文獻有碩博士論文',36,24],
+  ['研究目的 4 點以上（對 2 點以下）',31,21]]},
+ {name:'③ 拉開差距',sub:'得獎作品中做到的比例',kind:'pct',items:[
+  ['同一測試重複多次，再取平均或算標準差',8,'約 8%'],
+  ['做問卷了解使用者需求',11,'約 11%'],
+  ['請真正的使用者試用作品',8,'不到 1 成'],
+  ['寫研究限制',14,'約 14%'],
+  ['用專利檢索比較相關設計',6,'約 6%']]},
+ {name:'避開地雷',sub:'有這個問題的作品，特優比例',kind:'avoid',items:[
+  ['沒有任何測試，只展示成品功能',21],
+  ['文獻探討的引註 2 處以下',21],
+  ['研究目的只有 2 點以下',21],
+  ['段落標題不符六大段落',20],
+  ['只列市售產品比較，沒連到自己的設計',23]]}];
+$('#cols4').innerHTML=LADDER.map(t=>'<div class="col4"><h3>'+t.name+'</h3><p class="sub">'+t.sub+'</p>'+t.items.map(it=>{
+  const [l,a,b]=it;let num='',bar='';
+  if(t.kind==='pct'){num='<b>'+b+'</b>';if(a!=null)bar='<div class="bars2"><u style="width:'+a+'%"></u></div>';}
+  else if(t.kind==='lift'){num='<span>有做 <b>'+a+'%</b> 對 沒做 '+b+'%</span>';bar='<div class="bars2"><u style="width:'+(a/40*100)+'%"></u><u class="g" style="width:'+(b/40*100)+'%"></u></div>';}
+  else{if(a!=null){num='<span>特優比例 <b>'+a+'%</b>（平均 27%）</span>';bar='<div class="bars2"><u style="width:'+(a/40*100)+'%"></u><i class="avg" style="left:'+(27/40*100)+'%"></i></div>';}else num='<span>'+b+'</span>';}
+  return '<div class="it"><p>'+l+'</p><div class="num">'+num+'</div>'+bar+'</div>';}).join('')+'</div>').join('');
+
+function setReady(ok){canAI=!!ok;const r=$('#ready');r.textContent=ok?'已連上 Claude，按一下就批改':'用複製批改指令的方式批改';r.className=ok?'ok':'';
+  if(!busy)$('#go').textContent=goLabel(BY[curId]);}
+(async()=>{for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  if(!(window.claude&&window.claude.use)){setReady(false);return;}
+  if(!sampP)sampP=window.claude.use('sample').then(x=>x||null,()=>null);
+  setReady(!!(await sampP));})();
+const gShow=open=>{$('#gBody').hidden=!open;const b=$('#gToggle');b.textContent=open?'收起':'展開步驟';b.setAttribute('aria-expanded',open?'true':'false');};
+gShow(!st.guideHidden);
+$('#gToggle').addEventListener('click',()=>{st.guideHidden=!st.guideHidden;save();gShow(!st.guideHidden);});
+}
+</script>
+</body>
+</html>
