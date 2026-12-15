@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小論文批改室</title>
-<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用：貼上學生內容後複製批改指令到自己的 Claude，再把回覆貼回來顯示批改結果；在 claude.ai 開啟時可一鍵批改。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
+<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用：貼上學生內容後複製批改指令到自己的 Claude，再把回覆貼回來顯示批改結果；在 claude.ai 開啟時可一鍵批改。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，可把批改結果下載成 PDF 給學生，並以得獎條件階梯自我檢核，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -173,6 +173,9 @@ legend{font-weight:500;padding:0;margin-bottom:6px}
 .fill{border:1.5px dashed var(--red);color:var(--red);border-radius:4px;padding:0 4px;font-size:.92em;background:var(--bg)}
 .next{margin-top:26px;padding-top:16px;border-top:2px solid var(--red);font-family:var(--serif);font-size:19px;line-height:1.5}
 .next b{color:var(--red);margin-right:8px}
+.tb{display:flex;gap:8px;flex-wrap:wrap}
+.pdfbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:22px}
+.pdfbar .mut{font-size:14px}
 .wait .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
 .wait .bar i{display:block;height:100%;width:30%;background:var(--red);animation:sl 1.4s ease-in-out infinite}
 @keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
@@ -260,6 +263,49 @@ pre{white-space:pre-wrap;font-size:14px}
     <section class="out" id="out" aria-live="polite" aria-label="批改回饋"></section>
   </div>
 </main>
+
+<style>
+.lad{border-top:1px solid var(--line)}
+.lad h2{font-size:clamp(26px,3.4vw,38px)}
+.lad .lead{margin:8px 0 0;max-width:62em}
+.steps3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:24px 0 8px}
+@media(min-width:760px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}}
+.st3{border-radius:12px;padding:14px 16px;background:var(--zone);border:2px solid var(--line);position:relative;overflow:hidden}
+.st3 b{display:block;font-family:var(--serif);font-size:20px}
+.st3 span{font-size:14px;color:var(--mut)}
+.st3 i{position:absolute;left:0;bottom:0;height:6px;background:var(--red);display:block}
+.st3.done{border-color:var(--red)}
+@media(min-width:760px){.st3:nth-child(1){min-height:96px}.st3:nth-child(2){min-height:122px}.st3:nth-child(3){min-height:148px}}
+#verdict{font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);line-height:1.45;margin:16px 0 4px}
+.cols4{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+@media(min-width:640px){.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.col4 h3{font-size:19px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.col4 h3 em{font-style:normal;font-family:var(--serif);color:var(--red);font-size:18px;white-space:nowrap}
+.col4 .sub{font-size:14px;color:var(--mut);margin:0 0 8px}
+.col4 .mtr{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.col4 .mtr i{display:block;height:100%;background:var(--red)}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;margin:0;font-weight:400}
+.ck input{width:20px;height:20px;min-height:0;margin:3px 0 0;accent-color:var(--red)}
+.ck span{font-size:15px;line-height:1.5}
+.ck small{grid-column:2;font-size:13px;color:var(--mut);line-height:1.4}
+.col4.avoid h3{color:var(--ink)}
+.lad .foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px;font-size:14px;color:var(--mut)}
+</style>
+<section class="band lad" aria-labelledby="ladH">
+  <div class="wrap">
+    <h2 id="ladH">想拿優等、特優，作品要具備什麼</h2>
+    <p class="lead mut">依 110 到 114 學年度 930 篇商業類得獎作品整理。拿學生的作品逐項勾選，看它站在哪一階。</p>
+    <div class="steps3" aria-label="得獎階梯">
+      <div class="st3" id="s3a"><b>① 優等基本盤</b><span>得獎作品幾乎都有</span><i></i></div>
+      <div class="st3" id="s3b"><b>② 特優加分</b><span>有做的作品，特優比例較高</span><i></i></div>
+      <div class="st3" id="s3c"><b>③ 拉開差距</b><span>多數得獎作品沒做到</span><i></i></div>
+    </div>
+    <p id="verdict" aria-live="polite"></p>
+    <div class="cols4" id="cols4"></div>
+    <div class="foot"><span>這是得獎作品的統計整理，不是評分公式；勾選只存在這台電腦的瀏覽器。</span><button class="btn" id="ckClear">清除勾選</button></div>
+  </div>
+</section>
 
 <style>
 .ref{border-top:1px solid var(--line)}
@@ -558,14 +604,15 @@ function render(){
       '<h3>逐條對照</h3>'+R.map(r=>'<div class="mr"><div><h4>研究目的</h4><div class="g">'+esc(r.goal)+'</div></div><div><h4>研究方法</h4>'+cell(r.method,r.methodOk,'找不到對應的方法')+'</div><div><h4>研究結論</h4>'+cell(r.conclusion,r.conclusionOk,'找不到對應的結論')+'</div>'+(r.note?'<span class="why">'+rich(r.note)+'</span>':'')+'</div>').join('')+
       ((fb.extras||[]).length?'<h3>多出來的內容 <small>沒有對應任何目的</small></h3><ul>'+fb.extras.map(x=>'<li><span class="pt">'+esc(x.where)+'</span><span class="ev bad">「'+esc(x.text)+'」</span><span class="why">'+rich(x.note)+'</span></li>').join('')+'</ul>':'');
   }
-  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':(mx?'一致性檢查・':'')+(hint?'改寫提示版':'完整修訂對照版'))+'</span><button class="btn" id="cp">複製回饋</button></div>'+
+  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':(mx?'一致性檢查・':'')+(hint?'改寫提示版':'完整修訂對照版'))+'</span><span class="tb"><button class="btn pdfBtn">下載 PDF</button><button class="btn" id="cp">複製回饋</button></span></div>'+
     '<p class="sum">'+esc(fb.summary)+'</p>'+mx+
     (sc?'<h3>評審向度預估 <small>1 到 5 分，僅供參考</small></h3>'+sc:'')+
     (gd?'<h3>做得好的地方</h3><ol class="good-l">'+gd+'</ol>':'')+
     (is?'<h3>問題與改法</h3><ol>'+is+'</ol>':'')+
     (rv?'<h3>'+(hint?'改寫提示':'修訂對照')+'</h3><p class="ai">示範改法：比賽規定內文不得以 AI 工具生成，請學生理解後用自己的話改寫。虛線框是要學生自己查證補上的資料。</p>'+rv:'')+
     (fm?'<h3>格式提醒</h3><ul>'+fm+'</ul>':'')+
-    (fb.next?'<p class="next"><b>下一步</b>'+esc(fb.next)+'</p>':'');
+    (fb.next?'<p class="next"><b>下一步</b>'+esc(fb.next)+'</p>':'')+
+    '<div class="pdfbar"><button class="btn go pdfBtn">下載 PDF 給學生</button><span class="mut" id="pdfMsg"></span></div>';
 }
 
 function plain(s,fb){
@@ -699,6 +746,66 @@ async function run(){
   if(paste)startPaste(id,pastePrompt,mode,!!s.multi);
 }
 
+let h2pP=null;
+function loadH2P(){
+  if(window.html2pdf)return Promise.resolve();
+  if(!h2pP)h2pP=new Promise((res,rej)=>{const urls=['https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js','https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js'];
+    const tryAt=i=>{if(i>=urls.length){h2pP=null;rej(new Error('load'));return;}const sc=document.createElement('script');sc.src=urls[i];sc.onload=()=>window.html2pdf?res():tryAt(i+1);sc.onerror=()=>{sc.remove();tryAt(i+1);};document.head.appendChild(sc);};tryAt(0);});
+  return h2pP;
+}
+function pdfHtml(s,fb){
+  const E=x=>esc(x).replace(/【請補：([^】]*)】/g,'<b class="pfill">［請補：$1］</b>'),hint=fb.mode==='hint',d=new Date(),date=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+  const cells=n=>{let h='';for(let k=1;k<=5;k++)h+='<i class="'+(k<=n?'on':'')+'"></i>';return h;};
+  const okt=v=>v==='對上'?'對上':v==='部分'?'部分對上':'沒有對應';
+  let h='<div class="pd"><style>'+
+  '.pd{width:auto;box-sizing:border-box;padding:4px 2px;text-spacing-trim:space-all;font-kerning:none;background:#fff;color:#1b1b1d;font:14px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}'+
+  '.pd h1{font:900 26px/1.2 "Noto Serif TC","PMingLiU",serif;margin:0 0 6px;color:#c8102e}.pd .meta{color:#555;font-size:13px;margin:0 0 14px;border-bottom:2px solid #c8102e;padding-bottom:10px}'+
+  '.pd .sum{font:700 18px/1.5 "Noto Serif TC","PMingLiU",serif;margin:0 0 6px}.pd h2{font:700 17px/1.3 "Noto Serif TC","PMingLiU",serif;margin:18px 0 8px;color:#c8102e}'+
+  '.pd .pi{page-break-inside:avoid;break-inside:avoid;padding:7px 0;border-bottom:1px solid #eee}.pd .lab{font-weight:700}.pd .ev{display:block;color:#444}.pd .why{display:block;color:#555}'+
+  '.pd .fix{display:block;margin-top:2px}.pd .fix b{color:#c8102e}.pd .lv{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid #c8102e;color:#c8102e;border-radius:3px;padding:0 5px;margin-right:6px}.pd .lv.hi{background:#c8102e;color:#fff}'+
+  '.pd .cells{display:inline-flex;gap:2px;vertical-align:-2px;margin:0 6px}.pd .cells i{display:inline-block;width:13px;height:13px;border:1.5px solid #c8102e}.pd .cells i.on{background:#c8102e}'+
+  '.pd .rv{display:flex;gap:12px}.pd .rv div{flex:1;min-width:0;white-space:pre-line}.pd .rv h4{margin:0 0 2px;font-size:12px;color:#777;font-weight:500}.pd .rv .o{color:#555}.pd mark{background:#ffe45c;color:#1b1b1d}'+
+  '.pd .pfill{color:#c8102e;font-weight:700;border:0;padding:0;background:none}.pd .note{margin-top:20px;padding:10px 12px;background:#fdf2f3;border-radius:6px;font-size:12.5px;color:#444}'+
+  '.pd .ok{font-size:12px;font-weight:700;border:1.5px solid #1747c9;color:#1747c9;border-radius:3px;padding:0 5px;margin-right:4px}.pd .ok.p{border-color:#c8102e;color:#c8102e}.pd .ok.n{background:#c8102e;border-color:#c8102e;color:#fff}'+
+  '</style>';
+  h+='<h1>小論文批改回饋</h1><p class="meta">'+(st.title.trim()?'篇名：'+esc(st.title.trim())+'　':'')+'段落：'+esc(s.multi?'全篇一致性檢查':s.no+'、'+s.name)+'　投稿類別：商業類　日期：'+date+'　回饋方式：'+(hint?'改寫提示':'修訂對照')+'</p>';
+  h+='<p class="sum">'+esc(fb.summary)+'</p>';
+  if(Array.isArray(fb.rows)&&fb.rows.length){h+='<h2>逐條對照</h2>'+fb.rows.map((r,i)=>'<div class="pi"><span class="lab">目的'+(i+1)+'：</span>'+esc(r.goal)+'<span class="why">方法：<span class="ok '+(r.methodOk==='對上'?'':r.methodOk==='部分'?'p':'n')+'">'+okt(r.methodOk)+'</span>'+esc(r.method||'找不到對應的方法')+'</span><span class="why">結論：<span class="ok '+(r.conclusionOk==='對上'?'':r.conclusionOk==='部分'?'p':'n')+'">'+okt(r.conclusionOk)+'</span>'+esc(r.conclusion||'找不到對應的結論')+'</span>'+(r.note?'<span class="fix"><b>改法：</b>'+E(r.note)+'</span>':'')+'</div>').join('');
+    if((fb.extras||[]).length)h+='<h2>多出來的內容</h2>'+fb.extras.map(x=>'<div class="pi"><span class="lab">'+esc(x.where)+'：</span>「'+esc(x.text)+'」<span class="why">'+E(x.note)+'</span></div>').join('');}
+  if((fb.scores||[]).length)h+='<h2>評審向度預估（1 到 5 分，僅供參考）</h2>'+fb.scores.map(x=>{const n=Math.max(0,Math.min(5,parseInt(x.score,10)||0));return '<div class="pi"><span class="lab">'+esc(x.item)+'</span><span class="cells">'+cells(n)+'</span><b>'+n+'</b>'+(n&&n<=2?'　<b style="color:#c8102e">先補這裡</b>':'')+'<span class="why">'+esc(x.reason)+'</span></div>';}).join('');
+  if((fb.strengths||[]).length)h+='<h2>做得好的地方</h2>'+fb.strengths.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. '+esc(x.point)+'</span>'+(x.evidence?'<span class="ev">原文：「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.why)+'</span></div>').join('');
+  if((fb.issues||[]).length)h+='<h2>問題與改法</h2>'+fb.issues.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. <span class="lv'+(x.level==='重要'?' hi':'')+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev">原文：「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+E(x.fix)+'</span></div>').join('');
+  if((fb.revisions||[]).length)h+='<h2>'+(hint?'改寫提示':'修訂對照（示範）')+'</h2>'+fb.revisions.map(x=>'<div class="pi"><div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(hint?'改寫提示':'修訂後')+'</h4><div><mark>'+E(x.revised)+'</mark></div></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
+  if((fb.format||[]).length)h+='<h2>格式提醒</h2>'+fb.format.map(x=>'<div class="pi">・'+E(x)+'</div>').join('');
+  if(fb.next)h+='<h2>下一步</h2><div class="pi">'+esc(fb.next)+'</div>';
+  h+='<div class="note">分數依「全國高級中等學校小論文寫作比賽」評審要點預估，僅供參考。修訂對照與改寫提示是示範：比賽規定內文（含摘要、改寫、圖表）不得以 AI 工具生成，請理解後用自己的話改寫。紅字［請補：…］是要自己查證補上的資料。</div></div>';
+  return h;
+}
+async function savePdf(blob,filename){
+  if(window.claude&&window.claude.use){
+    const dl=await Promise.race([window.claude.use('downloads').then(x=>x||null,()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    if(!dl)return 'unavailable';
+    try{await dl.save({filename,data:blob});return 'saved';}catch(e){return e&&e.code==='declined'?'declined':'unavailable';}
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);return 'saved';
+}
+let pdfBusy=false;
+async function makePdf(btn){
+  const s=BY[curId],fb=sec(curId).fb;if(!fb||fb.raw||pdfBusy)return;pdfBusy=true;
+  const btns=[...document.querySelectorAll('.pdfBtn')],lbl=btns.map(b=>b.textContent),msg=t=>{const m=$('#pdfMsg');if(m)m.textContent=t;};
+  btns.forEach(b=>{b.disabled=true;b.textContent='產生 PDF 中…';});msg('');
+  try{
+    await loadH2P();
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const clean=x=>String(x||'').replace(/[^\p{L}\p{N}]+/gu,'').slice(0,20);
+    const filename='小論文批改回饋_'+clean(s.multi?'全篇一致性':s.name)+(clean(st.title)?'_'+clean(st.title):'')+'.pdf';
+    const blob=await window.html2pdf().set({margin:[12,12,14,12],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pi']}}).from(pdfHtml(s,fb),'string').outputPdf('blob');
+    const r=await savePdf(blob,filename);
+    msg(r==='saved'?'已下載：'+filename:r==='declined'?'已取消下載。':'這個視窗不能下載檔案，請在瀏覽器分頁開啟批改室再試。');
+  }catch(e){msg('PDF 產生失敗，請稍後再試，或改用「複製回饋」。');}
+  finally{pdfBusy=false;document.querySelectorAll('.pdfBtn').forEach((b,i)=>{b.disabled=false;b.textContent=lbl[i]||'下載 PDF';});}
+}
+
 function startPaste(id,prompt,mode,multi){
   const c=sec(id);c.pending={prompt,mode,multi};save();
   if(curId!==id)return;
@@ -725,6 +832,7 @@ $('#out').addEventListener('click',e=>{
   if(e.target.id==='showFb'&&c.pending){const raw=$('#paste').value.trim();if(!raw){$('#pErr').textContent='請先貼上 Claude 的回覆。';return;}
     let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容。請按 Claude 回覆中程式碼區塊的複製按鈕，整段貼上；如果 Claude 還沒寫完，請等它寫完再複製。';return;}
     if(c.pending.multi&&!Array.isArray(fb.rows))fb.rows=[];fb.mode=c.pending.mode;c.fb=fb;delete c.pending;save();load();status('批改完成。');return;}
+  if(e.target.classList.contains('pdfBtn')){makePdf(e.target);return;}
   if(e.target.id!=='cp')return;const fb=sec(curId).fb;if(!fb)return;const b=e.target;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製回饋'},1800)};
   try{navigator.clipboard.writeText(plain(BY[curId],fb)).then(()=>done('已複製'),()=>done('無法複製'));}catch(err){done('無法複製');}
@@ -738,6 +846,56 @@ $('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
 (st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
 const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
 load();
+const LADDER=[
+ {id:'base',name:'① 優等基本盤',sub:'得獎作品幾乎都有，缺一項就先補',items:[
+  ['b1','六大段落標題照官方名稱寫','得獎作品約 85% 完全正確'],
+  ['b2','有研究流程圖，並註明自行繪製','約 90% 的得獎作品有'],
+  ['b3','有第一手資料：問卷、訪談或實地參訪','約 87% 用問卷'],
+  ['b4','研究目的約 4 點，以動詞開頭','得獎作品平均約 4 點'],
+  ['b5','至少用一種商業分析工具（SWOT、4P、STP 等）','約 3/4 做 SWOT'],
+  ['b6','參考文獻約 10 筆，不全是網路資料','中位數 9 筆'],
+  ['b7','篇幅接近 10 頁上限','得獎作品幾乎都寫滿'],
+  ['b8','每個評審向度都不會只拿 1 分','規定：特優、優等不能有任何一項被兩位評審同時給 1 分']]},
+ {id:'plus',name:'② 特優加分',sub:'有做和沒做的作品中，特優所占比例',items:[
+  ['p1','動機放了數據（百分比、金額、人數）','27% 對 19%'],
+  ['p2','動機有引註（作者，年代）','24% 對 18%'],
+  ['p3','有訪談或實地參訪','25% 對 19%'],
+  ['p4','用了 PEST 分析','29% 對 20%'],
+  ['p5','用了 IPA 分析','28% 對 21%'],
+  ['p6','用了 4P 分析','24% 對 17%']]},
+ {id:'gap',name:'③ 拉開差距',sub:'多數得獎作品沒做到，做到就突出',items:[
+  ['g1','結論小標寫成一句發現','約 3 成得獎作品做到'],
+  ['g2','結論逐條呼應研究目的','很多得獎作品結論比目的少'],
+  ['g3','說明問卷設計依據與計分方式','約 15% 做到'],
+  ['g4','畫研究架構圖或概念圖','約 3 成做到'],
+  ['g5','文獻探討有「綜上所述」的整理','約 1 成做到'],
+  ['g6','寫研究限制或後續研究方向','不到 1 成做到']]},
+ {id:'avoid',name:'避開地雷',sub:'勾選代表「我的作品已避開」',items:[
+  ['a1','參考文獻全部是網路資料','有這個問題的作品，特優比例只有 11%'],
+  ['a2','引用維基百科','特優比例 8%'],
+  ['a3','參考文獻少於 6 筆','特優比例 17%'],
+  ['a4','研究目的只有 3 點以下','特優比例 18%'],
+  ['a5','段落標題寫錯','依規定會扣分']]}];
+if(!st.check||typeof st.check!=='object')st.check={};
+function drawLadder(){
+  const cnt=t=>t.items.filter(i=>st.check[i[0]]).length;
+  const [B,P,G,A]=LADDER,nb=cnt(B),np=cnt(P),ng=cnt(G),na=cnt(A);
+  $('#cols4').innerHTML=LADDER.map(t=>{const n=cnt(t);return '<div class="col4'+(t.id==='avoid'?' avoid':'')+'"><h3>'+t.name+'<em>'+n+' / '+t.items.length+'</em></h3><p class="sub">'+t.sub+'</p><div class="mtr"><i style="width:'+(n/t.items.length*100)+'%"></i></div>'+
+    t.items.map(([id,l,e])=>'<label class="ck"><input type="checkbox" data-ck="'+id+'"'+(st.check[id]?' checked':'')+'><span>'+(t.id==='avoid'?'已避開：':'')+l+'</span><small>'+e+'</small></label>').join('')+'</div>';}).join('');
+  const fill=(id,r)=>{const e=$('#'+id);e.querySelector('i').style.width=(r*100)+'%';e.classList.toggle('done',r>=1);};
+  fill('s3a',nb/B.items.length);fill('s3b',np/P.items.length);fill('s3c',ng/G.items.length);
+  let v;
+  if(nb===0&&np===0&&ng===0&&na===0)v='逐項勾選學生作品已經做到的地方，就會顯示它站在哪一階。';
+  else if(nb<B.items.length)v='先補優等基本盤：還差 '+(B.items.length-nb)+' 項。基本盤補齊，才具備優等作品的共同條件。';
+  else if(np>=3)v='基本盤齊了，特優加分有 '+np+' 項：已具備特優作品常見的做法。'+(ng?'再加上 '+ng+' 項拉開差距的做法，會比多數得獎作品更完整。':'再挑幾項「拉開差距」的做法，就能和多數得獎作品拉開距離。');
+  else v='基本盤齊了：具備優等作品的共同條件。特優加分目前 '+np+' 項，多做幾項，特優比例較高。';
+  if(na<A.items.length&&(nb||np||ng||na))v+='另外還有 '+(A.items.length-na)+' 個地雷沒確認避開。';
+  $('#verdict').textContent=v;
+}
+drawLadder();
+$('#cols4').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;st.check[id]=e.target.checked;save();drawLadder();const n=document.querySelector('[data-ck="'+id+'"]');if(n)n.focus();});
+$('#ckClear').addEventListener('click',()=>{st.check={};save();drawLadder();});
+
 function setReady(ok){canAI=!!ok;const r=$('#ready');r.textContent=ok?'已連上 Claude，按一下就批改':'用複製批改指令的方式批改';r.className=ok?'ok':'';
   $('#gPub').hidden=!!ok;$('#gAI').hidden=!ok;$('#gH').textContent=ok?'怎麼批改：按一下就出結果':'怎麼批改：複製指令給你自己的 Claude';
   if(!busy)$('#go').textContent=goLabel(BY[curId]);}
