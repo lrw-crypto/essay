@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小論文引導室（商業類・學生用）</title>
+<meta name="description" content="給高中職學生用的商業類小論文引導：依特優作品整理的寫作公式，一步一步用自己的話寫出六大段落，邊寫邊自我檢查，最後組合成草稿交給老師批改。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131517);--ink:light-dark(#1b1b1d,#ecebe7);--mut:light-dark(#5d6168,#a6aab0);--c:light-dark(#0b7a5a,#5fd3aa);--head:light-dark(#0b7a5a,#0d3b2e);--zone:light-dark(#eef8f4,#16211d);--line:light-dark(#d9e6e1,#2c3833);--hl:light-dark(#ffe45c,#5a4b00);--warn:light-dark(#b45309,#fbbf6b);--ok:light-dark(#0b7a5a,#5fd3aa);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a{color:var(--c)}
+.mut{color:var(--mut)}
+.head{background:var(--head);color:#fff;padding-bottom:0}
+.head .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+.head p{margin:8px 0 0;max-width:44em;opacity:.95}
+.head a{color:#fff;font-weight:500}
+.tabs{display:flex;gap:4px;margin:22px auto 0;max-width:1180px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;color:#fff;padding:10px 15px 12px;min-height:46px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:500;opacity:.88}
+.tabs button b{font-family:var(--serif);margin-right:6px;font-weight:900}
+.tabs button:hover{opacity:1;background:rgba(255,255,255,.12)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs button[aria-selected=true] b{color:var(--c)}
+.tabs .pr{display:inline-block;font-size:12px;margin-left:6px;opacity:.85}
+.rule{background:var(--zone);border-bottom:1px solid var(--line);padding-block:14px;padding-inline:max(5vw,16px);font-size:15px}
+.rule b{color:var(--c)}
+.type{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.type label{flex:1 1 240px;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--bg)}
+.type label:has(input:checked){border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.type input{margin-top:.45em;accent-color:var(--c)}
+.type small{display:block;color:var(--mut);font-size:13px;line-height:1.5}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.sec-h h2 span{color:var(--c)}
+.lead{margin:8px 0 0;max-width:62em}
+.grid{display:grid;gap:clamp(20px,3vw,36px);grid-template-columns:minmax(0,1fr);margin-top:22px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.step h3{font-size:19px;display:flex;gap:10px;align-items:baseline}
+.step h3 i{font-style:normal;font-family:var(--serif);font-weight:900;color:var(--c);font-size:22px}
+.sk{margin:8px 0 10px;padding:10px 12px;background:var(--zone);border-radius:8px;line-height:1.9}
+.sk .bl{background:var(--hl);border-radius:3px;padding:0 3px}
+.why{font-size:14px;color:var(--mut);margin:0 0 8px}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);resize:vertical;min-height:88px;line-height:1.8}
+textarea:focus{border-color:var(--c)}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13.5px}
+.chk span{border-radius:999px;padding:1px 10px;border:1.5px solid var(--line);color:var(--mut)}
+.chk span.y{border-color:var(--ok);color:var(--ok)}
+.chk span.n{border-color:var(--warn);color:var(--warn)}
+aside .box{background:var(--zone);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+aside h3{font-size:18px;margin-bottom:6px}
+aside ul{margin:0;padding-left:1.2em;font-size:15px}
+aside li{margin-bottom:6px}
+.cl label{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin-bottom:8px;cursor:pointer}
+.cl input{margin-top:.45em;accent-color:var(--c)}
+.btn{border:1.5px solid var(--c);background:var(--bg);color:var(--c);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.btn.go{background:var(--c);color:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#st{min-height:1.6em;font-size:14px;color:var(--c);margin:8px 0 0}
+pre#draft{white-space:pre-wrap;background:var(--zone);border-radius:12px;padding:18px 20px;font:15px/1.9 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;max-height:70vh;overflow:auto}
+.match{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.match th,.match td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.match th{font-size:13px;color:var(--mut);font-weight:500}
+footer{background:var(--zone);font-size:14px;color:var(--mut)}
+footer p{margin:0 0 6px;max-width:70em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band head">
+  <div class="wrap">
+    <div>
+      <h1>小論文引導室</h1>
+      <p>商業類・學生用｜照特優作品的寫作公式，一步一步用自己的話寫出六大段落。寫完組合成草稿，交給老師用批改室批改。</p>
+    </div>
+    <p><a href="../">← 回首頁</a><br><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站得獎作品查詢 ↗</a></p>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="寫作步驟"></nav>
+</header>
+
+<div class="rule"><div class="wrap"><b>規定提醒：</b>比賽規定文章內容（含摘要、改寫、圖表）不得以 AI 工具生成。這裡沒有 AI，只有公式和自我檢查；〔　〕裡的內容要你自己查、自己寫，不要整句照抄範例。草稿只存在這台裝置的瀏覽器。</div></div>
+
+<main class="band"><div class="wrap" id="main"></div></main>
+
+<footer class="band"><div class="wrap">
+  <p>公式來源：逐篇閱讀中學生網站商業類特優作品 55 篇全文（梯次 1140315、1141015、1150313、1151015），再對照 1150313、1151015 兩梯次優等 140 篇整理。數字是程式辨識全文得出的概略統計；「特優常做」不代表「做了就特優」，做法要配合你的題目。</p>
+  <p>依據：<a href="https://www.hs.ntnu.edu.tw/static/webroot/G162269158722735/application/NN176904473304626.pdf" target="_blank" rel="noopener">格式說明暨評審要點</a>、<a href="https://www.hs.ntnu.edu.tw/static/webroot/G162269158722735/application/NN170717733058793.pdf" target="_blank" rel="noopener">引註及參考文獻格式範例</a>。每屆規定可能微調，投稿前請以中學生網站公告為準。</p>
+</div></footer>
+
+<script>
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bl=s=>esc(s).replace(/〔([^〕]*)〕/g,'<span class="bl">〔$1〕</span>');
+const CITE=/[（(][^（）()]{0,40}?(19|20)\d{2}[^（）()]{0,12}[）)]/;
+const NUM=/\d+(\.\d+)?\s*(%|％|萬|億|人|元|家|份|倍)/;
+const items=t=>(t.match(/(（[一二三四五六七八九十]）|\([一二三四五六七八九十]\))/g)||[]).length;
+const has=(re,t)=>re.test(t);
+
+const TYPES=[
+ {id:'A',name:'個案行銷型',d:'研究一間店家、一個品牌，或兩個品牌對決。約 6 成特優是這型。'},
+ {id:'B',name:'議題行為型',d:'研究一群人面對一個現象，例如課金、包裝、補習。約 1/4。'},
+ {id:'C',name:'實作企劃型',d:'自己做作品（桌遊、繪本、貼圖、影片）再推廣。約 15%。'}];
+
+// 每一步：k 名稱、sk 句型骨架、why 為什麼、chk 自動檢查 [標籤, 函式]
+const SEC=[
+ {id:'title',no:'題',name:'篇名',lead:'特優篇名多半是「吸睛主標＋學術副標」：主標用「」把關鍵字嵌進雙關或成語，副標交代對象、工具和變項。',steps:[
+   {k:'主標',sk:'「〔關鍵字〕」嵌進成語或雙關；或用一個問句、一組對仗',why:'特優用「」雙關的比例較高（53% 對 42%）。',ph:'例如：「〇」〇〇〇，「〇」〇〇〇'},
+   {k:'副標',sk:'〔研究對象〕之〔分析工具〕與〔要調查的變項〕之探討',why:'副標裡寫的工具和變項，後面的目的、方法、結論都要用同一個詞。',chk:[['寫出對象或「以〇〇為例」',t=>/為例|之|的/.test(t)]]}],
+  checks:['主標有用「」標出關鍵字','副標寫出研究對象','副標寫出要調查的變項（例如滿意度、消費行為）']},
+ {id:'intro',no:'壹',name:'前言',lead:'動機像漏斗：從大現象收斂到你要回答的問題，中間放一個有出處的數字。特優動機有數據的比例 50%，優等只有 24%，是前言裡差最多的一項。',steps:[
+   {k:'現象句',sk:'近年來，〔產業或社會現象〕……',why:'也可以用一句比喻、一個問題，或你實際走訪看到的事情開場。'},
+   {k:'數據句',sk:'根據〔機構或作者〕（〔年〕）的統計，〔數字＋單位〕……，由此可見〔現象的規模〕。',why:'去政府統計、產業報告、新聞找一個數字，附上（作者，年代）。',chk:[['有數字',t=>has(NUM,t)],['有引註（作者，年代）',t=>has(CITE,t)]]},
+   {k:'缺口句',sk:'〔作者〕（〔年〕）指出〔觀點〕；然而，〔高職生／在地店家／這個品牌〕的情況較少被討論。',why:'說清楚為什麼值得研究，不要寫成「讓大家更了解」。',chk:[['有引註',t=>has(CITE,t)]]},
+   {k:'收斂句',sk:'因此，本研究以〔對象〕為例，探討〔變項〕，並根據研究結果提出給〔誰〕的具體建議。',chk:[['有「因此」收斂',t=>/因此|故|基於/.test(t)]]},
+   {k:'研究目的',sk:'（一）了解〔對象〕的起源、經營理念與特色\n（二）比較〔對象〕與〔競爭者〕在〔面向〕上的差異\n（三）運用 SWOT、STP、4P 分析〔對象〕的行銷策略\n（四）透過問卷與訪談，調查〔族群〕的消費行為與滿意度\n（五）根據研究結果提出具體建議，供〔業者〕參考',why:'約 85% 的特優寫 4 點以上，動詞由淺到深：了解 → 比較 → 分析 → 調查 → 提出。每一點都要有方法回答、有結論對應。',ph:'（一）\n（二）\n（三）\n（四）\n（五）',chk:[['4 點以上',t=>items(t)>=4],['最後一點是提出建議',t=>/建議/.test(t.split(/\n/).filter(x=>x.trim()).slice(-1)[0]||'')]]}],
+  typeNote:{C:'實作企劃型在（四）前加一點：「設計〔作品〕，並透過試用問卷了解其推廣成效」。',B:'議題行為型可把（一）改成「整理〔概念〕的相關文獻」，（三）改成「針對〔產業〕進行 PEST 外部環境分析」。'},
+  checks:['動機有一個附（作者，年代）的數字','動機最後用「因此，本研究……」收斂','研究目的 4 到 5 點，用動詞開頭','研究方法、流程沒有寫在前言']},
+ {id:'literature',no:'貳',name:'文獻探討',lead:'小節對應研究目的（一）（二），每一節用三段式：主題句、兩位以上作者對話、「綜上所述」連回本研究。只有約 1 成作品寫了「綜上所述」，寫了就比多數完整。',steps:[
+   {k:'小節安排',sk:'',why:'先列出你的小節標題（一、二、三……），每一節對應一個目的或一個概念。',byType:{A:'一、〔產業或產品〕的起源與現況 → 二、〔店家〕介紹與經營理念 → 三、〔店家〕與競爭者的差異 → 四、行銷理論或顧客滿意度定義',B:'一、〔核心概念〕定義 → 二、〔理論或模型，例如消費決策五階段〕 → 三、相關研究的發現',C:'一、〔文化或產品〕背景 → 二、名詞定義 → 三、推廣或行銷理論 → 四、與 SDGs 的關聯'}},
+   {k:'主題句',sk:'〔概念〕是指……'},
+   {k:'作者對話',sk:'〔作者A〕（〔年〕）認為……；〔作者B〕（〔年〕）則進一步指出……。',why:'同一個概念整合兩位以上作者，改寫要註明出處；直接引用不超過 50 字，要加「」和粗體。',chk:[['兩處以上引註',t=>(t.match(new RegExp(CITE.source,'g'))||[]).length>=2]]},
+   {k:'綜合連回',sk:'綜上所述，〔自己整理的一句話〕。因此，本研究將以〔構面〕設計問卷／分析〔對象〕。',chk:[['有「綜上所述」',t=>/綜上所述|綜合上述|綜合以上/.test(t)],['連回本研究',t=>/本研究|本組/.test(t)]]}],
+  checks:['每一小節都有（作者，年代）','同一概念整合兩位以上作者','每節最後用「綜上所述」連回本研究','沒有大段照抄官網或維基百科','SWOT 的 S、W 是內部，O、T 是外部']},
+ {id:'method',no:'參',name:'研究方法',lead:'公式是「文獻＋問卷＋一種第一手資料＋流程圖」。做了訪談的特優 54%，優等只有 19%，是全篇差距最大的一項：去訪問老闆、店員或專家吧。',steps:[
+   {k:'文獻分析法',sk:'本組透過〔臺灣博碩士論文系統、期刊資料庫、官網〕蒐集〔關鍵字〕相關資料，作為〔分析工具／問卷題目〕的依據。'},
+   {k:'問卷調查法',sk:'本組以 Google 表單編製「〔問卷名稱〕」，題目參考〔作者〕（〔年〕），分〔構面〕共〔題數〕題，採李克特五點量表；於〔起訖日期〕針對〔對象〕發放，回收〔份數〕份，有效問卷〔份數〕份，回收率〔%〕。',why:'寫出問卷設計依據和計分方式的作品很少，寫了就是加分。',chk:[['寫出發放日期',t=>/\d+\s*年|\d+\s*月/.test(t)],['寫出有效份數',t=>/有效/.test(t)],['寫出設計依據（引註）',t=>has(CITE,t)],['寫出計分方式',t=>/李克特|五點|Likert/i.test(t)]]},
+   {k:'實地訪談法',sk:'本組於〔日期〕前往〔地點〕訪談〔受訪者身分〕（以下稱受訪者A），依訪談大綱提問〔題數〕題，了解〔對應目的的內容〕。',why:'可以換成實地參訪法（特優 50% 對優等 18%）。訪談大綱放附錄或分析段。',chk:[['寫出日期',t=>/\d+\s*年|\d+\s*月/.test(t)],['受訪者代碼',t=>/受訪者\s*[A-ZＡ-Ｚ一二三]/.test(t)]]},
+   {k:'實作企劃法',sk:'本組依〔分析結果〕設計〔作品〕，並於〔場合〕讓〔人數〕位〔對象〕試用，以問卷了解推廣成效。',onlyType:'C'},
+   {k:'研究流程圖',sk:'確定主題 → 文獻蒐集 → 問卷與訪談設計 → 發放與訪談 → 資料分析 → 結論與建議',why:'畫成圖，圖的編號和標題放上方靠左，下方註明「資料來源：本組自行繪製」。這裡先寫出步驟。'}],
+  checks:['每個方法都寫了對誰、何時、怎麼做、多少份','有訪談或實地參訪','有研究流程圖並註明自行繪製','每一個研究目的都有方法回答']},
+ {id:'analysis',no:'肆',name:'研究分析與結果',lead:'分成工具段、問卷段、訪談段，每張圖表後面都接「數字句＋意義句＋連結句」。約 85% 的特優把 SWOT 延伸成 SO、WO、ST、WT 策略。',steps:[
+   {k:'工具段',sk:'〔工具〕主要用來評估……（〔作者〕，〔年〕）。本研究以此分析〔對象〕，如表〔○〕。',why:'一個工具一個小節：PEST → SWOT → STP → 4P，選能回答目的的 2 到 4 個。有五力分析的作品特優比例反而較低，工具不是越多越好。',byType:{B:'議題行為型常用 PEST 看外部環境，再依理論構面分析問卷。',C:'實作企劃型先介紹作品，再用 SWOT、STP、4P 分析作品的推廣。'}},
+   {k:'SWOT 交叉策略',sk:'SO 策略：利用〔優勢〕掌握〔機會〕……\nWO 策略：……\nST 策略：……\nWT 策略：……',onlyType:'AC',chk:[['四種策略都有',t=>/SO/.test(t)&&/WO/.test(t)&&/ST/.test(t)&&/WT/.test(t)]]},
+   {k:'問卷樣本',sk:'本研究於〔日期〕發放問卷〔份數〕份，有效問卷〔份數〕份，回收率〔%〕；受訪者以〔性別／年級／職業〕居多（〔%〕）。',chk:[['有效份數',t=>/有效/.test(t)],['有百分比',t=>/%|％/.test(t)]]},
+   {k:'數字句',sk:'由表〔○〕可知，〔選項〕占〔○%〕（〔○〕人），居首；其次為〔選項〕（〔○%〕）。',chk:[['指出表圖編號',t=>/[表圖]\s*[一二三四五六七八九十\d]/.test(t)],['有百分比',t=>/%|％/.test(t)]]},
+   {k:'意義句',sk:'由此可知／值得注意的是，〔族群〕在〔情境〕時較重視〔因素〕。',why:'不要把百分比再念一次，要說它代表什麼。'},
+   {k:'連結句',sk:'這與〔作者〕（〔年〕）的發現一致／不同，可能原因是……；或：因此〔業者〕可從〔具體做法〕著手。'},
+   {k:'訪談段',sk:'訪談問題：〔問題〕｜訪談分析結果：〔歸納 2 到 3 句〕。因此，……',why:'用兩欄表格歸納，不貼逐字稿；內文引用寫（受訪者A，年月日）。'}],
+  checks:['依研究目的分節','每張圖表都有編號、標題（上方靠左）和資料來源','每張圖表後都有文字解讀','SWOT 有延伸出交叉策略','同類題目合併成一張表，沒有一題一圖']},
+ {id:'conclusion',no:'伍',name:'研究結論與建議',lead:'一個目的一條結論，小標寫成一句發現，內文指回圖表編號；建議一條對一條結論。把小標寫成一句發現的作品只有約 1/3，是你超越多數人的機會。',steps:[
+   {k:'結論小標',sk:'（一）〔主詞〕＋〔是／為／呈現／優於／不足〕＋〔發現〕',why:'例如「推廣與通路發展不足，影響客源拓展」，不要只寫「問卷分析」。下方「全篇對照」會幫你數目的和結論的條數。',ph:'（一）\n（二）\n（三）\n（四）'},
+   {k:'結論內文',sk:'根據表〔○〕之〔工具或問卷〕，〔關鍵數字〕。這反映出〔意義〕。若〔對象〕未能〔做到什麼〕，可能〔後果〕。',why:'結論只寫研究發現，不放新資料、不再引新文獻、不寫心得。',chk:[['指回表圖編號',t=>/[表圖]\s*[一二三四五六七八九十\d]/.test(t)],['有數字',t=>/\d/.test(t)]]},
+   {k:'建議',sk:'（一）〔強化／推出／簡化／結合〕＋〔具體做法〕\n根據結論〔○〕（表〔○〕），〔問題或機會〕。本組建議〔誰〕可〔做什麼〕，以〔預期效果〕。',why:'3 到 5 條，分對象寫：業者、消費者、政府或學校。',chk:[['寫出根據哪條結論',t=>/根據|依據/.test(t)],['寫出對象',t=>/業者|店家|企業|政府|學校|消費者|品牌/.test(t)]]},
+   {k:'研究限制',sk:'三、研究限制與未來方向：本研究樣本只有〔範圍〕、調查期間〔長度〕，未來可〔延伸方向〕。',why:'寫的作品不到 1 成，寫了就是少數。'}],
+  checks:['結論條數和研究目的一樣多，順序相同','結論小標寫成一句發現','結論沒有新資料、新文獻或心得','每條建議都說得出根據哪一條結論','寫了研究限制']},
+ {id:'references',no:'陸',name:'參考文獻',lead:'約 10 筆，不全是網路資料。特優約 9 成列了期刊，約半數列了碩博士論文；全是網路資料的作品特優比例只有 11%。',steps:[
+   {k:'參考文獻清單',sk:'書籍：作者（年）。書名。出版者。\n期刊：作者（年）。篇名。期刊名，卷（期），頁碼。\n學位論文：作者（年）。篇名。〇〇大學〇〇研究所：碩士論文。\n網路：作者或網站名稱（年月日）。文章名稱。網址。',why:'一行一筆。組合建議：期刊 2 到 3＋論文 2 到 3＋書籍 1 到 2＋統計 1＋新聞或官網 2 到 3。',ph:'一行一筆',chk:[['3 筆以上',t=>t.split('\n').filter(x=>x.trim()).length>=3],['不全是網路',t=>{const L=t.split('\n').filter(x=>x.trim());return L.length>0&&L.some(x=>!/https?:\/\/|www\./i.test(x));}],['有期刊或論文',t=>/學報|期刊|季刊|碩士|博士|（\d+）|\(\d+\)/.test(t)]]}],
+  checks:['內文有引用的都列了，列了的內文都有引用','沒有論壇、問答、聊天網站或 AI 內容','訪談沒有列入參考文獻','中文用全形標點']}
+];
+const ORDER=[...SEC.map(s=>s.id),'match','draft'];
+
+const KEY='xlw-guide-biz-v1';
+let st={type:'A',cur:'title',v:{},ck:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object')st=Object.assign(st,x);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const vis=s=>s.steps.filter(p=>!p.onlyType||p.onlyType.includes(st.type));
+const val=(sid,i)=>st.v[sid+'.'+i]||'';
+function prog(s){const p=vis(s);const n=p.filter(x=>val(s.id,s.steps.indexOf(x)).replace(/\s/g,'').length>=4).length;return n+'/'+p.length;}
+
+function tabs(){
+  $('#tabs').innerHTML=SEC.map(s=>'<button role="tab" data-id="'+s.id+'" aria-selected="'+(st.cur===s.id)+'"><b>'+s.no+'</b>'+s.name+'<span class="pr">'+prog(s)+'</span></button>').join('')+
+   '<button role="tab" data-id="match" aria-selected="'+(st.cur==='match')+'"><b>對</b>全篇對照</button><button role="tab" data-id="draft" aria-selected="'+(st.cur==='draft')+'"><b>稿</b>組合草稿</button>';
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.id));
+}
+function chkHtml(p,t){if(!p.chk||!t.trim())return'';return '<div class="chk">'+p.chk.map(c=>{const ok=c[1](t);return '<span class="'+(ok?'y':'n')+'">'+(ok?'✓ ':'△ ')+esc(c[0])+'</span>'}).join('')+'</div>';}
+
+function viewSec(s){
+  const typeBox=s.id==='title'?'<h3 style="font-size:19px;margin-top:6px">先選你的題型</h3><div class="type">'+TYPES.map(t=>'<label><input type="radio" name="tp" value="'+t.id+'"'+(st.type===t.id?' checked':'')+'><span><b>'+t.id+' '+esc(t.name)+'</b><small>'+esc(t.d)+'</small></span></label>').join('')+'</div>':'';
+  const tn=s.typeNote&&s.typeNote[st.type]?'<p class="why" style="margin-top:4px">'+esc(s.typeNote[st.type])+'</p>':'';
+  const steps=vis(s).map((p,j)=>{const i=s.steps.indexOf(p);const sk=(p.byType&&p.byType[st.type])||p.sk;const t=val(s.id,i);
+    return '<div class="step"><h3><i>'+(j+1)+'</i>'+esc(p.k)+'</h3>'+(sk?'<div class="sk">'+bl(sk).replace(/\n/g,'<br>')+'</div>':'')+(p.why?'<p class="why">'+esc(p.why)+'</p>':'')+
+     '<textarea data-k="'+s.id+'.'+i+'" aria-label="'+esc(p.k)+'" placeholder="'+esc(p.ph||'用自己的話寫……')+'" rows="'+(p.ph&&p.ph.includes('\n')?5:3)+'">'+esc(t)+'</textarea><div data-c="'+s.id+'.'+i+'">'+chkHtml(p,t)+'</div></div>';}).join('');
+  const cl=(s.checks||[]).map((c,i)=>'<label><input type="checkbox" data-ck="'+s.id+'.'+i+'"'+(st.ck[s.id+'.'+i]?' checked':'')+'>'+esc(c)+'</label>').join('');
+  return '<div class="sec-h"><h2><span>'+(s.no==='題'?'':s.no+'、')+'</span>'+esc(s.name)+'</h2></div><p class="lead">'+esc(s.lead)+'</p>'+typeBox+tn+
+   '<div class="grid"><div>'+steps+'</div><aside><div class="box cl"><h3>寫完自我檢查</h3>'+cl+'</div><div class="box"><h3>怎麼用</h3><ul><li>黃色〔　〕是你要自己查、自己寫的地方。</li><li>框下方的 ✓ 和 △ 是自動檢查，△ 表示還可以補。</li><li>寫好的內容會自動存在這台裝置；全部寫完到「組合草稿」複製給老師。</li></ul></div>'+
+   '<div class="acts"><button class="btn" id="prev">← 上一步</button><button class="btn go" id="next">下一步 →</button></div></aside></div>';
+}
+function viewMatch(){
+  const g=val('intro',4),c=val('conclusion',0),r=val('conclusion',2);
+  const split=t=>t.split('\n').map(x=>x.trim()).filter(x=>/^(（[一二三四五六七八九十]）|\([一二三四五六七八九十]\))/.test(x));
+  const G=split(g),C=split(c),R=split(r),n=Math.max(G.length,C.length,1);
+  let rows='';for(let i=0;i<n;i++)rows+='<tr><td>'+esc(G[i]||'（沒有對應的目的）')+'</td><td>'+esc(C[i]||'（還沒有結論）')+'</td></tr>';
+  const msg=!G.length?'先到「壹、前言」寫研究目的，記得用（一）（二）編號。':G.length===C.length?'目的 '+G.length+' 點、結論 '+C.length+' 條，數量對上了。再確認每一列的內容真的在回答同一件事。':'目的 '+G.length+' 點、結論 '+C.length+' 條，數量對不上。每一個目的都要有一條結論，介紹型的目的也一樣。';
+  return '<div class="sec-h"><h2><span>對、</span>全篇對照</h2></div><p class="lead">把研究目的和結論小標並排，一列一列看有沒有對上。這是全國得獎作品的共同弱點，對齊了就贏過很多人。</p><p><b>'+esc(msg)+'</b></p><div style="overflow-x:auto"><table class="match"><thead><tr><th>研究目的（壹）</th><th>結論小標（伍）</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p class="why" style="margin-top:14px">建議共 '+R.length+' 條。每條建議都要寫出根據哪一條結論；方法、結論或建議裡多出來、沒有對應任何目的的內容，不是刪掉，就是回頭補進研究目的。</p>';
+}
+function draftText(){
+  const L=[];const t1=val('title',0).trim(),t2=val('title',1).trim();
+  if(t1||t2)L.push('篇名：'+t1+(t1&&t2?'——':'')+t2,'');
+  SEC.filter(s=>s.id!=='title').forEach(s=>{L.push(s.no+'、'+s.name);vis(s).forEach(p=>{const t=val(s.id,s.steps.indexOf(p)).trim();if(t)L.push('【'+p.k+'】',t);});L.push('');});
+  return L.join('\n').trim();
+}
+function viewDraft(){
+  return '<div class="sec-h"><h2><span>稿、</span>組合草稿</h2></div><p class="lead">把每一步寫的內容依六大段落排好。【】是步驟名稱，整理成正式文章時要拿掉，並把句子串成通順的段落。複製後交給老師，老師會在小論文批改室逐節批改。</p>'+
+   '<div class="acts" style="margin:14px 0"><button class="btn go" id="cpD">複製草稿</button><button class="btn" id="dlD">下載成文字檔</button><button class="btn" id="clrA">清空全部重新開始</button></div><p id="st" role="status"></p><pre id="draft">'+esc(draftText()||'還沒有內容。先從「篇名」開始寫。')+'</pre>';
+}
+function go(id){if(!ORDER.includes(id))id='title';st.cur=id;save();render();history.replaceState(null,'','#'+id);window.scrollTo({top:0});}
+function render(){
+  tabs();const s=SEC.find(x=>x.id===st.cur);
+  $('#main').innerHTML=s?viewSec(s):st.cur==='match'?viewMatch():viewDraft();
+  document.querySelectorAll('textarea[data-k]').forEach(ta=>ta.addEventListener('input',()=>{st.v[ta.dataset.k]=ta.value;save();
+    const [sid,i]=ta.dataset.k.split('.');const sec=SEC.find(x=>x.id===sid);$('[data-c="'+ta.dataset.k+'"]').innerHTML=chkHtml(sec.steps[+i],ta.value);
+    const b=document.querySelector('#tabs button[data-id="'+sid+'"] .pr');if(b)b.textContent=prog(sec);}));
+  document.querySelectorAll('input[data-ck]').forEach(c=>c.addEventListener('change',()=>{st.ck[c.dataset.ck]=c.checked;save();}));
+  document.querySelectorAll('input[name=tp]').forEach(r=>r.addEventListener('change',()=>{st.type=r.value;save();render();}));
+  const k=ORDER.indexOf(st.cur);
+  if($('#prev')){$('#prev').disabled=k===0;$('#prev').onclick=()=>go(ORDER[k-1]);$('#next').onclick=()=>go(ORDER[k+1]);}
+  if($('#cpD')){
+    $('#cpD').onclick=async()=>{const t=draftText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}
+      if(!ok){const r=document.createRange();r.selectNodeContents($('#draft'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
+      $('#st').textContent=ok?'已複製草稿。':'瀏覽器不讓複製，已幫你選取草稿，請按 Ctrl+C。';};
+    $('#dlD').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([draftText()],{type:'text/plain;charset=utf-8'}));a.download='小論文草稿.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+    $('#clrA').onclick=()=>{if(!$('#clrA').dataset.sure){$('#clrA').dataset.sure='1';$('#clrA').textContent='再按一次確定清空';return;}st={type:st.type,cur:'title',v:{},ck:{}};save();go('title');};
+  }
+}
+const h=location.hash.slice(1);if(ORDER.includes(h))st.cur=h;
+render();
+</script>
+</body>
+</html>

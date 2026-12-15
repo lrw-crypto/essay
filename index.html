@@ -15,7 +15,7 @@ if(/^(intro|literature|method|analysis|conclusion|references|consistency)$/.test
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#131517);--ink:light-dark(#1b1b1d,#ecebe7);--mut:light-dark(#5d6168,#a6aab0);--line:light-dark(#e2e2e6,#30343a);--zone:light-dark(#f6f6f8,#1b1e21);
---biz:light-dark(#c8102e,#ff7385);--bizz:light-dark(#fdf2f3,#2a1a1d);--eng:light-dark(#1557b0,#7fb3ff);--engz:light-dark(#f0f5fd,#18212e);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+--biz:light-dark(#c8102e,#ff7385);--bizz:light-dark(#fdf2f3,#2a1a1d);--eng:light-dark(#1557b0,#7fb3ff);--engz:light-dark(#f0f5fd,#18212e);--stu:light-dark(#0b7a5a,#5fd3aa);--stuz:light-dark(#eef8f4,#16211d);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
@@ -33,6 +33,10 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
 .card .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--c)}
 .biz{--c:var(--biz);--z:var(--bizz)}
 .eng{--c:var(--eng);--z:var(--engz)}
+.stu{--c:var(--stu);--z:var(--stuz)}
+.sp{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+.sp h1{font-size:clamp(30px,5vw,44px)}
+.sp .pick{grid-template-columns:minmax(0,1fr)}
 .note{margin-top:32px;font-size:14px;color:var(--mut);max-width:62em}
 .note a{color:inherit}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -62,6 +66,22 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
       <span class="go">進入工程技術類批改室 →</span>
     </a>
   </div>
+  <section class="sp" aria-labelledby="spH">
+    <h1 id="spH">小論文引導室</h1>
+    <p class="lead">學生用｜不用登入、沒有 AI。照特優作品整理出的寫作公式，一步一步用自己的話寫，邊寫邊自我檢查，寫完交給老師批改。</p>
+    <div class="pick">
+      <a class="card stu" href="guide/">
+        <h2>商業類引導室</h2>
+        <p>從篇名、前言到參考文獻，每一步都有句型骨架、為什麼這樣寫，以及自動檢查。</p>
+        <ul>
+          <li>先選題型：個案行銷型、議題行為型、實作企劃型</li>
+          <li>公式來自 55 篇商業類特優全文，並對照 140 篇優等</li>
+          <li>「全篇對照」並排研究目的和結論；寫完組合成草稿交給老師</li>
+        </ul>
+        <span class="go">進入小論文引導室 →</span>
+      </a>
+    </div>
+  </section>
   <p class="note">兩個批改室的草稿分開存放在這台裝置的瀏覽器裡，不會互相蓋掉。批改的用量算在老師自己的 Claude 帳號。使用說明請見 <a href="https://github.com/lrw-crypto/essay#readme">README</a>。比賽規定內文不得以 AI 工具生成，批改結果是老師示範，學生要理解後用自己的話改寫。</p>
 </main>
 </body>
