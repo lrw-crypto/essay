@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小論文批改室</title>
-<meta name="claude:search" content="高中職商業類小論文的批改工具。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
+<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用，頁首列出先登入 Claude 再開啟的使用步驟。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ a{color:var(--blue)}
   <div class="wrap">
     <div>
       <h1>小論文批改室</h1>
-      <p>商業類｜選一節、貼上學生寫的內容，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題、改法與修訂對照。</p>
+      <p>商業類・老師專用｜選一節、貼上學生寫的內容，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題、改法與修訂對照。</p>
     </div>
     <p><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站得獎作品查詢 ↗</a></p>
   </div>
@@ -59,6 +59,36 @@ a{color:var(--blue)}
     <button role="tab" data-id="consistency"><b>全</b>全篇一致性檢查</button>
   </nav>
 </header>
+
+<style>
+.guide{background:var(--zone);border-bottom:1px solid var(--line);padding-block:18px 20px}
+.gh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.gh h2{font-size:clamp(19px,2.2vw,22px);margin-right:auto}
+#ready{font-size:14px;border-radius:999px;padding:2px 12px;border:1.5px solid var(--mut);color:var(--mut);white-space:nowrap}
+#ready.ok{border-color:var(--blue);color:var(--blue)}
+#ready.no{border-color:var(--red);color:var(--red);font-weight:700}
+#gToggle{min-height:40px;padding:6px 14px;font-size:15px}
+.gsteps{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin:14px 0 10px;padding:0;list-style:none;counter-reset:g}
+@media(min-width:860px){.gsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.gsteps li{counter-increment:g;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px}
+.gsteps li::before{content:counter(g);font-family:var(--serif);font-weight:900;font-size:28px;color:var(--red);line-height:1.05}
+.gsteps b{display:block}
+.gsteps span{display:block;font-size:15px;color:var(--mut)}
+.gnote{font-size:14px;color:var(--mut);margin:0}
+</style>
+<section class="band guide" aria-labelledby="gH">
+  <div class="wrap">
+    <div class="gh"><h2 id="gH">老師使用前：先登入 Claude，再開啟批改室</h2><span id="ready">檢查能否批改中…</span><button class="btn" id="gToggle" aria-expanded="true" aria-controls="gBody">收起</button></div>
+    <div id="gBody">
+      <ol class="gsteps">
+        <li><div><b>先登入 Claude</b><span>在瀏覽器登入 claude.ai，免費版也可以。第一次使用請到「設定 > 功能」開啟「程式碼執行與檔案建立」。</span></div></li>
+        <li><div><b>再用分享連結開啟批改室</b><span>在瀏覽器新分頁打開收到的連結。不要用聊天旁邊的預覽窗，那裡不能批改。</span></div></li>
+        <li><div><b>第一次批改時按「允許」</b><span>按下「請老師批改」會詢問是否允許這個頁面使用 Claude，按允許即可。用量算在老師自己的帳號。</span></div></li>
+      </ol>
+      <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「複製回饋」轉交。給學生的回饋建議選「只給改寫提示」，因為比賽規定內文不得以 AI 生成。</p>
+    </div>
+  </div>
+</section>
 
 <style>
 .work .wrap{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);align-items:start}
@@ -683,7 +713,14 @@ $('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
 (st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
 const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
 load();
-getSample();
+const setReady=ok=>{const r=$('#ready');r.textContent=ok?'已連上 Claude，可以批改':'這個視窗不能直接批改，請照步驟 2 開啟';r.className=ok?'ok':'no';};
+(async()=>{for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
+  if(!(window.claude&&window.claude.use)){setReady(false);return;}
+  if(!sampP)sampP=window.claude.use('sample').then(x=>x||null,()=>null);
+  setReady(!!(await sampP));})();
+const gShow=open=>{$('#gBody').hidden=!open;const b=$('#gToggle');b.textContent=open?'收起':'展開步驟';b.setAttribute('aria-expanded',open?'true':'false');};
+gShow(!st.guideHidden);
+$('#gToggle').addEventListener('click',()=>{st.guideHidden=!st.guideHidden;save();gShow(!st.guideHidden);});
 }
 </script>
 </body>
