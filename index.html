@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小論文批改室</title>
-<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用：貼上學生內容後複製批改指令到自己的 Claude，再把回覆貼回來顯示批改結果；在 claude.ai 開啟時可一鍵批改。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，可把批改結果下載成 PDF 給學生，並以得獎條件階梯自我檢核，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
+<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用：貼上學生內容後複製批改指令到自己的 Claude，再把回覆貼回來顯示批改結果；在 claude.ai 開啟時可一鍵批改。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，可把批改結果下載成 PDF 給學生，並列出想拿優等、特優要具備的條件統計，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -273,37 +273,33 @@ pre{white-space:pre-wrap;font-size:14px}
 .st3{border-radius:12px;padding:14px 16px;background:var(--zone);border:2px solid var(--line);position:relative;overflow:hidden}
 .st3 b{display:block;font-family:var(--serif);font-size:20px}
 .st3 span{font-size:14px;color:var(--mut)}
-.st3 i{position:absolute;left:0;bottom:0;height:6px;background:var(--red);display:block}
-.st3.done{border-color:var(--red)}
 @media(min-width:760px){.st3:nth-child(1){min-height:96px}.st3:nth-child(2){min-height:122px}.st3:nth-child(3){min-height:148px}}
-#verdict{font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);line-height:1.45;margin:16px 0 4px}
-.cols4{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+.cols4{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:26px}
 @media(min-width:640px){.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.col4 h3{font-size:19px;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.col4 h3 em{font-style:normal;font-family:var(--serif);color:var(--red);font-size:18px;white-space:nowrap}
-.col4 .sub{font-size:14px;color:var(--mut);margin:0 0 8px}
-.col4 .mtr{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:8px}
-.col4 .mtr i{display:block;height:100%;background:var(--red)}
-.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;margin:0;font-weight:400}
-.ck input{width:20px;height:20px;min-height:0;margin:3px 0 0;accent-color:var(--red)}
-.ck span{font-size:15px;line-height:1.5}
-.ck small{grid-column:2;font-size:13px;color:var(--mut);line-height:1.4}
-.col4.avoid h3{color:var(--ink)}
-.lad .foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px;font-size:14px;color:var(--mut)}
+.col4 h3{font-size:19px;margin:0 0 2px}
+.col4 .sub{font-size:14px;color:var(--mut);margin:0 0 6px}
+.it{padding:10px 0;border-bottom:1px solid var(--line)}
+.it p{margin:0;font-size:15px;line-height:1.5}
+.it .num{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:3px}
+.it .num b{font-family:var(--serif);color:var(--red);font-size:15px;white-space:nowrap}
+.bars2{display:grid;gap:3px;margin-top:5px;position:relative}
+.bars2 u{display:block;height:8px;border-radius:2px;text-decoration:none;background:var(--red)}
+.bars2 u.g{background:var(--line)}
+.bars2 .avg{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink);opacity:.55}
+.lad .foot{font-size:14px;color:var(--mut);margin:20px 0 0;max-width:72em}
 </style>
 <section class="band lad" aria-labelledby="ladH">
   <div class="wrap">
     <h2 id="ladH">想拿優等、特優，作品要具備什麼</h2>
-    <p class="lead mut">依 110 到 114 學年度 930 篇商業類得獎作品整理。拿學生的作品逐項勾選，看它站在哪一階。</p>
+    <p class="lead mut">依 110 到 115 學年度商業類得獎作品整理（特優 206 篇、優等 772 篇）。</p>
     <div class="steps3" aria-label="得獎階梯">
-      <div class="st3" id="s3a"><b>① 優等基本盤</b><span>得獎作品幾乎都有</span><i></i></div>
-      <div class="st3" id="s3b"><b>② 特優加分</b><span>有做的作品，特優比例較高</span><i></i></div>
-      <div class="st3" id="s3c"><b>③ 拉開差距</b><span>多數得獎作品沒做到</span><i></i></div>
+      <div class="st3"><b>① 優等基本盤</b><span>得獎作品幾乎都有，缺一項就先補</span></div>
+      <div class="st3"><b>② 特優加分</b><span>有做的作品，特優比例較高</span></div>
+      <div class="st3"><b>③ 拉開差距</b><span>多數得獎作品沒做到，做到就突出</span></div>
     </div>
-    <p id="verdict" aria-live="polite"></p>
     <div class="cols4" id="cols4"></div>
-    <div class="foot"><span>這是得獎作品的統計整理，不是評分公式；勾選只存在這台電腦的瀏覽器。</span><button class="btn" id="ckClear">清除勾選</button></div>
+    <p class="foot">長條代表的意思：① 和 ③ 是得獎作品中做到的比例；② 是有做和沒做的作品中特優所占的比例；「避開地雷」是有這個問題的作品中特優所占的比例，虛線是整體平均 21%。特優比例的比較用 110 到 114 學年度 930 篇計算。這是統計整理，不是評分公式。</p>
   </div>
 </section>
 
@@ -847,54 +843,41 @@ $('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
 const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
 load();
 const LADDER=[
- {id:'base',name:'① 優等基本盤',sub:'得獎作品幾乎都有，缺一項就先補',items:[
-  ['b1','六大段落標題照官方名稱寫','得獎作品約 85% 完全正確'],
-  ['b2','有研究流程圖，並註明自行繪製','約 90% 的得獎作品有'],
-  ['b3','有第一手資料：問卷、訪談或實地參訪','約 87% 用問卷'],
-  ['b4','研究目的約 4 點，以動詞開頭','得獎作品平均約 4 點'],
-  ['b5','至少用一種商業分析工具（SWOT、4P、STP 等）','約 3/4 做 SWOT'],
-  ['b6','參考文獻約 10 筆，不全是網路資料','中位數 9 筆'],
-  ['b7','篇幅接近 10 頁上限','得獎作品幾乎都寫滿'],
-  ['b8','每個評審向度都不會只拿 1 分','規定：特優、優等不能有任何一項被兩位評審同時給 1 分']]},
- {id:'plus',name:'② 特優加分',sub:'有做和沒做的作品中，特優所占比例',items:[
-  ['p1','動機放了數據（百分比、金額、人數）','27% 對 19%'],
-  ['p2','動機有引註（作者，年代）','24% 對 18%'],
-  ['p3','有訪談或實地參訪','25% 對 19%'],
-  ['p4','用了 PEST 分析','29% 對 20%'],
-  ['p5','用了 IPA 分析','28% 對 21%'],
-  ['p6','用了 4P 分析','24% 對 17%']]},
- {id:'gap',name:'③ 拉開差距',sub:'多數得獎作品沒做到，做到就突出',items:[
-  ['g1','結論小標寫成一句發現','約 3 成得獎作品做到'],
-  ['g2','結論逐條呼應研究目的','很多得獎作品結論比目的少'],
-  ['g3','說明問卷設計依據與計分方式','約 15% 做到'],
-  ['g4','畫研究架構圖或概念圖','約 3 成做到'],
-  ['g5','文獻探討有「綜上所述」的整理','約 1 成做到'],
-  ['g6','寫研究限制或後續研究方向','不到 1 成做到']]},
- {id:'avoid',name:'避開地雷',sub:'勾選代表「我的作品已避開」',items:[
-  ['a1','參考文獻全部是網路資料','有這個問題的作品，特優比例只有 11%'],
-  ['a2','引用維基百科','特優比例 8%'],
-  ['a3','參考文獻少於 6 筆','特優比例 17%'],
-  ['a4','研究目的只有 3 點以下','特優比例 18%'],
-  ['a5','段落標題寫錯','依規定會扣分']]}];
-if(!st.check||typeof st.check!=='object')st.check={};
-function drawLadder(){
-  const cnt=t=>t.items.filter(i=>st.check[i[0]]).length;
-  const [B,P,G,A]=LADDER,nb=cnt(B),np=cnt(P),ng=cnt(G),na=cnt(A);
-  $('#cols4').innerHTML=LADDER.map(t=>{const n=cnt(t);return '<div class="col4'+(t.id==='avoid'?' avoid':'')+'"><h3>'+t.name+'<em>'+n+' / '+t.items.length+'</em></h3><p class="sub">'+t.sub+'</p><div class="mtr"><i style="width:'+(n/t.items.length*100)+'%"></i></div>'+
-    t.items.map(([id,l,e])=>'<label class="ck"><input type="checkbox" data-ck="'+id+'"'+(st.check[id]?' checked':'')+'><span>'+(t.id==='avoid'?'已避開：':'')+l+'</span><small>'+e+'</small></label>').join('')+'</div>';}).join('');
-  const fill=(id,r)=>{const e=$('#'+id);e.querySelector('i').style.width=(r*100)+'%';e.classList.toggle('done',r>=1);};
-  fill('s3a',nb/B.items.length);fill('s3b',np/P.items.length);fill('s3c',ng/G.items.length);
-  let v;
-  if(nb===0&&np===0&&ng===0&&na===0)v='逐項勾選學生作品已經做到的地方，就會顯示它站在哪一階。';
-  else if(nb<B.items.length)v='先補優等基本盤：還差 '+(B.items.length-nb)+' 項。基本盤補齊，才具備優等作品的共同條件。';
-  else if(np>=3)v='基本盤齊了，特優加分有 '+np+' 項：已具備特優作品常見的做法。'+(ng?'再加上 '+ng+' 項拉開差距的做法，會比多數得獎作品更完整。':'再挑幾項「拉開差距」的做法，就能和多數得獎作品拉開距離。');
-  else v='基本盤齊了：具備優等作品的共同條件。特優加分目前 '+np+' 項，多做幾項，特優比例較高。';
-  if(na<A.items.length&&(nb||np||ng||na))v+='另外還有 '+(A.items.length-na)+' 個地雷沒確認避開。';
-  $('#verdict').textContent=v;
-}
-drawLadder();
-$('#cols4').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;st.check[id]=e.target.checked;save();drawLadder();const n=document.querySelector('[data-ck="'+id+'"]');if(n)n.focus();});
-$('#ckClear').addEventListener('click',()=>{st.check={};save();drawLadder();});
+ {name:'① 優等基本盤',sub:'得獎作品中做到的比例',kind:'pct',items:[
+  ['六大段落標題照官方名稱寫',85,'約 85%'],
+  ['有研究流程圖，並註明自行繪製',90,'約 90%'],
+  ['有第一手資料：問卷、訪談或實地參訪',88,'問卷約 88%'],
+  ['至少用一種商業分析工具（SWOT、4P、STP 等）',76,'SWOT 約 76%'],
+  ['參考文獻不全是網路資料',90,'約 90%，中位數 9 筆'],
+  ['研究目的約 4 點，以動詞開頭',null,'平均約 4 點'],
+  ['篇幅接近 10 頁上限',null,'幾乎都寫滿'],
+  ['每個評審向度都不會只拿 1 分',null,'官方規定：特優、優等不能有任何一項被兩位評審同時給 1 分']]},
+ {name:'② 特優加分',sub:'特優比例：有做 對 沒做',kind:'lift',items:[
+  ['動機放了數據（百分比、金額、人數）',27,19],
+  ['動機有引註（作者，年代）',24,18],
+  ['有訪談或實地參訪',25,19],
+  ['用了 PEST 分析',29,20],
+  ['用了 IPA 分析',28,21],
+  ['用了 4P 分析',24,17]]},
+ {name:'③ 拉開差距',sub:'得獎作品中做到的比例',kind:'pct',items:[
+  ['結論小標寫成一句發現',32,'約 32%'],
+  ['畫研究架構圖或概念圖',29,'約 29%'],
+  ['說明問卷計分方式（如李克特量表）',15,'約 15%'],
+  ['文獻探討有「綜上所述」的整理',11,'約 11%'],
+  ['寫研究限制',7,'約 7%'],
+  ['寫後續研究方向',4,'約 4%']]},
+ {name:'避開地雷',sub:'有這個問題的作品，特優比例',kind:'avoid',items:[
+  ['參考文獻全部是網路資料',11],
+  ['引用維基百科',8],
+  ['參考文獻少於 6 筆',17],
+  ['研究目的只有 3 點以下',18],
+  ['段落標題寫錯',null,'約 14% 得獎作品有，依規定會扣分']]}];
+$('#cols4').innerHTML=LADDER.map(t=>'<div class="col4"><h3>'+t.name+'</h3><p class="sub">'+t.sub+'</p>'+t.items.map(it=>{
+  const [l,a,b]=it;let num='',bar='';
+  if(t.kind==='pct'){num='<b>'+b+'</b>';if(a!=null)bar='<div class="bars2"><u style="width:'+a+'%"></u></div>';}
+  else if(t.kind==='lift'){num='<span>有做 <b>'+a+'%</b> 對 沒做 '+b+'%</span>';bar='<div class="bars2"><u style="width:'+(a/30*100)+'%"></u><u class="g" style="width:'+(b/30*100)+'%"></u></div>';}
+  else{if(a!=null){num='<span>特優比例 <b>'+a+'%</b>（平均 21%）</span>';bar='<div class="bars2"><u style="width:'+(a/30*100)+'%"></u><i class="avg" style="left:'+(21/30*100)+'%"></i></div>';}else num='<span>'+b+'</span>';}
+  return '<div class="it"><p>'+l+'</p><div class="num">'+num+'</div>'+bar+'</div>';}).join('')+'</div>').join('');
 
 function setReady(ok){canAI=!!ok;const r=$('#ready');r.textContent=ok?'已連上 Claude，按一下就批改':'用複製批改指令的方式批改';r.className=ok?'ok':'';
   $('#gPub').hidden=!!ok;$('#gAI').hidden=!ok;$('#gH').textContent=ok?'怎麼批改：按一下就出結果':'怎麼批改：複製指令給你自己的 Claude';
