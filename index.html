@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小論文批改室</title>
-<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用，頁首列出先登入 Claude 再開啟的使用步驟。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
+<meta name="claude:search" content="高中職商業類小論文的批改工具，供老師使用：貼上學生內容後複製批改指令到自己的 Claude，再把回覆貼回來顯示批改結果；在 claude.ai 開啟時可一鍵批改。選擇前言、文獻探討、研究方法、研究分析與結果、研究結論與建議或參考文獻其中一節，貼上學生寫的內容，由 AI 指導老師依評審要點列出有根據的優點、問題、改法與保留學生語氣的修訂對照；另有全篇一致性檢查，逐條對照研究目的、研究方法與結論，並附上 978 篇商業類特優、優等作品的統計。頁面像紅筆批改的稿紙，有紅色標題帶、稿紙格線輸入框與螢光筆標示的修訂句。也可稱為小論文審閱、論文寫作回饋、專題寫作批改助手。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -78,12 +78,17 @@ a{color:var(--blue)}
 </style>
 <section class="band guide" aria-labelledby="gH">
   <div class="wrap">
-    <div class="gh"><h2 id="gH">老師使用前：先登入 Claude，再開啟批改室</h2><span id="ready">檢查能否批改中…</span><button class="btn" id="gToggle" aria-expanded="true" aria-controls="gBody">收起</button></div>
+    <div class="gh"><h2 id="gH">怎麼批改：複製指令給你自己的 Claude</h2><span id="ready">檢查中…</span><button class="btn" id="gToggle" aria-expanded="true" aria-controls="gBody">收起</button></div>
     <div id="gBody">
-      <ol class="gsteps">
-        <li><div><b>先登入 Claude</b><span>在瀏覽器登入 claude.ai，免費版也可以。第一次使用請到「設定 > 功能」開啟「程式碼執行與檔案建立」。</span></div></li>
-        <li><div><b>再用分享連結開啟批改室</b><span>在瀏覽器新分頁打開收到的連結。不要用聊天旁邊的預覽窗，那裡不能批改。</span></div></li>
-        <li><div><b>第一次批改時按「允許」</b><span>按下「請老師批改」會詢問是否允許這個頁面使用 Claude，按允許即可。用量算在老師自己的帳號。</span></div></li>
+      <ol class="gsteps" id="gPub">
+        <li><div><b>登入你自己的 Claude</b><span>在瀏覽器登入 claude.ai，免費版也可以。批改的用量算在你自己的帳號。</span></div></li>
+        <li><div><b>貼上學生內容，按「複製批改指令」</b><span>選一節、貼上學生寫的內容後按下按鈕，再到 Claude 開一個新對話，貼上送出。</span></div></li>
+        <li><div><b>把 Claude 的回覆貼回來</b><span>複製 Claude 的整段回覆，貼到右側的框裡，按「顯示批改結果」。</span></div></li>
+      </ol>
+      <ol class="gsteps" id="gAI" hidden>
+        <li><div><b>已在 claude.ai 開啟</b><span>這個視窗可以直接呼叫你的 Claude。</span></div></li>
+        <li><div><b>按「請老師批改」</b><span>選一節、貼上學生寫的內容，按下按鈕後，右側直接出現批改結果。</span></div></li>
+        <li><div><b>第一次批改時按「允許」</b><span>會詢問是否允許這個頁面使用 Claude，按允許即可。</span></div></li>
       </ol>
       <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「複製回饋」轉交。給學生的回饋建議選「只給改寫提示」，因為比賽規定內文不得以 AI 生成。</p>
     </div>
@@ -172,6 +177,14 @@ legend{font-weight:500;padding:0;margin-bottom:6px}
 .wait .bar i{display:block;height:100%;width:30%;background:var(--red);animation:sl 1.4s ease-in-out infinite}
 @keyframes sl{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
 pre{white-space:pre-wrap;font-size:14px}
+.steps{margin:14px 0 0;padding-left:1.4em}
+.steps li{margin:0 0 20px}
+.steps b{display:block;font-size:17px}
+.steps span{display:block;margin:2px 0 8px;color:var(--mut)}
+.steps a{font-weight:700}
+.steps textarea{margin:6px 0 10px;font-size:14px}
+.steps details{margin-top:10px}
+.perr{color:var(--red)!important}
 
 .tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
 .tally div{display:flex;align-items:baseline;gap:8px}
@@ -455,7 +468,9 @@ const $=q=>document.querySelector(q);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rich=s=>esc(s).replace(/【請補：([^】]*)】/g,'<span class="fill">請補：$1</span>');
 
-let blocked=null;
+let canAI=null;
+const goLabel=s=>canAI===false?'複製批改指令':(s.multi?'檢查一致性':'請老師批改');
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){}try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
 let curId='intro',busy=false,reqId=null,ctl=null,sampP=null,progN=0;
 
 async function getSample(){
@@ -514,10 +529,14 @@ function render(){
     o.innerHTML='<div class="wait"><div class="top"><span class="tag">批改中</span></div><p class="sum">'+(s.multi?'老師正在逐條對照目的、方法和結論…':'老師正在讀「'+esc(s.name)+'」…')+'</p><div class="bar"><i></i></div><p class="mut" id="prog">已寫 '+progN+' 字回饋</p></div>';
     return;
   }
-  if(blocked&&blocked.id===curId){
-    o.innerHTML=blocked.code==='not_granted'
-      ?'<div class="top"><span class="tag">無法批改</span></div><p class="sum">沒有取得使用 Claude 的許可。</p><p>請重新整理頁面後再按一次「請老師批改」，在詢問是否允許這個頁面使用 Claude 時按「允許」。</p>'
-      :'<div class="top"><span class="tag">無法批改</span></div><p class="sum">這個視窗不能批改。</p><p>請先登入 claude.ai，再用收到的分享連結在瀏覽器分頁開啟批改室，不要用聊天旁邊的預覽窗。開啟後按「請老師批改」，右側就會出現批改結果；第一次會詢問是否允許使用 Claude，請按「允許」。</p>';
+  if(c.pending){
+    o.innerHTML='<div class="top"><span class="tag">等你貼回 Claude 的回覆</span></div><p class="sum" id="pMsg">批改指令已準備好。</p>'+
+      '<ol class="steps"><li><b>貼到你的 Claude</b><span>開啟 <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude 新對話 ↗</a>，貼上批改指令後送出。</span><button class="btn go" id="cpP">複製批改指令</button>'+
+      '<details><summary>無法複製時，從這裡手動全選</summary><textarea id="pText" readonly rows="6" aria-label="批改指令"></textarea></details></li>'+
+      '<li><b>複製 Claude 的回覆</b><span>等 Claude 回覆完，按回覆下方的複製按鈕，把整段複製起來。</span></li>'+
+      '<li><b>貼回這裡</b><textarea id="paste" rows="6" placeholder="把 Claude 的回覆整段貼在這裡（以 { 開頭）" aria-label="Claude 的回覆"></textarea><button class="btn go" id="showFb">顯示批改結果</button><span id="pErr" class="perr"></span></li></ol>'+
+      '<p class="mut">用量算在你自己的 Claude 帳號。'+(c.fb?'貼回後會取代上一次的批改結果。':'')+'</p>';
+    $('#pText').value=c.pending.prompt;
     return;
   }
   const fb=c.fb;
@@ -580,7 +599,7 @@ function load(keep){
     $('#model').value=c.model||'';$('#mdl').open=!!c.model;
     $('#sampTag').hidden=c.txt!==SAMPLE_TXT;
   }
-  $('#go').textContent=s.multi?'檢查一致性':'請老師批改';
+  $('#go').textContent=goLabel(s);
   $('#clr').textContent=s.multi?'清空這三欄':'清空這一節';
   $('#refH').textContent=s.refT||(s.name+'：得獎作品怎麼寫');
   $('#tips').innerHTML=s.tips.map(x=>'<li><span>'+esc(x)+'</span></li>').join('');
@@ -646,10 +665,13 @@ async function run(){
     c.txt=$('#txt').value;c.ex=$('#ex').value;c.model=$('#model').value;save();
     if(c.txt.replace(/\s/g,'').length<20){status('內容太短了，請貼上至少一段完整的「'+s.name+'」。',true);return;}
   }
+  const mode=st.mode,prompt=s.multi?buildMulti(s,c):buildPrompt(s,c);
+  if(canAI===false){startPaste(curId,prompt,mode,!!s.multi);return;}
+  delete c.pending;
   busy=true;reqId=curId;progN=0;ctl=new AbortController();
   $('#go').disabled=true;$('#stop').hidden=false;status('');render();
-  const id=reqId,mode=st.mode,prompt=s.multi?buildMulti(s,c):buildPrompt(s,c);
-  blocked=null;
+  const id=reqId;
+  let paste=false;
   try{
     const samp=await getSample();
     if(!samp)throw{code:'unavailable'};
@@ -661,11 +683,19 @@ async function run(){
     if(curId===id)status(r.truncated?'回饋太長被截斷，可以把內容分段再批改。':'批改完成。');
   }catch(e){
     const code=e&&e.code,msg=code==='not_granted'?'需要先允許這個頁面使用 Claude，才能批改。':code==='rate_limited'?'送出太頻繁了，請等一分鐘再試。':code==='unavailable'?'這個檢視無法呼叫 Claude，請在 claude.ai 開啟這個頁面再試。':(e&&e.name==='AbortError')||ctl.signal.aborted?'已停止批改。':'批改沒有完成，請再試一次。';
-    if(code==='unavailable'||code==='not_granted'){blocked={id,code};if(curId===id)status(code==='not_granted'?'沒有取得使用 Claude 的許可。':'這個視窗不能批改，請用分享連結在瀏覽器分頁開啟。',true);}
+    if(code==='unavailable'||code==='not_granted'){if(code==='unavailable')setReady(false);paste=true;}
     else if(curId===id)status(msg,true);
   }finally{
     busy=false;reqId=null;ctl=null;load(curId===id);
   }
+  if(paste)startPaste(id,prompt,mode,!!s.multi);
+}
+
+function startPaste(id,prompt,mode,multi){
+  const c=sec(id);c.pending={prompt,mode,multi};save();
+  if(curId!==id)return;
+  render();
+  copyText(prompt).then(ok=>{const m=$('#pMsg');if(m)m.textContent=ok?'批改指令已複製，請貼到你的 Claude。':'請按「複製批改指令」，或從下方手動全選複製。';status(ok?'批改指令已複製。':'');});
 }
 
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;if(location.hash==='#'+b.dataset.id)switchTo(b.dataset.id);else location.hash=b.dataset.id;});
@@ -682,6 +712,11 @@ $('#stop').addEventListener('click',()=>{if(ctl)ctl.abort();});
 [['mGoal','goal'],['mMeth','meth'],['mConc','conc']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{sec(curId)[k]=$('#'+id).value;mquick();save();}));
 $('#clr').addEventListener('click',()=>{if(busy&&reqId===curId)return;st.secs[curId]=blank();save();load();$(BY[curId].multi?'#mGoal':'#txt').focus();});
 $('#out').addEventListener('click',e=>{
+  const c=sec(curId);
+  if(e.target.id==='cpP'&&c.pending){const b=e.target;copyText(c.pending.prompt).then(ok=>{if(ok){b.textContent='已複製';setTimeout(()=>{b.textContent='複製批改指令'},2000);}else{const t=$('#pText');t.closest('details').open=true;t.focus();t.select();b.textContent='請手動複製下方文字';}});return;}
+  if(e.target.id==='showFb'&&c.pending){const raw=$('#paste').value.trim();if(!raw){$('#pErr').textContent='請先貼上 Claude 的回覆。';return;}
+    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容，請確認貼上的是 Claude 回覆的整段文字（以 { 開頭、以 } 結尾）。';return;}
+    if(c.pending.multi&&!Array.isArray(fb.rows))fb.rows=[];fb.mode=c.pending.mode;c.fb=fb;delete c.pending;save();load();status('批改完成。');return;}
   if(e.target.id!=='cp')return;const fb=sec(curId).fb;if(!fb)return;const b=e.target;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製回饋'},1800)};
   try{navigator.clipboard.writeText(plain(BY[curId],fb)).then(()=>done('已複製'),()=>done('無法複製'));}catch(err){done('無法複製');}
@@ -695,7 +730,9 @@ $('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
 (st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
 const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
 load();
-const setReady=ok=>{const r=$('#ready');r.textContent=ok?'已連上 Claude，可以批改':'這個視窗不能直接批改，請照步驟 2 開啟';r.className=ok?'ok':'no';};
+function setReady(ok){canAI=!!ok;const r=$('#ready');r.textContent=ok?'已連上 Claude，按一下就批改':'用複製批改指令的方式批改';r.className=ok?'ok':'';
+  $('#gPub').hidden=!!ok;$('#gAI').hidden=!ok;$('#gH').textContent=ok?'怎麼批改：按一下就出結果':'怎麼批改：複製指令給你自己的 Claude';
+  if(!busy)$('#go').textContent=goLabel(BY[curId]);}
 (async()=>{for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
   if(!(window.claude&&window.claude.use)){setReady(false);return;}
   if(!sampP)sampP=window.claude.use('sample').then(x=>x||null,()=>null);
