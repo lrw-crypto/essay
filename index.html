@@ -85,12 +85,7 @@ a{color:var(--blue)}
         <li><div><b>貼上學生內容，按「複製批改指令」</b><span>選一節、貼上學生寫的內容後按下按鈕，再到 Claude 開一個新對話，貼上送出。</span></div></li>
         <li><div><b>把 Claude 的回覆貼回來</b><span>按 Claude 回覆中程式碼區塊的複製按鈕，貼到右側的框裡，按「顯示批改結果」。</span></div></li>
       </ol>
-      <ol class="gsteps" id="gAI" hidden>
-        <li><div><b>已在 claude.ai 開啟</b><span>這個視窗可以直接呼叫你的 Claude。</span></div></li>
-        <li><div><b>按「請老師批改」</b><span>選一節、貼上學生寫的內容，按下按鈕後，右側直接出現批改結果。</span></div></li>
-        <li><div><b>第一次批改時按「允許」</b><span>會詢問是否允許這個頁面使用 Claude，按允許即可。</span></div></li>
-      </ol>
-      <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「複製回饋」轉交。給學生的回饋建議選「只給改寫提示」，因為比賽規定內文不得以 AI 生成。</p>
+      <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「下載 PDF」或「複製回饋」轉交。給學生的回饋建議選「只給改寫提示」，因為比賽規定內文不得以 AI 生成。</p>
     </div>
   </div>
 </section>
@@ -358,65 +353,6 @@ pre{white-space:pre-wrap;font-size:14px}
         </ul>
       </aside>
     </div>
-  </div>
-</section>
-
-<style>
-.stats{background:var(--head);color:#fff}
-.stats h2{font-size:clamp(26px,3.4vw,38px)}
-.stats .lead{margin:10px 0 0;opacity:.92;max-width:62em}
-.big{display:flex;flex-wrap:wrap;gap:18px 48px;margin:26px 0 6px}
-.big div{display:flex;flex-direction:column}
-.big b{font-family:var(--serif);font-size:clamp(40px,6vw,60px);line-height:1;font-weight:900}
-.big span{font-size:15px;opacity:.92;margin-top:6px}
-.sg{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr);margin-top:30px}
-@media(min-width:960px){.sg{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
-.stats h3{font-size:20px;margin:0 0 4px}
-.stats .sm{font-size:14px;opacity:.88;margin:0 0 12px}
-.key{display:flex;gap:16px;font-size:14px;margin-bottom:10px;flex-wrap:wrap}
-.key b{display:inline-block;width:18px;height:9px;margin-right:6px;vertical-align:1px}
-.lift{display:grid;gap:13px}
-.lr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.lr span{font-size:15px}
-.lr span small{opacity:.8;font-size:13px;margin-left:4px}
-.lr em{font-style:normal;font-family:var(--serif);font-weight:700;font-size:15px;white-space:nowrap}
-.lr.neg em{color:#ffe45c}
-.lr i{grid-column:1/-1;display:grid;gap:3px}
-.lr u{display:block;height:9px;border-radius:2px;text-decoration:none}
-.lr u.a{background:#fff}.lr u.b{background:rgba(255,255,255,.35)}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.28)}
-.tr span{font-size:15px}
-.tr em{font-style:normal;font-family:var(--serif);font-weight:700;white-space:nowrap}
-.flat{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.flat span{border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:2px 12px;font-size:14px}
-.stats .src{font-size:14px;opacity:.88;margin:26px 0 0;max-width:70em}
-</style>
-<section class="band stats" aria-labelledby="stH">
-  <div class="wrap">
-    <h2 id="stH">哪些做法和特優比較有關</h2>
-    <p class="lead">逐篇讀過中學生網站商業類 110 到 114 學年度、上下學期共 10 個梯次的特優與優等作品（930 篇），另加 115 學年度上學期 48 篇對照。</p>
-    <div class="big">
-      <div><b>978</b><span>篇得獎作品</span></div>
-      <div><b>21%</b><span>是特優，其餘是優等</span></div>
-      <div><b>約 10</b><span>筆參考文獻（中位數 9）</span></div>
-      <div><b>約 4</b><span>點研究目的</span></div>
-    </div>
-    <div class="sg">
-      <div>
-        <h3>有做和沒做，特優比例差多少</h3>
-        <p class="sm">110 到 114 學年度 930 篇。每列比較有這個做法和沒有的作品中，特優所占的比例；整體是 21%。</p>
-        <div class="key"><span><b style="background:#fff"></b>有這個做法</span><span><b style="background:rgba(255,255,255,.35)"></b>沒有</span></div>
-        <div class="lift" id="lift"></div>
-      </div>
-      <div>
-        <h3>這五年的變化</h3>
-        <p class="sm">110 學年度 → 114 學年度，括號內是 115 學年度上學期。</p>
-        <div id="trend"></div>
-        <h3 style="margin-top:26px">特優和優等幾乎一樣的地方</h3>
-        <div class="flat"><span>參考文獻筆數</span><span>文獻探討引註數</span><span>「由表可知」解讀次數</span><span>結論條數</span><span>頁數，幾乎都寫滿</span><span>段落標題寫錯，約 14%</span><span>交代有效問卷份數</span></div>
-      </div>
-    </div>
-    <p class="src">2026 年 12 月 14 日查詢。數字由程式辨識全文中的標題、關鍵詞和引註格式得出，是概略統計；「有關」不代表「造成」，做法要配合題目。</p>
   </div>
 </section>
 
@@ -834,10 +770,6 @@ $('#out').addEventListener('click',e=>{
   try{navigator.clipboard.writeText(plain(BY[curId],fb)).then(()=>done('已複製'),()=>done('無法複製'));}catch(err){done('無法複製');}
 });
 
-const LIFT=[['動機放了數據',27,19,264],['用了 PEST 分析',29,20,90],['用了 IPA 分析',28,21,88],['有訪談或實地參訪',25,19,323],['動機有引註',24,18,474],['用了 4P 分析',24,17,544],['研究目的只有 3 點以下',18,23,270],['參考文獻少於 6 筆',17,22,143],['參考文獻全部是網路資料',11,22,91],['引用維基百科',8,22,26]];
-$('#lift').innerHTML=LIFT.map(([l,a,b,n])=>'<div class="lr'+(a<b?' neg':'')+'"><span>'+l+'<small>'+n+' 篇</small></span><em>'+a+'% 對 '+b+'%</em><i><u class="a" style="width:'+(a/30*100)+'%"></u><u class="b" style="width:'+(b/30*100)+'%"></u></i></div>').join('');
-const TREND=[['六大段落標題完全正確','68%','90%','92%'],['參考文獻中網路資料占比','60%','68%','69%'],['交代問卷發放期間','54%','66%','52%'],['使用交叉分析','16%','22%','33%'],['使用商業模式九宮格','2%','10%','15%'],['題目用「」標關鍵字','54%','37%','44%']];
-$('#trend').innerHTML=TREND.map(([l,a,b,c])=>'<div class="tr"><span>'+l+'</span><em>'+a+' → '+b+'（'+c+'）</em></div>').join('');
 $('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
 (st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
 const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
@@ -880,7 +812,6 @@ $('#cols4').innerHTML=LADDER.map(t=>'<div class="col4"><h3>'+t.name+'</h3><p cla
   return '<div class="it"><p>'+l+'</p><div class="num">'+num+'</div>'+bar+'</div>';}).join('')+'</div>').join('');
 
 function setReady(ok){canAI=!!ok;const r=$('#ready');r.textContent=ok?'已連上 Claude，按一下就批改':'用複製批改指令的方式批改';r.className=ok?'ok':'';
-  $('#gPub').hidden=!!ok;$('#gAI').hidden=!ok;$('#gH').textContent=ok?'怎麼批改：按一下就出結果':'怎麼批改：複製指令給你自己的 Claude';
   if(!busy)$('#go').textContent=goLabel(BY[curId]);}
 (async()=>{for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
   if(!(window.claude&&window.claude.use)){setReady(false);return;}
