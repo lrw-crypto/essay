@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小論文引導室（工程技術類・學生用）</title>
+<meta name="description" content="給高中職學生用的工程技術類小論文引導：先從評審要點回推，想清楚要證明的結論、要拿出的數據和方法，再照六大段落一步一步用自己的話寫，邊寫邊自我檢查，最後組合成草稿交給老師批改。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131517);--ink:light-dark(#1b1b1d,#ecebe7);--mut:light-dark(#5d6168,#a6aab0);--c:light-dark(#0b7a5a,#5fd3aa);--head:light-dark(#0b7a5a,#0d3b2e);--eng:light-dark(#1557b0,#7fb3ff);--zone:light-dark(#eef8f4,#16211d);--line:light-dark(#d9e6e1,#2c3833);--hl:light-dark(#ffe45c,#5a4b00);--warn:light-dark(#b45309,#fbbf6b);--ok:light-dark(#0b7a5a,#5fd3aa);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+a{color:var(--c)}
+.mut{color:var(--mut)}
+.head{background:var(--head);color:#fff;padding-bottom:0}
+.head .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+.head p{margin:8px 0 0;max-width:46em;opacity:.95}
+.head a{color:#fff;font-weight:500}
+.tabs{display:flex;gap:4px;margin:22px auto 0;max-width:1180px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:transparent;color:#fff;padding:10px 15px 12px;min-height:46px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:500;opacity:.88}
+.tabs button b{font-family:var(--serif);margin-right:6px;font-weight:900}
+.tabs button:hover{opacity:1;background:rgba(255,255,255,.12)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs button[aria-selected=true] b{color:var(--c)}
+.tabs .pr{display:inline-block;font-size:12px;margin-left:6px;opacity:.85}
+.rule{background:var(--zone);border-bottom:1px solid var(--line);padding-block:14px;padding-inline:max(5vw,16px);font-size:15px}
+.rule b{color:var(--c)}
+.type{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.type label{flex:1 1 240px;display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--bg)}
+.type label:has(input:checked){border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.type input{margin-top:.45em;accent-color:var(--c)}
+.type small{display:block;color:var(--mut);font-size:13px;line-height:1.5}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.sec-h h2 span{color:var(--c)}
+.lead{margin:8px 0 0;max-width:62em}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:16px 0 4px;padding:0;list-style:none}
+.flow li{display:flex;align-items:center;gap:4px}
+.flow li span{border:2px solid var(--c);color:var(--c);border-radius:999px;padding:2px 12px;font-weight:700;font-size:15px;background:var(--bg)}
+.flow li:not(:last-child)::after{content:"←";color:var(--mut);margin:0 2px}
+.flow-n{font-size:13.5px;color:var(--mut);margin:2px 0 0}
+.grid{display:grid;gap:clamp(20px,3vw,36px);grid-template-columns:minmax(0,1fr);margin-top:22px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.step h3{font-size:19px;display:flex;gap:10px;align-items:baseline}
+.step h3 i{font-style:normal;font-family:var(--serif);font-weight:900;color:var(--c);font-size:22px}
+.sk{margin:8px 0 10px;padding:10px 12px;background:var(--zone);border-radius:8px;line-height:1.9}
+.sk .bl{background:var(--hl);border-radius:3px;padding:0 3px}
+.why{font-size:14px;color:var(--mut);margin:0 0 8px}
+.pl{font-size:14px;margin:0 0 10px;padding:8px 12px;border:1.5px dashed var(--eng);border-radius:8px}
+.pl b{color:var(--eng)}
+.ex{border-left:4px solid var(--c);background:var(--bg);margin:0 0 12px;padding:2px 0 2px 14px}
+.ex summary{cursor:pointer;font-weight:700;color:var(--c);font-size:15px}
+.exi{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ext{margin:0;font-family:var(--serif);font-size:16px;line-height:1.9}
+.exc{margin:4px 0 0;font-size:14px}
+.exc b{color:var(--c)}
+.exs{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.exn{margin:6px 0 0;font-size:13px;color:var(--warn)}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);resize:vertical;min-height:88px;line-height:1.8}
+textarea:focus{border-color:var(--c)}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13.5px}
+.chk span{border-radius:999px;padding:1px 10px;border:1.5px solid var(--line);color:var(--mut)}
+.chk span.y{border-color:var(--ok);color:var(--ok)}
+.chk span.n{border-color:var(--warn);color:var(--warn)}
+aside .box{background:var(--zone);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+aside h3{font-size:18px;margin-bottom:6px}
+aside ul{margin:0;padding-left:1.2em;font-size:15px}
+aside li{margin-bottom:6px}
+.cl label{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin-bottom:8px;cursor:pointer}
+.cl input{margin-top:.45em;accent-color:var(--c)}
+.btn{border:1.5px solid var(--c);background:var(--bg);color:var(--c);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.btn.go{background:var(--c);color:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#st{min-height:1.6em;font-size:14px;color:var(--c);margin:8px 0 0}
+pre#draft{white-space:pre-wrap;background:var(--zone);border-radius:12px;padding:18px 20px;font:15px/1.9 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;max-height:70vh;overflow:auto}
+.match{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}
+.match th,.match td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.match th{font-size:13px;color:var(--mut);font-weight:500}
+.plan{border:1.5px dashed var(--eng);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
+.plan b{color:var(--eng)}
+footer{background:var(--zone);font-size:14px;color:var(--mut)}
+footer p{margin:0 0 6px;max-width:72em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band head">
+  <div class="wrap">
+    <div>
+      <h1>小論文引導室</h1>
+      <p>工程技術類・學生用｜先從評審要點回推：想清楚要證明什麼、要拿出哪些數據，再照六大段落一步一步用自己的話寫。寫完組合成草稿，交給老師用批改室批改。</p>
+    </div>
+    <p><a href="../../">← 回首頁</a><br><a href="../">改選商業類引導室</a><br><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站得獎作品查詢 ↗</a></p>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="寫作步驟"></nav>
+</header>
+
+<div class="rule"><div class="wrap"><b>規定提醒：</b>比賽規定文章內容（含摘要、改寫、圖表）不得以 AI 工具生成。這裡沒有 AI，只有公式和自我檢查；〔　〕裡的內容要你自己查、自己量、自己寫，不要整句照抄範例。草稿只存在這台裝置的瀏覽器。</div></div>
+
+<main class="band"><div class="wrap" id="main"></div></main>
+
+<footer class="band"><div class="wrap">
+  <p>數字來源：逐篇分析中學生網站 110 到 115 學年度工程技術類得獎作品（1101015 到 1151015 共 11 梯次），特優 159 篇、優等 431 篇，不含英文撰寫的 12 篇。「特優比例」是有這個做法的作品中拿特優的比例，整體平均 27%。範例摘自 1140315、1141015、1150313、1151015 四個梯次的特優作品，每段只取一兩句。數字是程式辨識全文得出的概略統計；「特優常做」不代表「做了就特優」，做法要配合你的題目。</p>
+  <p>依據：<a href="https://www.hs.ntnu.edu.tw/static/webroot/G162269158722735/application/NN176904473304626.pdf" target="_blank" rel="noopener">格式說明暨評審要點</a>、<a href="https://www.hs.ntnu.edu.tw/static/webroot/G162269158722735/application/NN170717733058793.pdf" target="_blank" rel="noopener">引註及參考文獻格式範例</a>。每屆規定可能微調，投稿前請以中學生網站公告為準。</p>
+</div></footer>
+
+<script>
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bl=s=>esc(s).replace(/〔([^〕]*)〕/g,'<span class="bl">〔$1〕</span>');
+const CITE=/[（(][^（）()]{0,40}?(19|20)\d{2}[^（）()]{0,12}[）)]/;
+const NUM=/\d+(\.\d+)?/;
+const UNIT=/\d+(\.\d+)?\s*(%|％|°C|℃|°|度|公分|公釐|公尺|公里|cm|mm|km|m\b|秒|分鐘|小時|ms|公克|公斤|克|kg|g\b|牛頓|N\b|伏特|V\b|安培|mA|A\b|瓦|W\b|Hz|rpm|dB|分貝|lux|ppm|倍|次|件|人|元)/;
+const UNITW=/單位|°C|℃|公分|公釐|公尺|cm|mm|秒|分鐘|伏特|V\b|安培|瓦|%|％|公克|公斤|kg|牛頓|N\b|Hz|rpm|dB|lux|ppm|次數|誤差/;
+const items=t=>(t.match(/(（[一二三四五六七八九十]）|\([一二三四五六七八九十]\))/g)||[]).length;
+const has=(re,t)=>re.test(t);
+const FIG=/[表圖]\s*[一二三四五六七八九十\d]/;
+
+const TYPES=[
+ {id:'A',name:'作品設計製作型',d:'設計並做出裝置、機構或系統，再測試它的效果。約 8 成得獎作品有做出作品；只做出成品、沒有任何測試的，特優比例只有 20%。'},
+ {id:'B',name:'實驗探討型',d:'改變一個條件，比較結果的差異，例如材料、角度、黏度。寫出操縱、控制、應變變因的作品約 13%，特優比例 33%。'},
+ {id:'C',name:'調查分析型',d:'分析現有系統、資料或使用者，例如抽水站、鐵路班距、問卷。約 1 成作品用問卷，特優比例 32%；一定要有自己蒐集或計算的資料。'}];
+
+// 每一步：k 名稱、sk 句型骨架、byType 依題型換骨架、why 為什麼、chk 自動檢查、pl 對照「從結論回推」第幾步、onlyType 只給某些題型
+const SEC=[
+ {id:'plan',no:'逆',name:'從結論回推',lead:'評審最後看的是「研究問題有沒有獲得解決」。所以動筆前先倒著想：要證明什麼 → 拿什麼數據證明 → 用什麼方法得到數據 → 需要哪些原理 → 目的怎麼寫 → 題目怎麼下。這一頁不放進文章，是你的研究設計圖；後面每一節都會拿它來對照。',steps:[
+   {k:'一句話結論（先預測）',sk:'',byType:{A:'〔作品〕在〔使用情境〕下，〔指標〕達到〔數字＋單位〕，比〔改良前／市售品〕〔提升／減少〕〔數字＋單位〕。',B:'〔操縱變因〕為〔條件〕時，〔應變變因〕最〔高／低〕，約〔數字＋單位〕，比〔對照組〕〔提升／降低〕〔數字＋單位〕。',C:'〔對象〕的〔問題〕主要來自〔原因〕，影響〔指標〕約〔數字＋單位〕。'},why:'還沒測也沒關係，先寫你「預期」會得到的結論，數字可以先用〔○〕空著；做完再改成真正的結果。這句話決定後面要量什麼。',ph:'寫出你預期的結論：條件＋指標＋單位＋和什麼比',chk:[['寫出指標或單位',t=>has(UNITW,t)||has(UNIT,t)||/指標/.test(t)],['有比較對象',t=>/比|較|相較|改良前|市售|對照|控制組|優於|低於|高於/.test(t)]]},
+   {k:'和什麼比',sk:'和〔改良前的版本／市售產品／對照組（不做任何處理）／不同參數〕比較〔指標〕',why:'沒有比較對象，看不出作品或條件到底好不好。只有約 2 成得獎作品和改良前、市售品或對照組比較，做了就能拉開差距。',chk:[['寫出比較對象',t=>/改良前|市售|對照|控制組|不同|傳統|原本|第一版/.test(t)]]},
+   {k:'變因與指標',sk:'',byType:{A:'操縱變因：〔作品有無／改良前後／參數〕\n控制變因：〔測試環境、電源、材料、次數〕\n應變變因（指標）：〔名稱〕，單位〔　〕',B:'操縱變因：〔要改變的條件〕，分成〔○〕組（含對照組）\n控制變因：〔要固定的條件〕\n應變變因（指標）：〔名稱〕，單位〔　〕',C:'分析的指標：〔名稱〕，單位〔　〕\n資料來源：〔官方統計（機構、年份）／實地紀錄（地點、日期）／問卷（對象、份數）〕'},why:'寫出變因的作品約 13%，特優比例 33%。應變變因一定要能量、要有單位，例如溫度 °C、時間秒、誤差 mm、成功率 %。',ph:'操縱變因：\n控制變因：\n應變變因（單位）：',chk:[['寫出要改變或分析的東西',t=>/操縱|自變|分析的指標|改變/.test(t)],['寫出應變變因或指標',t=>/應變|依變|指標/.test(t)],['寫出單位',t=>has(UNITW,t)]]},
+   {k:'要拿出的數據',sk:'表〔○〕：〔操縱變因〕對〔應變變因〕的影響（〔單位〕）\n每組測〔3〕次以上取平均，並算誤差或標準差',why:'重複測試取平均的作品約 9%，特優比例 35%；分析中有 15 處以上帶單位量測數據的作品，特優比例 42%（整體 27%）。先想好表格長什麼樣子，測的時候才不會漏記。',chk:[['寫出重複次數',t=>/\d+\s*次|[二三四五六七八九十]次|重複/.test(t)],['寫出平均或誤差',t=>/平均|誤差|標準差/.test(t)]]},
+   {k:'需要的原理與文獻',sk:'〔原理或公式〕、〔元件或材料特性〕、〔前人研究或市售產品的做法與不足〕',why:'這三樣就是文獻探討的小節。查到的數值（例如材料規格、安全標準）會變成你的設計規格或控制變因。'}],
+  checks:['結論是一句可以量測的話（有指標、有單位）','想好要和什麼比','變因或指標寫清楚，而且量得到','知道每組要測幾次、怎麼算平均','知道要查哪些原理和前人研究']},
+ {id:'title',no:'題',name:'篇名',lead:'篇名要讓評審一眼看出你「驗證了什麼」，不只是「做了什麼」。篇名有「研究、探討、分析」的作品特優比例 32%，只寫「設計、製作」的 22%。主標加副標不是必要，只有約 17% 的得獎作品這樣下。',steps:[
+   {k:'主標（選填）',sk:'〔吸睛的短句〕：',why:'用了就要和研究內容直接相關，例如點出情境或作品的特色。',ph:'不想用主標可以跳過'},
+   {k:'篇名本體',sk:'',byType:{A:'〔作品〕之設計與〔性能指標〕測試　或　〔作品〕對〔指標〕之影響研究',B:'〔操縱變因〕對〔應變變因〕之影響研究',C:'〔對象〕〔指標〕之分析與探討'},why:'篇名裡的關鍵詞，研究目的、方法和結論都要用同一個詞。',ph:'寫你的篇名：看得出研究對象，也看得出要量測或比較的事',pl:2,chk:[['看得出要驗證的事',t=>/研究|探討|分析|測試|影響|比較|效能|性能|評估/.test(t)]]}],
+  checks:['篇名看得出研究對象或作品','篇名看得出要量測或比較的事','篇名的關鍵詞和研究目的、結論用同一個詞']},
+ {id:'intro',no:'壹',name:'前言',lead:'動機從具體的困擾或前人研究的缺口開始，收斂到你要量測的指標。研究目的 4 點以上的作品特優比例 31%，3 點以下 25%。動機放數字本身不會加分（有放的特優 23%、沒放的 29%），數字要有出處，而且要說明問題有多嚴重。',steps:[
+   {k:'情境句',sk:'〔在什麼場合〕，〔誰〕常遇到〔具體困擾〕，造成〔後果〕。',why:'寫你自己在實習課、生活或比賽中看到的事，比「科技越來越進步」有力得多。可以附照片當證據。'},
+   {k:'依據句',sk:'根據〔機構或作者〕（〔年〕），〔數字＋單位或原理〕……，可見〔問題的影響〕。',why:'沒有統計數字也可以引文獻說明問題的後果，重點是有（作者，年代）。',chk:[['有引註（作者，年代）',t=>has(CITE,t)]]},
+   {k:'缺口句',sk:'然而，〔現有做法／市售產品／前人研究〕仍有〔不足〕，例如〔具體缺點〕。',why:'作品型寫市售品的缺點，實驗型寫前人還沒回答的問題。這個缺口就是你的研究要補的地方。',chk:[['有轉折（然而、但）',t=>/然而|但|卻|不過/.test(t)],['寫出不足',t=>/不足|缺點|不便|昂貴|複雜|有限|尚未|較少|無法/.test(t)]]},
+   {k:'收斂句',sk:'因此，本研究〔設計〔作品〕／以〔操縱變因〕為變因〕，量測〔指標（單位）〕，以〔要解決的問題〕。',chk:[['有「因此」收斂',t=>/因此|故|基於|鑑於/.test(t)],['寫出本研究',t=>/本研究|本組|本小組|我們/.test(t)]]},
+   {k:'研究目的',sk:'',byType:{A:'（一）設計並製作〔作品〕，具備〔功能〕\n（二）測試〔作品〕的〔指標〕（〔單位〕）\n（三）比較〔作品〕與〔改良前／市售品〕的〔指標〕差異\n（四）依測試結果改良〔作品〕，並提出〔應用〕建議',B:'（一）探討〔操縱變因〕對〔應變變因〕的影響\n（二）比較〔條件甲〕與〔條件乙〕的〔應變變因〕差異\n（三）找出〔應變變因〕最佳的〔條件〕\n（四）依實驗結果提出〔應用〕建議',C:'（一）了解〔對象〕的〔現況或原理〕\n（二）分析〔資料〕中〔指標〕的變化\n（三）探討〔因素〕對〔指標〕的影響\n（四）提出〔改善〕建議'},why:'每一點都要有方法回答、有結論對應。作品型不要只列功能清單（例如「語音控制」「自動導航」），功能後面一定要有「測試」或「比較」。',ph:'（一）\n（二）\n（三）\n（四）',pl:0,chk:[['4 點以上',t=>items(t)>=4],['有測試或比較的目的',t=>/測試|比較|探討|分析|量測|評估|驗證/.test(t)],['最後一點是提出建議或改良',t=>/建議|改良|改善/.test(t.split(/\n/).filter(x=>x.trim()).slice(-1)[0]||'')]]},
+   {k:'研究假設',sk:'（一）若〔操縱變因〕〔增加／改變〕，則〔應變變因〕會〔變化〕，因為〔原理〕。',why:'寫研究假設的作品約 3%，特優比例 41%（篇數少，僅供參考）。假設要附理由，結論時再回答它有沒有成立。',onlyType:'B',chk:[['用「若……則……」',t=>/若|如果/.test(t)&&/則|會/.test(t)]]}],
+  typeNote:{A:'作品型也可以寫研究假設，例如「若加入〔設計〕，則〔指標〕會〔提升〕」。'},
+  checks:['動機從具體的困擾或缺口開始','動機的數字或說法有（作者，年代）','研究目的 4 點左右，用動詞開頭','每個目的都量得到、測得到','研究方法、流程沒有寫在前言']},
+ {id:'literature',no:'貳',name:'文獻探討',lead:'文獻要能決定你的設計規格或變因：原理與公式、元件或材料、前人研究或市售產品的不足，最後用「綜上所述」連回本研究。寫了綜合連回的作品只有約 6%，特優比例 39%；不要寫成元件型錄或百科剪貼。',steps:[
+   {k:'小節安排',sk:'',byType:{A:'一、〔使用情境或需求〕 → 二、〔關鍵原理〕 → 三、〔元件或材料〕 → 四、〔市售產品或專利〕比較與不足',B:'一、〔名詞定義〕 → 二、〔原理與公式〕 → 三、影響〔應變變因〕的因素 → 四、相關研究的發現',C:'一、〔問題現況與標準〕 → 二、〔系統或機構原理〕 → 三、〔分析方法或評估指標〕'},why:'先列出你的小節標題（一、二、三……）。每一節都要用得到：原理變成公式、規格變成控制變因、前人的不足變成你的缺口。',pl:4},
+   {k:'原理句',sk:'〔原理〕是指……，可用〔公式〕表示，其中〔符號〕為〔意義〕（〔單位〕）（〔作者〕，〔年〕）。',why:'公式和單位寫清楚，分析時才能拿來計算或解釋結果。',chk:[['有引註',t=>has(CITE,t)]]},
+   {k:'作者對話',sk:'〔作者A〕（〔年〕）指出……；〔作者B〕（〔年〕）則發現……。',why:'同一個概念整合兩位以上作者，改寫要註明出處；直接引用不超過 50 字，要加「」和粗體。有碩博士論文的作品特優比例 36%（沒有的 23%）。',chk:[['兩處以上引註',t=>(t.match(new RegExp(CITE.source,'g'))||[]).length>=2]]},
+   {k:'綜合連回',sk:'綜上所述，〔自己整理的一句話〕；因此本研究以〔變因〕進行實驗／將〔規格〕設定為〔數字＋單位〕。',chk:[['有「綜上所述」',t=>/綜上所述|綜合上述|綜合以上|綜觀/.test(t)],['連回本研究',t=>/本研究|本組|本小組/.test(t)]]}],
+  checks:['每一小節都有（作者，年代）','公式和單位寫清楚','同一概念整合兩位以上作者','最後用「綜上所述」連回本研究的設計或變因','沒有大段照抄官網、維基百科或元件說明書']},
+ {id:'method',no:'參',name:'研究方法',lead:'寫清楚到別人可以照做：流程圖、變因、器材規格、測試步驟和次數。寫出變因的作品特優比例 33%，重複測試取平均的 35%，用實驗設計或田口方法安排的 40%；只做出成品、沒有任何測試的只有 20%。',steps:[
+   {k:'研究流程圖',sk:'',byType:{A:'觀察需求 → 文獻與市售品分析 → 設計（草圖、CAD）→ 製作 → 測試 → 改良 → 結論與建議',B:'擬定主題 → 文獻探討 → 研究假設 → 實驗設計 → 實驗與記錄 → 數據分析 → 結論與建議',C:'擬定主題 → 文獻探討 → 資料蒐集（統計、實地紀錄、問卷）→ 計算與分析 → 結論與建議'},why:'約 77% 的得獎作品有流程圖，是基本盤。畫成圖，圖的編號和標題放上方靠左，下方註明「資料來源：研究者自行繪製」。這裡先寫出步驟。'},
+   {k:'變因表',sk:'操縱變因：〔　〕（分成〔○〕組，含對照組）\n控制變因：〔　〕\n應變變因：〔名稱〕（單位〔　〕）',why:'控制變因一條一條列出來，例如電源電壓、環境溫度、材料規格、測試距離。',onlyType:'AB',pl:2,chk:[['操縱變因',t=>/操縱|自變/.test(t)],['控制變因',t=>/控制/.test(t)],['應變變因',t=>/應變|依變/.test(t)],['有單位',t=>has(UNITW,t)]]},
+   {k:'器材與規格',sk:'〔器材〕（型號〔　〕，精度或量程〔　〕）用來量測〔指標〕。',why:'量測儀器的精度決定你的誤差。可以整理成「器材表」：名稱、型號或規格、用途。'},
+   {k:'設計依據與製作',sk:'依〔需求調查或文獻〕訂出規格：〔尺寸／材料／元件〕；以〔軟體〕繪製設計圖，用〔3D 列印／雷射切割／車床／電路焊接〕製作。',why:'規格要說得出為什麼，最好連回使用者需求或文獻；附設計圖（標尺寸）、電路圖或程式流程圖。',onlyType:'A'},
+   {k:'測試步驟',sk:'步驟一：〔　〕\n步驟二：〔　〕\n每〔時間〕記錄〔指標〕，每組重複〔3〕次以上，取平均並計算誤差。',why:'測多久、多久記一次、記什麼、重複幾次，都要寫出來。',onlyType:'AB',chk:[['寫出重複次數',t=>/\d+\s*次|[二三四五六七八九十]次|重複/.test(t)],['寫出平均或誤差',t=>/平均|誤差|標準差/.test(t)]]},
+   {k:'資料蒐集',sk:'〔資料來源（機構、年份）〕／〔實地紀錄的地點、日期、方式〕／〔問卷的對象、發放期間、有效份數〕',why:'調查分析型也要有第一手資料或自己的計算，不能只整理網路資料。',onlyType:'C',chk:[['寫出日期或期間',t=>/\d+\s*年|\d+\s*月/.test(t)]]}],
+  checks:['有研究流程圖並註明自行繪製','變因（或指標）和單位寫清楚','器材有型號或規格','測試步驟可以照著做，寫出重複次數','每一個研究目的都有方法回答']},
+ {id:'analysis',no:'肆',name:'研究分析與結果',lead:'依研究目的分節，每張圖表後面接「數字句＋比較句＋原因句」。分析中有 15 處以上帶單位量測數據的作品，特優比例 42%（整體 27%）；算出誤差的 33%。',steps:[
+   {k:'數據表',sk:'表〔○〕：〔操縱變因〕與〔應變變因〕（〔單位〕）\n列出第 1 到〔n〕次的數據與平均',why:'表的編號和標題放上方靠左，下方註明資料來源。同類的測試合併成一張表，不要一次一張圖。',pl:3},
+   {k:'數字句',sk:'由表〔○〕與圖〔○〕可知，〔條件〕時〔指標〕為〔數字＋單位〕，〔最高／最低〕；〔條件〕次之（〔數字＋單位〕）。',chk:[['指出表圖編號',t=>has(FIG,t)],['數字有單位',t=>has(UNIT,t)]]},
+   {k:'比較句',sk:'與〔改良前／市售品／對照組〕相比，〔指標〕〔提升／降低〕〔數字＋單位〕（約〔○〕%）。',why:'用同一個指標比，才比得出差異。',chk:[['寫出比較對象',t=>/改良前|市售|對照|控制組|相比|相較|比較/.test(t)],['有數字',t=>has(NUM,t)]]},
+   {k:'誤差句',sk:'〔n〕次測試的平均為〔數字＋單位〕，誤差（或標準差）為〔數字＋單位〕，顯示〔穩定程度〕。',why:'寫出誤差，評審才知道結果可不可信；誤差偏大時要說明怎麼處理。',chk:[['寫出平均',t=>/平均/.test(t)],['寫出誤差或標準差',t=>/誤差|標準差/.test(t)]]},
+   {k:'原因句',sk:'可能原因是〔原理〕，這與〔作者〕（〔年〕）的說明一致／不同。',why:'不要把數字再念一次，要說它為什麼會這樣。測試失敗或異常也要寫原因。'},
+   {k:'改良紀錄',sk:'第一版：〔問題〕（測試數據〔數字＋單位〕）\n改良：〔改了什麼、為什麼〕\n第二版：〔指標〕〔數字＋單位〕',why:'只列「第一代、第二代」不夠，要說每一代是因為哪個測試結果而改，並附改良前後的數據。',onlyType:'A'}],
+  checks:['依研究目的分節','每張圖表都有編號、標題（上方靠左）和資料來源','每張圖表後都有文字解讀','數字都有單位，並寫出平均或誤差','有和改良前、市售品或對照組比較']},
+ {id:'conclusion',no:'伍',name:'研究結論與建議',lead:'一個目的一條結論，小標寫成一句帶結果的發現，內文附關鍵數據；建議從結果推出。結論附數據的作品特優比例 33%，沒有的 24%；結論寫成心得或問題的只有 16%。',steps:[
+   {k:'結論小標',sk:'（一）〔條件或作品〕＋〔結果〕',why:'看小標就知道你發現了什麼，不要只寫「測試結果」「問卷分析」。下方「全篇對照」會幫你數目的和結論的條數。',ph:'（一）\n（二）\n（三）\n（四）',pl:0},
+   {k:'結論內文',sk:'根據表〔○〕，〔條件〕時〔指標〕為〔數字＋單位〕，較〔比較對象〕〔提升／降低〕〔數字＋單位〕；這表示〔意義〕。',why:'結論只寫研究發現，不放新資料、不再引新文獻、不寫「學到團隊合作」這類心得，也不要誇大作品的效果。',chk:[['有數字和單位',t=>has(UNIT,t)],['指回表圖或比較對象',t=>has(FIG,t)||/較|相比|相較|對照|改良前|市售/.test(t)]]},
+   {k:'建議',sk:'（一）下一版改良：〔測試發現的問題〕可以改用〔做法〕\n（二）應用建議：〔誰〕可以在〔情境〕使用〔作品或條件〕',why:'建議要說得出根據哪一條結論或哪一個測試結果。',chk:[['有改良方向',t=>/改良|改用|改成|改善|下一版|未來/.test(t)],['有應用對象',t=>/可以|可在|建議/.test(t)]]},
+   {k:'研究限制',sk:'本研究受限於〔設備／樣本／時間〕，只能〔　〕；未來可〔延伸方向〕。',why:'寫研究限制的作品只有約 4%。誠實寫出還沒測到的指標，剛好就是下一步。'}],
+  checks:['結論條數和研究目的一樣多，順序相同','結論小標寫成一句發現','結論附關鍵數據和單位','結論沒有新資料、新文獻或心得','每條建議都說得出根據哪個結果']},
+ {id:'references',no:'陸',name:'參考文獻',lead:'得獎作品平均約 8 筆。有碩博士論文的作品特優比例 36%（沒有的 23%），有期刊的 38%（25%）；全是網路資料的 19%，少於 6 筆的 24%。內文直接貼網址的作品特優比例也較低（24%）。',steps:[
+   {k:'參考文獻清單',sk:'書籍：作者（年）。書名。出版者。\n期刊：作者（年）。篇名。期刊名，卷（期），頁碼。\n學位論文：作者（年）。篇名。〇〇大學〇〇研究所：碩士論文。\n網路：作者或網站名稱（年月日）。文章名稱。網址。',why:'一行一筆。組合建議（以 8 筆為例）：碩博士論文 2＋期刊或學報 1 到 2＋書籍或教科書 2＋技術手冊、標準或專利 1＋官網或新聞 1 到 2。',ph:'一行一筆',chk:[['3 筆以上',t=>t.split('\n').filter(x=>x.trim()).length>=3],['6 筆以上',t=>t.split('\n').filter(x=>x.trim()).length>=6],['不全是網路',t=>{const L=t.split('\n').filter(x=>x.trim());return L.length>0&&L.some(x=>!/https?:\/\/|www\./i.test(x));}],['有碩博士論文或期刊',t=>/學報|期刊|季刊|碩士|博士|（\d+）|\(\d+\)/.test(t)]]}],
+  checks:['內文有引用的都列了，列了的內文都有引用','內文用（作者，年代），沒有直接貼網址','沒有論壇、問答、影片留言或 AI 內容','維基百科改引它列出的原始資料','中文用全形標點']}
+];
+// 特優範例：摘自中學生網站工程技術類特優作品（梯次 1140315–1151015），每段只取一兩句，看懂後換成自己的內容
+const W={
+ gear:'極速下的熱防護：潤滑介質黏度對四驅車齒輪熱累積之影響（1151015 特優）',
+ pipe:'智控脈衝，淨化家水：自動化管路清洗機（1151015 特優）',
+ retail:'智慧無人零售系統設計（1151015 特優）',
+ wheat:'太陽能智慧灌溉對小麥草生長與電力自給之研究（1151015 特優）',
+ level:'現今工程測量儀器在高程測量精度之探討（1151015 特優）',
+ campus:'校園巡迴收發與物資配送系統（1151015 特優）',
+ block:'高度小幫手（1150313 特優）',
+ ping:'球場之星－無線遙控桌球場撿球器暨計分輔助系統（1150313 特優）',
+ flood:'城市防洪的隱形守門員：高雄市抽水機組健康度與防洪能力之探討（1150313 特優）',
+ rail:'高雄鐵路捷運化之調度分析與班距安排之研究（1150313 特優）',
+ truss:'桁架結構對屋頂承重能力之研究（1141015 特優）',
+ taper:'錐度車削輔助機構（1141015 特優）',
+ tube:'易取筒工之妙（1140315 特優）',
+ lift:'電梯實名安全系統（1140315 特優）',
+ drone:'結合無人機與4G傳輸技術應用於即時動態空氣品質監測（1140315 特優）'};
+const EX={
+ 'plan.一句話結論（先預測）':[{t:'中黏度組在 180 秒時最終溫度僅 30.7 °C（總溫升僅 3.1 °C），較乾摩擦組大幅降低將近 22 °C。',w:'gear',cut:'這是作品最後寫出的結論：〔條件〕中黏度；〔指標〕溫度（°C）；〔比較對象〕乾摩擦組。你先寫出預期的版本，做完再換成真正的數字。',ty:'B'},{t:'……檢驗工件得到誤差值為 0.01mm，從上述可以發現本研究設計的機構其作動誤差在合理範圍內。',w:'taper',cut:'作品型的結論：〔作品〕輔助機構；〔指標〕誤差（mm）；〔判斷標準〕合理範圍。',ty:'A'},{t:'機件內部的零件如果老化（像是內漏或孔蝕），抽水效率會白白流失掉 20%',w:'flood',cut:'調查分析型的結論：〔原因〕零件老化；〔影響有多大〕效率少 20%。',ty:'C'}],
+ 'title.主標（選填）':[{t:'極速下的熱防護：',w:'gear',cut:'點出情境（高速運轉）和要解決的問題（熱）。'},{t:'智控脈衝，淨化家水：',w:'pipe',cut:'兩句對仗，一句講技術、一句講用途。'}],
+ 'title.篇名本體':[{t:'潤滑介質黏度對四驅車齒輪熱累積之影響',w:'gear',cut:'〔操縱變因〕潤滑介質黏度；〔應變變因〕齒輪熱累積。',ty:'B'},{t:'太陽能智慧灌溉對小麥草生長與電力自給之研究',w:'wheat',cut:'做出作品（智慧灌溉）後，用「對〔指標〕之研究」下題目，一看就知道有測試。',ty:'A'},{t:'高雄市抽水機組健康度與防洪能力之探討',w:'flood',cut:'〔對象〕高雄市抽水機組；〔指標〕健康度、防洪能力。',ty:'C'}],
+ 'intro.情境句':[{t:'本小組在實習課程中觀察到，同學們在進行銑床作業時，常因找不到合適的平行塊，而需要向其他同學借用，間接造成時間上的浪費。',w:'block',cut:'〔場合〕實習課的銑床作業；〔誰〕同學們；〔困擾〕找不到平行塊；〔後果〕浪費時間。'},{t:'本小組在製圖課觀察到同學們拿取及收納圖紙時的諸多不便，例如圖紙雜亂無法有效分類、不易取出圖紙等，造成時間上的浪費，如圖 1～圖 6 所示。',w:'tube',cut:'把困擾拆成具體的幾種情況，並附照片當證據。'},{t:'在模型四驅車的競速中，傳動系統的機械效率是決定車速與續航力的關鍵，而直接承載馬達高速輸出之塑膠齒輪，極易因持續嚙合與相對滑動產生摩擦熱與磨耗。',w:'gear',cut:'實驗型的情境：先說這個零件為什麼重要，再說它會出什麼問題。',ty:'B'}],
+ 'intro.依據句':[{t:'根據內政部112年1～11月民生竊盜案統計，其中以住宅竊盜案為最大宗，共2409件……（內政部，2024）。',w:'lift',cut:'〔機構〕內政部；〔年〕2024；〔數字〕2409 件。數字說明門禁安全為什麼值得做。'},{t:'Lin et al. (2014)指出，摩擦溫升會導致塑膠齒輪的剛度與強度衰退，降低傳動安全係數',w:'gear',cut:'沒有統計數字也可以：用文獻說明問題的後果，一樣有出處。'}],
+ 'intro.缺口句':[{t:'目前市面上的水管清洗設備大多屬於半自動或大型商業用機台，操作複雜且價格昂貴，不易推廣至一般家庭或小型工程。',w:'pipe',cut:'先說市售品，再說它的不足（操作複雜、價格高）。作品要解決的就是這兩點，後面也要測給評審看。'},{t:'然而，針對潤滑介質黏度特性如何有效抑制微型塑膠齒輪溫升之具體研究仍屬有限。',w:'gear',cut:'實驗型的缺口：前人還沒回答的問題，剛好就是本研究的變因。'}],
+ 'intro.收斂句':[{t:'……本研究選用不同黏度之潤滑介質作為主要實驗因子，透過控制變因實驗量化其對塑膠齒輪熱累積與散熱表現的影響……',w:'gear',cut:'〔操縱變因〕潤滑介質黏度；〔應變變因〕熱累積；〔方法〕控制變因實驗。'},{t:'因此，本研究希望結合微控制器技術、自動化感測器（如壓力、流量感測器）與脈衝頻率調控，開發出一款具備高安全性、自動化流程且操作便利的「自動化管路清洗機」',w:'pipe',cut:'〔技術〕微控制器、感測器；〔作品〕自動化管路清洗機；安全、自動、好操作，後面都要有測試支持。'}],
+ 'intro.研究目的':[{t:'（一）分析不同直桿個數之耐重差異\n（二）分析不同三角形頂角度數之耐重差異\n（三）分析不同結構大小之耐重差異\n（四）提出改善建議',w:'truss',cut:'前三點各對應一個操縱變因，最後一點提出建議；結論也照這四點寫。',ty:'B'},{t:'(一) 開發智慧脈衝控制系統……\n(二) 建立自動化安全防護機制……\n(三) 優化清洗流程與操作介面……\n(四) 驗證淨化效益與清洗效率……',w:'pipe',cut:'前三點是要做出的功能，第四點用測試「驗證」效果。功能清單後面一定要接驗證。',ty:'A'},{t:'（一）了解極端降雨對高雄市現有防洪排水系統與抽水站所帶來的負荷挑戰\n（二）從機械工程視角分析抽水機組「健康度」對實際防洪效能之影響\n（三）探討抽水機內部零件耗損……對流量與效率的具體損害\n（四）……研擬導入設備維護管理系統（CMMS）與預知保養之策略',w:'flood',cut:'了解 → 分析 → 探討 → 研擬，由現況一路推到策略。',ty:'C'}],
+ 'intro.研究假設':[{t:'（一）若桁架內部直桿數量增加，則結構應能分散更多重力，預期提升承重力。',w:'truss',cut:'「若〔操縱變因〕……則〔應變變因〕……」，並說出理由（分散更多重力）。'}],
+ 'literature.小節安排':[{t:'一、圖紙攜帶方式分析　二、市售圖筒分析　三、圖筒內部結構材質分析　四、圖筒外部面料材質分析　五、圖筒功能之專利公報分析',w:'tube',cut:'作品型：使用方式 → 市售品 → 材料 → 專利，每一節都影響後面的設計規格。',ty:'A'},{t:'一、精準農業的定義　二、小麥草種子萌芽的定義與影響因素　三、太陽能板發電原理　四、自動灌溉模組原理　五、電力自給率',w:'wheat',cut:'定義 → 影響因素 → 原理 → 指標。應變變因（電力自給率）在文獻就先定義好。',ty:'B'},{t:'一、極端氣候下的高雄水患與防洪標準　二、抽水機組的機械結構與耗損原理　三、傳統保養與預知保養之差異',w:'flood',cut:'調查分析型：現況與標準 → 原理 → 比較兩種做法。',ty:'C'}],
+ 'literature.原理句':[{t:'以高程測量為例，高程差是由後視與前視讀數計算……ΔH = BS − FS（施永富，2020）',w:'level',cut:'公式附上引註；後面的誤差分析就是用這個公式算的。'}],
+ 'literature.作者對話':[{t:'相較於傳統金屬齒輪，模型四驅車採用的塑膠齒輪具備成本低、重量輕、製造快及傳動噪音小等優勢（李定洋，2025）；然而，Czel et al. (2023)指出，塑膠材料本身的熱傳導率遠低於金屬',w:'gear',cut:'一位作者講優點，另一位用「然而」講缺點，兩人的說法串成「塑膠齒輪怕熱」這個論點。'}],
+ 'literature.綜合連回':[{t:'綜合上述文獻，物理脈衝清洗在住宅水管維護上具有高度效能，但目前市售設備多屬人工操作的半自動工具。',w:'pipe',cut:'整理出「方法有效，但設備不夠自動」，正好接到自己要做的自動化作品。'},{t:'綜合以上文獻的內容去蕪存菁，本研究利用 Arduino 設計空氣監測儀，並非直接購買空氣盒子……',w:'drone',cut:'用「本研究」說明文獻怎麼決定自己的設計：自己做監測儀，而不是買現成的。'}],
+ 'method.研究流程圖':[{t:'擬定主題、編列假設、文獻探討、製作實驗、分析結果、結論建議',w:'truss',cut:'實驗型的流程，在文獻探討前就先寫好假設。',ty:'B'},{t:'階段一：系統一致性與前置準備 → 階段二：操縱變因與潤滑處理 → 階段三：控制變因與溫度量測 → 階段四：資料分析與結論歸納',w:'gear',cut:'流程圖的每個階段直接寫出變因，評審一看就懂實驗怎麼做。',ty:'B'}],
+ 'method.變因表':[{t:'操縱變因為「潤滑介質種類」（分為乾摩擦對照組、低黏度潤滑油組、中黏度潤滑脂組及高黏度潤滑脂組），應變變因則為「齒輪嚙合區表面溫升幅度」。……控制馬達功率、電池電壓、齒輪規格、環境溫濕度及車體固定方式等控制變因。',w:'gear',cut:'有對照組（乾摩擦）和三個實驗組，控制變因一條一條列出來。'},{t:'我們將系統分為「依據土壤濕度進行自動灑水」的實驗組，以及「採用預設時間表進行固定澆灌」的控制組。',w:'wheat',cut:'作品也能做實驗：自己的作品當實驗組，傳統做法當控制組。'}],
+ 'method.器材與規格':[{t:'……固定於腳架的紅外線熱成像儀（塑膠放射率設定為 0.95），精確擷取齒輪箱內紫、綠齒輪嚙合區之熱輻射變化。',w:'gear',cut:'寫出儀器、設定值、量什麼位置，別人才能照著做。'}],
+ 'method.設計依據與製作':[{t:'透過問卷調查得出使用者最常使用的圖筒尺寸為中型，其規格：直徑為 8.5cm、伸縮範圍為 60～110cm。',w:'tube',cut:'規格不是自己想的，而是從使用者調查來的，評審看得到設計依據。'}],
+ 'method.測試步驟':[{t:'固定環境下騰空空轉（共 180 秒），每 30 秒以紅外線熱成像儀記錄嚙合區最高溫度',w:'gear',cut:'測多久（180 秒）、多久記一次（30 秒）、記什麼（最高溫度），一句交代。'},{t:'每天中午約十二點三十分記錄兩組各 10 株小麥草的成長高度變化',w:'wheat',cut:'固定時間、每組 10 株，樣本數和時間都寫清楚。'}],
+ 'method.資料蒐集':[{t:'根據研究者實地記錄，統計出號誌跳轉時機如表二所示',w:'rail',cut:'調查分析型也要有第一手資料：自己到現場記錄、計時。'}],
+ 'analysis.數據表':[{t:'本研究記錄四組實驗在 180 秒運轉期間之齒輪嚙合區最高溫度，數據整理如表 1 所示，溫升折線圖如圖 5 所示。',w:'gear',cut:'先說記錄了什麼，再說放在哪張表、哪張圖。'}],
+ 'analysis.數字句':[{t:'由圖五可發現實驗結束時，自動灑水系統的小麥草平均高度達到 12.53 公分，約為定時供水系統（3.88 公分）的 3.23 倍',w:'wheat',cut:'指出圖號 → 數字＋單位 → 和控制組比成倍數。'},{t:'由表 1 與圖 5 可知，本實驗在室溫 25.9 °C 的實驗環境下，各組初始溫度分別落在 27.4 °C至 27.6 °C 之間，顯示各組的起始熱狀態相當接近',w:'gear',cut:'先確認各組的起點一樣，後面的比較才公平。'}],
+ 'analysis.比較句':[{t:'……對照組產生 16 次重複扣款（誤判率 16.0%）；而實驗組……誤判次數降至 0 次（誤判率 0.0%）。',w:'retail',cut:'改良前（對照組）和改良後（實驗組）用同一個指標（誤判率）比。'}],
+ 'analysis.誤差句':[{t:'本研究平均誤差約為 0.04 mm，顯示 3D 列印零件尺寸略大於設計值，因此在機構設計時需預留適當公差。',w:'block',cut:'算出誤差 → 說明代表什麼 → 回饋到設計（預留公差）。'},{t:'定時供水系統之平均電壓約為 3.91 V（標準差約 0.15 V）',w:'wheat',cut:'平均值後面附標準差，看得出數據穩不穩。'}],
+ 'analysis.原因句':[{t:'這印證了推測：高黏度介質雖然附著力極佳不易甩脫，但油脂自身過大的黏滯阻力，反而成為額外的摩擦熱源。',w:'gear',cut:'用原理解釋「為什麼黏度最高的反而最熱」，不是再念一次數字。'},{t:'其原因可能與列印過程中的材料特性、列印溫度以及冷卻時的熱脹冷縮有關。',w:'block'}],
+ 'analysis.改良紀錄':[{t:'在一開始的構想是用 L298N 去控制直流馬達，但實測後發現，由於電流太大的關係導致電池無法供應足夠壓降，會發熱且驅動能力低，所以進行了改良……驅動模組也換成 TB6612FNG',w:'ping',cut:'改良的理由來自實測，改了哪個元件寫清楚。若再附改良前後的電流或溫度數據，會更有說服力。'}],
+ 'conclusion.結論小標':[{t:'(一) 無潤滑乾摩擦下呈現最劇烈溫升\n(二) 低黏度易甩飛、高黏度阻力大，抑溫成效皆有限\n(三) 中黏度陶瓷脂能維持穩定油膜，抑溫效果最顯著',w:'gear',cut:'每個小標都是一句發現，看小標就知道結果。',ty:'AB'},{t:'(二)機械耗損是導致淹水的「隱形殺手」',w:'flood',cut:'調查分析型：小標直接說出原因。',ty:'C'}],
+ 'conclusion.結論內文':[{t:'中黏度組在 180 秒時最終溫度僅 30.7 °C（總溫升僅 3.1 °C），較乾摩擦組大幅降低將近 22 °C。',w:'gear',cut:'〔條件〕→〔數字＋單位〕→〔和對照組比〕，一句話全有。'},{t:'……再利用圓棒塊規檢驗法檢驗工件得到誤差值為 0.01mm，從上述可以發現本研究設計的機構其作動誤差在合理範圍內。',w:'taper',cut:'作品型：寫出怎麼檢驗、得到多少誤差、代表什麼。',ty:'A'}],
+ 'conclusion.建議':[{t:'建議未來在製作連桿等較需要尺寸精度的零件時，可以改採雷射雕刻機進行加工。',w:'block',cut:'下一版改良：建議來自測試發現的誤差，說得出為什麼要改。'},{t:'……建議模型四驅車玩家選用附著性良好且阻力適中的中黏度陶瓷脂，以達到最佳抑溫效果……',w:'gear',cut:'應用建議：給使用者一個具體的選擇，根據就是結論（三）。'}],
+ 'conclusion.研究限制':[{t:'本研究受限於高中的設備，本研究目前僅能量測齒箱表面的溫度變化。',w:'gear',cut:'說出受限的原因和影響，接著寫未來想量的東西。'},{t:'本研究仍缺乏實際配送成功率與運作時間等量化資料，部分操作安全機制亦待完善，且尚未具備自主辨識目的地的能力。',w:'campus',cut:'誠實寫出還沒測的指標（成功率、時間），剛好就是下一步。'}],
+ 'references.參考文獻清單':[{t:'吳家仁（2014）。塑膠材料磨潤實驗之研究。國立虎尾科技大學機械與機電工程研究所：碩士論文。\n李定洋（2025）。塑膠齒輪之磨耗特性研究與分析。明志科技大學機械工程系機械與機電工程碩士班：碩士論文。',w:'gear',cut:'兩筆碩士論文，題目都和本研究的變因直接相關。'}]
+};
+const exHtml=(sid,p)=>{const L=(EX[sid+'.'+p.k]||[]).filter(e=>!e.ty||e.ty.includes(st.type));if(!L.length)return'';
+ return '<details class="ex" open><summary>看特優作品怎麼寫（'+L.length+' 個範例）</summary>'+L.map(e=>'<div class="exi"><p class="ext">'+esc(e.t).replace(/\n/g,'<br>')+'</p>'+(e.cut?'<p class="exc"><b>看懂：</b>'+esc(e.cut)+'</p>':'')+'<p class="exs">出自〈'+esc(W[e.w])+'〉</p></div>').join('')+'<p class="exn">範例只是讓你看懂寫法，請換成自己研究的對象和數據，不要照抄。</p></details>';};
+const ORDER=[...SEC.map(s=>s.id),'match','draft'];
+const PLAN=SEC[0];
+
+const KEY='xlw-guide-eng-v1';
+let st={type:'A',cur:'plan',v:{},ck:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object')st=Object.assign(st,x);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const vis=s=>s.steps.filter(p=>!p.onlyType||p.onlyType.includes(st.type));
+const val=(sid,i)=>st.v[sid+'.'+i]||'';
+const stepIdx=(sid,k)=>SEC.find(s=>s.id===sid).steps.findIndex(p=>p.k===k);
+function prog(s){const p=vis(s);const n=p.filter(x=>val(s.id,s.steps.indexOf(x)).replace(/\s/g,'').length>=4).length;return n+'/'+p.length;}
+
+function tabs(){
+  $('#tabs').innerHTML=SEC.map(s=>'<button role="tab" data-id="'+s.id+'" aria-selected="'+(st.cur===s.id)+'"><b>'+s.no+'</b>'+s.name+'<span class="pr">'+prog(s)+'</span></button>').join('')+
+   '<button role="tab" data-id="match" aria-selected="'+(st.cur==='match')+'"><b>對</b>全篇對照</button><button role="tab" data-id="draft" aria-selected="'+(st.cur==='draft')+'"><b>稿</b>組合草稿</button>';
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.id));
+  const on=document.querySelector('#tabs [aria-selected=true]');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
+}
+function chkHtml(p,t){if(!p.chk||!t.trim())return'';return '<div class="chk">'+p.chk.map(c=>{const ok=c[1](t);return '<span class="'+(ok?'y':'n')+'">'+(ok?'✓ ':'△ ')+esc(c[0])+'</span>'}).join('')+'</div>';}
+function plHtml(p){if(p.pl===undefined)return'';const t=val('plan',p.pl).trim();const k=PLAN.steps[p.pl].k;
+  return t?'<p class="pl"><b>↺ 對照你的回推（'+esc(k)+'）：</b>'+esc(t).replace(/\n/g,'；')+'</p>':'<p class="pl"><b>↺ 回推：</b>先到「逆、從結論回推」寫下「'+esc(k)+'」，這一步會更好寫。</p>';}
+
+function viewSec(s){
+  const typeBox=s.id==='plan'?'<ol class="flow" aria-label="想的順序：從結論往回推">'+['① 結論','② 證據','③ 方法','④ 文獻','⑤ 目的','⑥ 題目'].map(x=>'<li><span>'+x+'</span></li>').join('')+'</ol><p class="flow-n">箭頭是想的順序：先想結論，再一步步推回題目。寫的時候仍照「篇名 → 壹、前言 → …… → 陸、參考文獻」的順序。</p>'+
+    '<h3 style="font-size:19px;margin-top:18px">先選你的題型</h3><div class="type">'+TYPES.map(t=>'<label><input type="radio" name="tp" value="'+t.id+'"'+(st.type===t.id?' checked':'')+'><span><b>'+t.id+' '+esc(t.name)+'</b><small>'+esc(t.d)+'</small></span></label>').join('')+'</div>':'';
+  const tn=s.typeNote&&s.typeNote[st.type]?'<p class="why" style="margin-top:4px">'+esc(s.typeNote[st.type])+'</p>':'';
+  const steps=vis(s).map((p,j)=>{const i=s.steps.indexOf(p);const sk=(p.byType&&p.byType[st.type])||p.sk;const t=val(s.id,i);
+    return '<div class="step"><h3><i>'+(j+1)+'</i>'+esc(p.k)+'</h3>'+(sk?'<div class="sk">'+bl(sk).replace(/\n/g,'<br>')+'</div>':'')+(p.why?'<p class="why">'+esc(p.why)+'</p>':'')+plHtml(p)+exHtml(s.id,p)+
+     '<textarea data-k="'+s.id+'.'+i+'" aria-label="'+esc(p.k)+'" placeholder="'+esc(p.ph||'看完上面的範例，換成你自己的研究內容寫在這裡……')+'" rows="'+(p.ph&&p.ph.includes('\n')?5:3)+'">'+esc(t)+'</textarea><div data-c="'+s.id+'.'+i+'">'+chkHtml(p,t)+'</div></div>';}).join('');
+  const cl=(s.checks||[]).map((c,i)=>'<label><input type="checkbox" data-ck="'+s.id+'.'+i+'"'+(st.ck[s.id+'.'+i]?' checked':'')+'>'+esc(c)+'</label>').join('');
+  return '<div class="sec-h"><h2><span>'+(/^[題逆]$/.test(s.no)?'':s.no+'、')+'</span>'+esc(s.name)+'</h2></div><p class="lead">'+esc(s.lead)+'</p>'+typeBox+tn+
+   '<div class="grid"><div>'+steps+'</div><aside><div class="box cl"><h3>寫完自我檢查</h3>'+cl+'</div><div class="box"><h3>怎麼用</h3><ul><li>黃色〔　〕是你要自己查、自己量、自己寫的地方。</li><li>藍色虛線框是你在「從結論回推」寫的規劃，寫的時候拿來對照。</li><li>框下方的 ✓ 和 △ 是自動檢查，△ 表示還可以補。</li><li>寫好的內容會自動存在這台裝置；全部寫完到「組合草稿」複製給老師。</li></ul></div>'+
+   '<div class="acts"><button class="btn" id="prev">← 上一步</button><button class="btn go" id="next">下一步 →</button></div></aside></div>';
+}
+function viewMatch(){
+  const g=val('intro',stepIdx('intro','研究目的')),c=val('conclusion',stepIdx('conclusion','結論小標')),r=val('conclusion',stepIdx('conclusion','建議')),pc=val('plan',0).trim();
+  const split=t=>t.split('\n').map(x=>x.trim()).filter(x=>/^(（[一二三四五六七八九十]）|\([一二三四五六七八九十]\))/.test(x));
+  const G=split(g),C=split(c),R=split(r),n=Math.max(G.length,C.length,1);
+  let rows='';for(let i=0;i<n;i++)rows+='<tr><td>'+esc(G[i]||'（沒有對應的目的）')+'</td><td>'+esc(C[i]||'（還沒有結論）')+'</td></tr>';
+  const msg=!G.length?'先到「壹、前言」寫研究目的，記得用（一）（二）編號。':G.length===C.length?'目的 '+G.length+' 點、結論 '+C.length+' 條，數量對上了。再確認每一列真的在回答同一件事，而且結論帶著數據。':'目的 '+G.length+' 點、結論 '+C.length+' 條，數量對不上。每一個目的都要有一條結論；「設計並製作」的目的，結論要寫做出來的作品測到多少。';
+  return '<div class="sec-h"><h2><span>對、</span>全篇對照</h2></div><p class="lead">把研究目的和結論小標並排，一列一列看有沒有對上，再和你一開始回推的結論比一比。這是全國得獎作品的共同弱點，對齊了就贏過很多人。</p>'+
+   '<div class="plan"><b>你一開始回推的結論：</b>'+(pc?esc(pc).replace(/\n/g,'；'):'（還沒寫，先到「逆、從結論回推」）')+'<br><span class="mut">做完測試後，結論應該是這句話的「真實版」：數字換成量到的結果，沒有達成也要誠實寫出來。</span></div>'+
+   '<p><b>'+esc(msg)+'</b></p><div style="overflow-x:auto"><table class="match"><thead><tr><th>研究目的（壹）</th><th>結論小標（伍）</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p class="why" style="margin-top:14px">建議共 '+R.length+' 條。每條建議都要說得出根據哪一條結論或哪一個測試結果；方法、結論或建議裡多出來、沒有對應任何目的的內容，不是刪掉，就是回頭補進研究目的。</p>';
+}
+function draftText(){
+  const L=[];const t1=val('title',0).trim(),t2=val('title',1).trim();
+  if(t1||t2)L.push('篇名：'+(t1&&t2?t1.replace(/[：:]\s*$/,'')+'：'+t2:t1||t2),'');
+  SEC.filter(s=>s.id!=='title'&&s.id!=='plan').forEach(s=>{L.push(s.no+'、'+s.name);vis(s).forEach(p=>{const t=val(s.id,s.steps.indexOf(p)).trim();if(t)L.push('【'+p.k+'】',t);});L.push('');});
+  return L.join('\n').trim();
+}
+function viewDraft(){
+  return '<div class="sec-h"><h2><span>稿、</span>組合草稿</h2></div><p class="lead">把每一步寫的內容依六大段落排好（「從結論回推」是你的規劃，不放進文章）。【】是步驟名稱，整理成正式文章時要拿掉，並把句子串成通順的段落；六大段落標題要照官方名稱寫，標題寫錯的作品特優比例只有 18%。複製後交給老師，老師會在小論文批改室逐節批改。</p>'+
+   '<div class="acts" style="margin:14px 0"><button class="btn go" id="cpD">複製草稿</button><button class="btn" id="dlD">下載成文字檔</button><button class="btn" id="clrA">清空全部重新開始</button></div><p id="st" role="status"></p><pre id="draft">'+esc(draftText()||'還沒有內容。先從「從結論回推」開始想，再寫篇名。')+'</pre>';
+}
+function go(id){if(!ORDER.includes(id))id='plan';st.cur=id;save();render();history.replaceState(null,'','#'+id);window.scrollTo({top:0});}
+function render(){
+  tabs();const s=SEC.find(x=>x.id===st.cur);
+  $('#main').innerHTML=s?viewSec(s):st.cur==='match'?viewMatch():viewDraft();
+  document.querySelectorAll('textarea[data-k]').forEach(ta=>ta.addEventListener('input',()=>{st.v[ta.dataset.k]=ta.value;save();
+    const [sid,i]=ta.dataset.k.split('.');const sec=SEC.find(x=>x.id===sid);$('[data-c="'+ta.dataset.k+'"]').innerHTML=chkHtml(sec.steps[+i],ta.value);
+    const b=document.querySelector('#tabs button[data-id="'+sid+'"] .pr');if(b)b.textContent=prog(sec);}));
+  document.querySelectorAll('input[data-ck]').forEach(c=>c.addEventListener('change',()=>{st.ck[c.dataset.ck]=c.checked;save();}));
+  document.querySelectorAll('input[name=tp]').forEach(r=>r.addEventListener('change',()=>{st.type=r.value;save();render();}));
+  const k=ORDER.indexOf(st.cur);
+  if($('#prev')){$('#prev').disabled=k===0;$('#prev').onclick=()=>go(ORDER[k-1]);$('#next').onclick=()=>go(ORDER[k+1]);}
+  if($('#cpD')){
+    $('#cpD').onclick=async()=>{const t=draftText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}
+      if(!ok){const r=document.createRange();r.selectNodeContents($('#draft'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);}
+      $('#st').textContent=ok?'已複製草稿。':'瀏覽器不讓複製，已幫你選取草稿，請按 Ctrl+C。';};
+    $('#dlD').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([draftText()],{type:'text/plain;charset=utf-8'}));a.download='小論文草稿_工程技術類.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+    $('#clrA').onclick=()=>{if(!$('#clrA').dataset.sure){$('#clrA').dataset.sure='1';$('#clrA').textContent='再按一次確定清空';return;}st={type:st.type,cur:'plan',v:{},ck:{}};save();go('plan');};
+  }
+}
+const h=location.hash.slice(1);if(ORDER.includes(h))st.cur=h;
+render();
+</script>
+</body>
+</html>
