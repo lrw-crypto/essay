@@ -242,6 +242,7 @@ pre{white-space:pre-wrap;font-size:14px}
         <div class="mode">
           <label><input type="radio" name="mode" id="mFull" value="full" checked>完整修訂對照（老師示範）</label>
           <label><input type="radio" name="mode" id="mHint" value="hint">只給改寫提示（學生自己改）</label>
+          <label><input type="radio" name="mode" id="mGuide" value="guide">引導：依特優公式逐步補齊（剛起步也能用）</label>
         </div>
       </fieldset>
       <div class="acts">
@@ -308,6 +309,17 @@ pre{white-space:pre-wrap;font-size:14px}
 #tips{margin:0;padding:0;list-style:none;counter-reset:t}
 #tips li{counter-increment:t;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 #tips li::before{content:counter(t);font-family:var(--serif);font-weight:900;font-size:22px;color:var(--acc);line-height:1.3}
+.fml{border:2px solid var(--acc);border-radius:14px;padding:clamp(16px,2.2vw,24px);margin:0 0 30px}
+.fml .fsub{margin:0 0 6px;color:var(--mut);font-size:15px}
+#fml{margin:0;padding:0;list-style:none;counter-reset:f}
+#fml li{counter-increment:f;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+#fml li:last-child{border-bottom:0}
+#fml li::before{content:counter(f);font-family:var(--serif);font-weight:900;font-size:20px;color:var(--acc);line-height:1.4}
+#fml b{display:block}
+#fml .sk{display:block;margin-top:2px;line-height:1.9}
+#fml .bl{background:var(--hl);border-radius:3px;padding:0 3px}
+.fml .fnote{font-size:13px;color:var(--mut);margin:10px 0 0}
+[hidden]{display:none!important}
 .mines{background:var(--zone);border-radius:14px;padding:clamp(18px,2.4vw,26px)}
 .mines h3{font-size:20px;margin:0 0 4px}
 .mines h4{margin:18px 0 6px;font-size:15px;color:var(--red)}
@@ -320,6 +332,7 @@ pre{white-space:pre-wrap;font-size:14px}
     <p class="lead mut">逐篇分析中學生網站 110 到 115 學年度工程技術類特優、優等作品共 600 篇，並精讀其中約 10 篇（含長者相關題目），再對照評審要點整理。特優、優等作品不能有任何一個評分項目被兩位評審同時給 1 分，所以先補最弱的一項，比把強項寫得更強有用。</p>
     <div class="rg">
       <div>
+        <div class="fml" id="fmlBox"><h3 class="rh">特優寫作公式</h3><p class="fsub" id="fmlLead"></p><ol id="fml"></ol><p class="fnote">〔　〕要換成自己的研究內容，不要整句照抄。依中學生網站 110 到 115 學年度工程技術類特優 159 篇、優等 431 篇（不含英文撰寫 12 篇）逐篇統計，並對照 1140315 到 1151015 四個梯次的特優作品整理；學生版逐步引導見<a href="../guide/engineering/" target="_blank" rel="noopener">工程技術類引導室</a>。</p></div>
         <h3 class="rh">全國得獎作品的數據</h3>
         <ul id="obs"></ul>
         <h3 class="rh">照著做的寫法</h3>
@@ -516,12 +529,12 @@ function render(){
   const fb=c.fb;
   if(!fb){o.innerHTML=emptyView(s);return;}
   if(fb.raw){o.innerHTML='<div class="top"><span class="tag">回覆無法整理成表格</span></div><p class="mut">以下是原始回覆：</p><pre>'+esc(fb.raw)+'</pre>';return;}
-  const hint=fb.mode==='hint';
+  const hint=fb.mode==='hint'||fb.mode==='guide',guide=fb.mode==='guide';
   const sc=(fb.scores||[]).map(x=>{const n=Math.max(0,Math.min(5,parseInt(x.score,10)||0));
     return '<div class="sr"><span class="si">'+esc(x.item)+(n&&n<=2?'<em class="flag">先補這裡</em>':'')+'</span><span class="cells" aria-label="'+n+' 分">'+[1,2,3,4,5].map(k=>'<i class="'+(k<=n?'on':'')+'"></i>').join('')+'<b>'+n+'</b></span><p>'+esc(x.reason)+'</p></div>'}).join('');
   const gd=(fb.strengths||[]).map(x=>'<li><span class="pt">'+esc(x.point)+'</span>'+(x.evidence?'<span class="ev good">「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.why)+'</span></li>').join('');
   const is=(fb.issues||[]).map(x=>'<li><span class="pt"><span class="lv '+lvC(x.level)+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev bad">「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+rich(x.fix)+'</span></li>').join('');
-  const rv=(fb.revisions||[]).map(x=>'<div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(hint?'改寫提示':'修訂後')+'</h4><div class="n"><mark>'+rich(x.revised)+'</mark></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
+  const rv=(fb.revisions||[]).map(x=>'<div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(guide?'句型骨架':hint?'改寫提示':'修訂後')+'</h4><div class="n"><mark>'+rich(x.revised)+'</mark></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
   const fm=(fb.format||[]).map(x=>'<li>'+rich(x)+'</li>').join('');
   let mx='';
   if(Array.isArray(fb.rows)){
@@ -532,12 +545,12 @@ function render(){
       '<h3>逐條對照</h3>'+R.map(r=>'<div class="mr"><div><h4>研究目的</h4><div class="g">'+esc(r.goal)+'</div></div><div><h4>研究方法</h4>'+cell(r.method,r.methodOk,'找不到對應的方法')+'</div><div><h4>研究結論</h4>'+cell(r.conclusion,r.conclusionOk,'找不到對應的結論')+'</div>'+(r.note?'<span class="why">'+rich(r.note)+'</span>':'')+'</div>').join('')+
       ((fb.extras||[]).length?'<h3>多出來的內容 <small>沒有對應任何目的</small></h3><ul>'+fb.extras.map(x=>'<li><span class="pt">'+esc(x.where)+'</span><span class="ev bad">「'+esc(x.text)+'」</span><span class="why">'+rich(x.note)+'</span></li>').join('')+'</ul>':'');
   }
-  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':(mx?'一致性檢查・':'')+(hint?'改寫提示版':'完整修訂對照版'))+'</span><span class="tb"><button class="btn pdfBtn">下載 PDF</button><button class="btn" id="cp">複製回饋</button></span></div>'+
+  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':(mx?'一致性檢查・':'')+(guide?'公式引導版':hint?'改寫提示版':'完整修訂對照版'))+'</span><span class="tb"><button class="btn pdfBtn">下載 PDF</button><button class="btn" id="cp">複製回饋</button></span></div>'+
     '<p class="sum">'+esc(fb.summary)+'</p>'+mx+
     (sc?'<h3>評審向度預估 <small>1 到 5 分，僅供參考</small></h3>'+sc:'')+
     (gd?'<h3>做得好的地方</h3><ol class="good-l">'+gd+'</ol>':'')+
     (is?'<h3>問題與改法</h3><ol>'+is+'</ol>':'')+
-    (rv?'<h3>'+(hint?'改寫提示':'修訂對照')+'</h3><p class="ai">示範改法：比賽規定內文不得以 AI 工具生成，請學生理解後用自己的話改寫。虛線框是要學生自己查證補上的資料。</p>'+rv:'')+
+    (rv?'<h3>'+(guide?'照公式補這幾步':hint?'改寫提示':'修訂對照')+'</h3><p class="ai">示範改法：比賽規定內文不得以 AI 工具生成，請學生理解後用自己的話改寫。虛線框是要學生自己查證補上的資料。</p>'+rv:'')+
     (fm?'<h3>格式提醒</h3><ul>'+fm+'</ul>':'')+
     (fb.next?'<p class="next"><b>下一步</b>'+esc(fb.next)+'</p>':'')+
     '<div class="pdfbar"><button class="btn go pdfBtn">下載 PDF 給學生</button><span class="mut" id="pdfMsg"></span></div>';
@@ -550,7 +563,7 @@ function plain(s,fb){
   if(fb.scores&&fb.scores.length){L.push('','評審向度預估（1–5 分）');fb.scores.forEach(x=>L.push('・'+x.item+' '+x.score+'/5：'+x.reason));}
   if(fb.strengths&&fb.strengths.length){L.push('','做得好的地方');fb.strengths.forEach((x,i)=>L.push((i+1)+'. '+x.point+(x.evidence?'\n   原文「'+x.evidence+'」':'')+'\n   '+x.why));}
   if(fb.issues&&fb.issues.length){L.push('','問題與改法');fb.issues.forEach((x,i)=>L.push((i+1)+'. ['+(x.level||'建議')+'] '+x.title+(x.evidence?'\n   原文「'+x.evidence+'」':'')+'\n   '+x.problem+'\n   改法：'+x.fix));}
-  if(fb.revisions&&fb.revisions.length){L.push('',fb.mode==='hint'?'改寫提示':'修訂對照（示範，請用自己的話改寫）');fb.revisions.forEach((x,i)=>L.push((i+1)+'. 原文：'+x.original+'\n   '+(fb.mode==='hint'?'提示':'修訂')+'：'+x.revised+(x.note?'\n   說明：'+x.note:'')));}
+  if(fb.revisions&&fb.revisions.length){L.push('',fb.mode==='guide'?'照公式補這幾步':fb.mode==='hint'?'改寫提示':'修訂對照（示範，請用自己的話改寫）');fb.revisions.forEach((x,i)=>L.push((i+1)+'. 原文：'+x.original+'\n   '+(fb.mode==='guide'?'句型':fb.mode==='hint'?'提示':'修訂')+'：'+x.revised+(x.note?'\n   說明：'+x.note:'')));}
   if(fb.format&&fb.format.length){L.push('','格式提醒');fb.format.forEach(x=>L.push('・'+x));}
   if(fb.next)L.push('','下一步：'+fb.next);
   return L.join('\n');
@@ -577,6 +590,7 @@ function load(keep){
   $('#go').textContent=goLabel(s);
   $('#clr').textContent=s.multi?'清空這三欄':'清空這一節';
   $('#refH').textContent=s.refT||(s.name+'：怎麼寫');
+  renderFml(s);
   $('#tips').innerHTML=s.tips.map(x=>'<li><span>'+esc(x)+'</span></li>').join('');
   $('#obs').innerHTML=(s.obs||[]).map(x=>'<li><span>'+esc(x)+'</span></li>').join('');
   const mine=busy&&reqId===curId;
@@ -590,11 +604,61 @@ function switchTo(id){if(!BY[id]||id===curId&&$('#secName').textContent===BY[id]
 
 const COMMON='- 六大段落依序為：壹、前言；貳、文獻探討；參、研究方法；肆、研究分析與結果；伍、研究結論與建議；陸、參考文獻。\n- 標題層次依序為：一、→（一）→1、→（1）。\n- 內文引註用「姓名（年代）」或「（姓名，年代）」；三位以上作者只寫第一位加「等」；不使用註一、頁下註。\n- 直接引用要加「」並用粗體，同一處原文不得超過 50 字（不含標點）；改寫（間接引用）不加「」但仍要註明出處。\n- 圖表的編號與標題放在圖表上方靠左；引用的圖表在下方註明資料來源，自製的註明研究者自行繪製。\n- 嚴禁引用論壇、問答或聊天網站；引用維基百科應引其列出的原始文獻。\n- 內文引用的資料都要列入參考文獻，沒有引用的不能列。';
 
+const FML={
+ intro:{lead:'從使用情境的困擾或前人研究的缺口開始，收斂到要量測的指標；目的寫成「做出或改變什麼 → 測什麼 → 和什麼比 → 提出建議」。目的 4 點以上的作品特優 31%，3 點以下 25%；動機放數字本身不會加分，要有出處。',steps:[
+  ['情境句','〔在什麼場合〕，〔誰〕常遇到〔具體困擾〕，造成〔後果〕。'],
+  ['依據句','根據〔機構或作者〕（〔年〕），〔數字＋單位或原理〕……，可見〔問題的影響〕。'],
+  ['缺口句','然而，〔現有做法、市售產品或前人研究〕仍有〔不足〕。'],
+  ['收斂句','因此，本研究〔設計〔作品〕／以〔操縱變因〕為變因〕，量測〔指標（單位）〕，以〔要解決的問題〕。'],
+  ['目的（作品型）','（一）設計並製作〔作品〕（二）測試〔作品〕的〔指標〕（三）比較〔作品〕與〔改良前或市售品〕的差異（四）依結果改良並提出建議'],
+  ['目的（實驗型）','（一）探討〔操縱變因〕對〔應變變因〕的影響（二）比較〔條件〕間的差異（三）找出最佳〔條件〕（四）提出應用建議'],
+  ['研究假設（實驗型）','若〔操縱變因〕〔增加〕，則〔應變變因〕會〔變化〕，因為〔原理〕。']]},
+ literature:{lead:'文獻要能決定設計規格或變因：原理與公式、元件或材料、前人研究或市售產品的不足，最後用「綜上所述」連回本研究。寫了綜合連回的作品約 6%，特優 39%；有碩博士論文的特優 36%，沒有的 23%。',steps:[
+  ['小節順序（作品型）','一、〔使用情境或需求〕 → 二、〔關鍵原理〕 → 三、〔元件或材料〕 → 四、〔市售產品或專利〕比較與不足'],
+  ['小節順序（實驗型）','一、〔名詞定義〕 → 二、〔原理與公式〕 → 三、影響〔應變變因〕的因素 → 四、相關研究的發現'],
+  ['原理句','〔原理〕可用〔公式〕表示，其中〔符號〕為〔意義〕（〔單位〕）（〔作者〕，〔年〕）。'],
+  ['作者對話','〔作者A〕（〔年〕）指出……；〔作者B〕（〔年〕）則發現……。'],
+  ['綜合連回','綜上所述，〔整理〕；因此本研究以〔變因〕進行實驗／將〔規格〕設定為〔數字＋單位〕。']]},
+ method:{lead:'公式是「流程圖＋變因表＋器材規格＋可重現的測試步驟」，作品型再加設計依據與設計圖。寫出變因的作品特優 33%，重複測試取平均的 35%，用實驗設計或田口方法的 40%；只做出成品、沒有測試的只有 20%。',steps:[
+  ['研究流程圖','〔觀察需求或擬定主題〕 → 文獻 → 〔設計／研究假設〕 → 〔製作／實驗設計〕 → 測試與記錄 → 分析 → 改良或結論；圖下註明「資料來源：研究者自行繪製」'],
+  ['變因表','操縱變因：〔　〕（分〔○〕組，含對照組）；控制變因：〔　〕；應變變因：〔名稱〕（單位〔　〕）'],
+  ['器材與規格','〔器材〕（型號〔　〕，精度或量程〔　〕）用來量測〔指標〕。'],
+  ['設計依據（作品型）','依〔需求調查或文獻〕訂出規格：〔尺寸／材料／元件〕；以〔軟體〕繪製設計圖，用〔加工方式〕製作。'],
+  ['測試步驟','步驟一〔　〕→ 步驟二〔　〕；每〔時間〕記錄〔指標〕，每組重複〔3〕次以上取平均。']]},
+ analysis:{lead:'依目的分節，每張圖表後面接「數字句＋比較句＋原因句」。分析中有 15 處以上帶單位量測數據的作品特優 42%（整體 27%）；算出誤差的 33%。',steps:[
+  ['數據表','表〔○〕：〔操縱變因〕與〔應變變因〕（〔單位〕），列出第 1 到〔n〕次與平均。'],
+  ['數字句','由表〔○〕可知，〔條件〕時〔指標〕為〔數字＋單位〕，〔最高／最低〕；〔條件〕次之（〔數字＋單位〕）。'],
+  ['比較句','與〔改良前／市售品／對照組〕相比，〔指標〕〔提升／降低〕〔數字＋單位〕（約〔○〕%）。'],
+  ['誤差句','〔n〕次測試的平均為〔數字＋單位〕，誤差（或標準差）為〔數字＋單位〕，顯示〔穩定程度〕。'],
+  ['原因句','可能原因是〔原理〕，與〔作者〕（〔年〕）的說明一致／不同。'],
+  ['改良紀錄（作品型）','第一版〔問題＋測試數據〕 → 改成〔做法〕 → 第二版〔指標〕〔數字＋單位〕。']]},
+ conclusion:{lead:'一個目的一條結論，小標寫成一句帶結果的發現，內文附關鍵數據；建議從結果推出，不寫心得。結論附數據的作品特優 33%，沒有的 24%；結論寫成心得或問題的只有 16%。',steps:[
+  ['結論小標','（一）〔條件或作品〕＋〔結果〕，不要只寫「測試結果」。'],
+  ['結論內文','根據表〔○〕，〔條件〕時〔指標〕為〔數字＋單位〕，較〔比較對象〕〔提升／降低〕〔數字＋單位〕；這表示〔意義〕。'],
+  ['建議','（一）下一版改良：〔測試發現的問題〕可改用〔做法〕（二）應用建議：〔誰〕可在〔情境〕使用〔作品或條件〕'],
+  ['研究限制','本研究受限於〔設備／樣本／時間〕，只能〔　〕；未來可〔延伸方向〕。']]},
+ references:{lead:'平均約 8 筆，不要全是網路資料。有碩博士論文的作品特優 36%（沒有的 23%），有期刊的 38%（25%）；全是網路資料的 19%，少於 6 筆的 24%。',steps:[
+  ['組合（以 8 筆為例）','碩博士論文 2 筆＋期刊或學報 1 到 2 筆＋書籍或教科書 2 筆＋技術手冊、標準或專利 1 筆＋官網或新聞 1 到 2 筆'],
+  ['分配','原理和公式引書籍、期刊；變因和比較引碩博士論文；元件規格引技術手冊；動機的數據引政府或機構統計。'],
+  ['對齊','內文有引的才列，列了的內文一定出現；內文用（作者，年代），不要直接貼網址。']]},
+ consistency:{lead:'作品做完後，先寫方法、結果和結論，再照結論的編號寫研究目的：每個目的都有實驗或測試回答，每條結論都帶著回答它的數據。',steps:[
+  ['目的 → 方法','目的〔一〕用〔實驗○／測試○／調查○〕回答，量測〔指標（單位）〕。'],
+  ['目的 → 分析','肆的小節名稱直接用目的裡的關鍵詞，例如「〔操縱變因〕對〔應變變因〕的影響」。'],
+  ['目的 → 結論','結論〔一〕回答目的〔一〕，附上〔數字＋單位〕。'],
+  ['結論 → 建議','每條建議都說得出根據哪一條結論或哪一個測試結果。']]}
+};
+function renderFml(s){const f=FML[s.id];$('#fmlBox').hidden=!f;if(!f)return;
+  $('#fmlLead').textContent=f.lead;
+  $('#fml').innerHTML=f.steps.map(x=>'<li><span><b>'+esc(x[0])+'</b><span class="sk">'+esc(x[1]).replace(/〔([^〕]*)〕/g,'<span class="bl">〔$1〕</span>')+'</span></span></li>').join('');}
+const fmlText=s=>{const f=FML[s.id];return f?'\n\n【特優寫作公式（這一節）】（依 110 到 115 學年度工程技術類特優、優等作品統計與特優作品整理的骨架，〔〕是要學生自己填的部分；依學生的研究類型選用對應的步驟）\n'+f.lead+'\n'+f.steps.map((x,i)=>(i+1)+'. '+x[0]+'：'+x[1]).join('\n'):'';};
+
 const bench=s=>'\n\n【工程技術類得獎作品的常見做法】（逐篇分析中學生網站 110 到 115 學年度工程技術類特優、優等作品共 600 篇的統計，加上精讀數篇的觀察。可以拿來和學生比較、指出差距；這些是相關性，不要說成保證得獎，也不要聲稱讀過某一篇作品的全文）\n'+(s.obs||[]).map(x=>'- '+x).join('\n');
 const OUT_DIRECT='只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
 const OUT_PASTE='只輸出一個 JSON 物件，放在一個 ```json 程式碼區塊裡，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
 let OUT=OUT_DIRECT;
-function modeText(){return st.mode==='hint'
+function modeText(){return st.mode==='guide'
+    ?'這次採「引導」：學生可能剛起步，只寫了一部分。請拿【特優寫作公式】逐步對照學生的內容。issues 依公式步驟順序列出學生還沒做到或只做一半的步驟，title 寫步驟名稱，problem 說明差在哪，fix 說明這一步要寫什麼。revisions 挑 2 到 4 個最該先補的步驟：original 摘錄學生最接近的原文片段（沒有就寫「（尚未撰寫）」），revised 給公式的句型骨架，用＿＿＿或【請補：說明】留空讓學生自己填，不要替學生寫出完整句子，也不要替學生編造測試數據。next 依公式說下一步先補哪一步。'
+    :st.mode==='hint'
     ?'每一處的 revised 欄位不要寫出完整改好的句子，而是寫「改寫提示」：先用一句話說往哪個方向改，再給一個用＿＿＿留空的句型，讓學生自己填寫。'
     :'每一處給 original（照抄學生原文片段）與 revised（修訂後）。revised 只改必要的字句，其餘保留原文。';}
 
@@ -602,7 +666,7 @@ function buildMulti(s,c){
   let ctx='投稿類別：工程技術類\n';
   if(st.title.trim())ctx+='篇名：'+st.title.trim()+'\n';
   if(st.topic)ctx+='研究類型：'+st.topic+'\n';
-  return '你是台灣高中職「小論文」的指導老師，專長工程技術類（電機電子與自動控制、物聯網與程式應用、機械設計與製造、材料、產品設計與人因工程，包括高齡與無障礙產品）。你看重作品的設計是否有依據、測試是否可重複且有數據、使用者實測是否交代清楚，也會提醒學生不要把原型測試推論成健康或臨床效果。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」。\n\n學生貼上同一篇小論文的研究目的、研究方法、研究結論與建議。請檢查三者有沒有逐條對上。\n\n【評審向度（每項 1 到 5 分）】\n1. 研究方法能回答每個目的（對應評審要點「研究方法及流程適宜」）\n2. 研究結論逐條呼應目的（對應「研究結論呼應目的／問題」與「研究問題獲得解決」）\n3. 前後用詞與範圍一致（篇名、目的、方法、結論中的研究對象、地區、變項或構面名稱要一致）\n\n【檢查步驟】\n1. 依學生的編號把研究目的逐條拆開，每一條是 rows 的一列，goal 照抄原文。\n2. 從研究方法找出能回答這條目的的內容（功能測試項目與指標、使用者實測的流程與記錄、問卷或訪談題目、文獻），method 摘錄原文 40 字以內；methodOk 判定「對上」「部分」「沒有」。只寫方法名稱（例如「問卷調查法」）卻看不出用哪些內容回答這條目的，算「部分」。\n3. 從結論找出回答這條目的的內容，conclusion 摘錄原文 40 字以內；conclusionOk 判定「對上」「部分」「沒有」。有提到但沒有真正回答，或對象、用詞、範圍和目的不一致，算「部分」。\n4. note 用一兩句說這一列的問題和改法；都對上就簡短肯定。\n5. extras 列出方法、結論或建議中沒有對應任何目的的內容（where 填「方法」「結論」或「建議」），並建議刪除或回頭補進研究目的。沒有就給空陣列。\n6. 有篇名時，檢查篇名的關鍵詞和研究對象是否出現在目的裡；有研究建議時，檢查建議是否從結論推出。\n7. 摘錄必須一字不改照抄學生原文；找不到就留空字串，不要自己補寫。'+bench(s)+'\n\n【批改原則】\n1. strengths：先寫做得好的地方，evidence 摘錄原文，並說明為什麼好。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. issues：最多 5 項，依重要性排序，level 只能是「重要」「建議」「格式」其中之一。\n3. revisions：挑 2 到 4 處最需要對齊的句子（目的、方法或結論都可以）。'+modeText()+
+  return '你是台灣高中職「小論文」的指導老師，專長工程技術類（電機電子與自動控制、物聯網與程式應用、機械設計與製造、材料、產品設計與人因工程，包括高齡與無障礙產品）。你看重作品的設計是否有依據、測試是否可重複且有數據、使用者實測是否交代清楚，也會提醒學生不要把原型測試推論成健康或臨床效果。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」。\n\n學生貼上同一篇小論文的研究目的、研究方法、研究結論與建議。請檢查三者有沒有逐條對上。\n\n【評審向度（每項 1 到 5 分）】\n1. 研究方法能回答每個目的（對應評審要點「研究方法及流程適宜」）\n2. 研究結論逐條呼應目的（對應「研究結論呼應目的／問題」與「研究問題獲得解決」）\n3. 前後用詞與範圍一致（篇名、目的、方法、結論中的研究對象、地區、變項或構面名稱要一致）\n\n【檢查步驟】\n1. 依學生的編號把研究目的逐條拆開，每一條是 rows 的一列，goal 照抄原文。\n2. 從研究方法找出能回答這條目的的內容（功能測試項目與指標、使用者實測的流程與記錄、問卷或訪談題目、文獻），method 摘錄原文 40 字以內；methodOk 判定「對上」「部分」「沒有」。只寫方法名稱（例如「問卷調查法」）卻看不出用哪些內容回答這條目的，算「部分」。\n3. 從結論找出回答這條目的的內容，conclusion 摘錄原文 40 字以內；conclusionOk 判定「對上」「部分」「沒有」。有提到但沒有真正回答，或對象、用詞、範圍和目的不一致，算「部分」。\n4. note 用一兩句說這一列的問題和改法；都對上就簡短肯定。\n5. extras 列出方法、結論或建議中沒有對應任何目的的內容（where 填「方法」「結論」或「建議」），並建議刪除或回頭補進研究目的。沒有就給空陣列。\n6. 有篇名時，檢查篇名的關鍵詞和研究對象是否出現在目的裡；有研究建議時，檢查建議是否從結論推出。\n7. 摘錄必須一字不改照抄學生原文；找不到就留空字串，不要自己補寫。'+bench(s)+fmlText(s)+'\n\n【批改原則】\n1. strengths：先寫做得好的地方，evidence 摘錄原文，並說明為什麼好。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. issues：最多 5 項，依重要性排序，level 只能是「重要」「建議」「格式」其中之一。\n3. revisions：挑 2 到 4 處最需要對齊的句子（目的、方法或結論都可以）。'+modeText()+
   '\n4. 保留高中職學生的語氣：沿用學生原本的用詞、句型與人稱，句子短而清楚，不要改成大學論文或官方腔調。\n5. 絕對不可編造文獻、數據、研究發現或樣本數。結論需要的研究發現，用【請補：說明】讓學生從自己的分析結果填入。\n6. 比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。\n\n【背景資料】\n'+ctx+
   '\n【研究目的】\n<<<\n'+c.goal.trim()+'\n>>>\n\n【研究方法】\n<<<\n'+c.meth.trim()+'\n>>>\n\n【研究結論與建議】\n<<<\n'+c.conc.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"rows":[{"goal":"目的原文","method":"方法摘錄","methodOk":"對上","conclusion":"結論摘錄","conclusionOk":"部分","note":"說明與改法"}],"extras":[{"where":"結論","text":"原文摘錄","note":"建議"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面三個評審向度，item 用上面的名稱。';
 }
@@ -615,7 +679,7 @@ function buildPrompt(s,c){
   if(c.ex&&c.ex.trim())ctx+=s.exL.replace(/（.*?）/g,'')+'：\n'+c.ex.trim()+'\n';
   const model=c.model&&c.model.trim()?'\n【對照範本】\n以下是一篇得獎作品同一節的片段。只參考它的結構與寫法（鋪陳順序、引註方式、如何對應研究目的），在回饋中可以指出學生和它的差距，但不可要求學生照抄它的文字，也不可把它的內容寫進修訂：\n<<<\n'+c.model.trim()+'\n>>>\n':'';
   return '你是台灣高中職「小論文」的指導老師，專長工程技術類（電機電子與自動控制、物聯網與程式應用、機械設計與製造、材料、產品設計與人因工程，包括高齡與無障礙產品）。你看重作品的設計是否有依據、測試是否可重複且有數據、使用者實測是否交代清楚，也會提醒學生不要把原型測試推論成健康或臨床效果。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」與「引註及參考文獻格式範例」（參考 APA 精神）。\n\n學生貼上的是小論文的「'+s.no+'、'+s.name+'」一節，請批改這一節。\n\n【這一節的評審向度（每項 1 到 5 分）】\n'+s.items.map((x,i)=>(i+1)+'. '+x).join('\n')+
-  '\n\n【這一節要特別檢查】\n'+s.chk+bench(s)+
+  '\n\n【這一節要特別檢查】\n'+s.chk+bench(s)+fmlText(s)+
   '\n\n【全篇共通規則】\n'+COMMON+
   '\n\n【批改原則】\n1. 先寫優點。每個優點都要引用學生原文當證據（evidence 直接摘錄原文片段，40 字以內，一字不改），並說明符合哪個評審向度。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. 再寫問題。指出原文片段、說明為什麼是問題（連到評審向度或格式規定），並給具體可行的改法。依重要性排序，最多 6 項。level 只能是「重要」「建議」「格式」其中之一。\n3. 修訂對照：挑最需要改的 2 到 4 處。'+mode+
   '\n4. 保留高中職學生的語氣：沿用學生原本的用詞、句型與人稱（「我們」「本研究」照原文），句子短而清楚，不要改成大學論文或官方腔調，不要加華麗詞藻。\n5. 絕對不可編造文獻、作者、年份、統計數字、網址或店家資訊。需要學生自己查證補上的，用【請補：說明】標示。\n6. 不要寫出整節的完整範文。比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 如果內容看起來不是這一節（例如貼成別的章節），在 summary 說明，並在 issues 第一項指出。\n8. 使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。\n\n【背景資料】\n'+ctx+model+
@@ -646,7 +710,8 @@ async function run(){
     if(miss.length){status('請貼上'+miss.join('、')+'，三欄都要有內容才能對照。',true);return;}
   }else{
     c.txt=$('#txt').value;c.ex=$('#ex').value;c.model=$('#model').value;save();
-    if(c.txt.replace(/\s/g,'').length<20){status('內容太短了，請貼上至少一段完整的「'+s.name+'」。',true);return;}
+    const minN=st.mode==='guide'?8:20;
+    if(c.txt.replace(/\s/g,'').length<minN){status(st.mode==='guide'?'請至少寫下題目構想或幾句草稿，引導會依公式告訴你下一步。':'內容太短了，請貼上至少一段完整的「'+s.name+'」。',true);return;}
   }
   const mode=st.mode,mk=out=>{OUT=out;const p=s.multi?buildMulti(s,c):buildPrompt(s,c);OUT=OUT_DIRECT;return p;},prompt=mk(OUT_DIRECT),pastePrompt=mk(OUT_PASTE);
   if(canAI===false){startPaste(curId,pastePrompt,mode,!!s.multi);return;}
@@ -682,7 +747,7 @@ function loadH2P(){
   return h2pP;
 }
 function pdfHtml(s,fb){
-  const E=x=>esc(x).replace(/【請補：([^】]*)】/g,'<b class="pfill">［請補：$1］</b>'),hint=fb.mode==='hint',d=new Date(),date=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+  const E=x=>esc(x).replace(/【請補：([^】]*)】/g,'<b class="pfill">［請補：$1］</b>'),hint=fb.mode==='hint'||fb.mode==='guide',guide=fb.mode==='guide',d=new Date(),date=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
   const cells=n=>{let h='';for(let k=1;k<=5;k++)h+='<i class="'+(k<=n?'on':'')+'"></i>';return h;};
   const okt=v=>v==='對上'?'對上':v==='部分'?'部分對上':'沒有對應';
   let h='<div class="pd"><style>'+
@@ -696,14 +761,14 @@ function pdfHtml(s,fb){
   '.pd .pfill{color:#c8102e;font-weight:700;border:0;padding:0;background:none}.pd .note{margin-top:20px;padding:10px 12px;background:#f0f5fd;border-radius:6px;font-size:12.5px;color:#444}'+
   '.pd .ok{font-size:12px;font-weight:700;border:1.5px solid #0a7c6b;color:#0a7c6b;border-radius:3px;padding:0 5px;margin-right:4px}.pd .ok.p{border-color:#c8102e;color:#c8102e}.pd .ok.n{background:#c8102e;border-color:#c8102e;color:#fff}'+
   '</style>';
-  h+='<h1>小論文批改回饋</h1><p class="meta">'+(st.title.trim()?'篇名：'+esc(st.title.trim())+'　':'')+'段落：'+esc(s.multi?'全篇一致性檢查':s.no+'、'+s.name)+'　投稿類別：工程技術類　日期：'+date+'　回饋方式：'+(hint?'改寫提示':'修訂對照')+'</p>';
+  h+='<h1>小論文批改回饋</h1><p class="meta">'+(st.title.trim()?'篇名：'+esc(st.title.trim())+'　':'')+'段落：'+esc(s.multi?'全篇一致性檢查':s.no+'、'+s.name)+'　投稿類別：工程技術類　日期：'+date+'　回饋方式：'+(guide?'公式引導':hint?'改寫提示':'修訂對照')+'</p>';
   h+='<p class="sum">'+esc(fb.summary)+'</p>';
   if(Array.isArray(fb.rows)&&fb.rows.length){h+='<h2>逐條對照</h2>'+fb.rows.map((r,i)=>'<div class="pi"><span class="lab">目的'+(i+1)+'：</span>'+esc(r.goal)+'<span class="why">方法：<span class="ok '+(r.methodOk==='對上'?'':r.methodOk==='部分'?'p':'n')+'">'+okt(r.methodOk)+'</span>'+esc(r.method||'找不到對應的方法')+'</span><span class="why">結論：<span class="ok '+(r.conclusionOk==='對上'?'':r.conclusionOk==='部分'?'p':'n')+'">'+okt(r.conclusionOk)+'</span>'+esc(r.conclusion||'找不到對應的結論')+'</span>'+(r.note?'<span class="fix"><b>改法：</b>'+E(r.note)+'</span>':'')+'</div>').join('');
     if((fb.extras||[]).length)h+='<h2>多出來的內容</h2>'+fb.extras.map(x=>'<div class="pi"><span class="lab">'+esc(x.where)+'：</span>「'+esc(x.text)+'」<span class="why">'+E(x.note)+'</span></div>').join('');}
   if((fb.scores||[]).length)h+='<h2>評審向度預估（1 到 5 分，僅供參考）</h2>'+fb.scores.map(x=>{const n=Math.max(0,Math.min(5,parseInt(x.score,10)||0));return '<div class="pi"><span class="lab">'+esc(x.item)+'</span><span class="cells">'+cells(n)+'</span><b>'+n+'</b>'+(n&&n<=2?'　<b style="color:#c8102e">先補這裡</b>':'')+'<span class="why">'+esc(x.reason)+'</span></div>';}).join('');
   if((fb.strengths||[]).length)h+='<h2>做得好的地方</h2>'+fb.strengths.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. '+esc(x.point)+'</span>'+(x.evidence?'<span class="ev">原文：「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.why)+'</span></div>').join('');
   if((fb.issues||[]).length)h+='<h2>問題與改法</h2>'+fb.issues.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. <span class="lv'+(x.level==='重要'?' hi':'')+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev">原文：「'+esc(x.evidence)+'」</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+E(x.fix)+'</span></div>').join('');
-  if((fb.revisions||[]).length)h+='<h2>'+(hint?'改寫提示':'修訂對照（示範）')+'</h2>'+fb.revisions.map(x=>'<div class="pi"><div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(hint?'改寫提示':'修訂後')+'</h4><div><mark>'+E(x.revised)+'</mark></div></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
+  if((fb.revisions||[]).length)h+='<h2>'+(guide?'照公式補這幾步':hint?'改寫提示':'修訂對照（示範）')+'</h2>'+fb.revisions.map(x=>'<div class="pi"><div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(guide?'句型骨架':hint?'改寫提示':'修訂後')+'</h4><div><mark>'+E(x.revised)+'</mark></div></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
   if((fb.format||[]).length)h+='<h2>格式提醒</h2>'+fb.format.map(x=>'<div class="pi">・'+E(x)+'</div>').join('');
   if(fb.next)h+='<h2>下一步</h2><div class="pi">'+esc(fb.next)+'</div>';
   h+='<div class="note">分數依「全國高級中等學校小論文寫作比賽」評審要點預估，僅供參考。修訂對照與改寫提示是示範：比賽規定內文（含摘要、改寫、圖表）不得以 AI 工具生成，請理解後用自己的話改寫。紅字［請補：…］是要自己查證補上的資料。</div></div>';
@@ -767,7 +832,7 @@ $('#out').addEventListener('click',e=>{
 });
 
 $('#ttl').value=st.title||'';$('#tpc').value=st.topic||'';
-(st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
+(st.mode==='guide'?$('#mGuide'):st.mode==='hint'?$('#mHint'):$('#mFull')).checked=true;
 const h0=location.hash.slice(1);curId=BY[h0]?h0:'intro';
 load();
 const LADDER=[
