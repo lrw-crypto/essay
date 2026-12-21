@@ -15,7 +15,7 @@ if(/^(intro|literature|method|analysis|conclusion|references|consistency)$/.test
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#131517);--ink:light-dark(#1b1b1d,#ecebe7);--mut:light-dark(#5d6168,#a6aab0);--line:light-dark(#e2e2e6,#30343a);--zone:light-dark(#f6f6f8,#1b1e21);
---biz:light-dark(#c8102e,#ff7385);--bizz:light-dark(#fdf2f3,#2a1a1d);--eng:light-dark(#1557b0,#7fb3ff);--engz:light-dark(#f0f5fd,#18212e);--stu:light-dark(#0b7a5a,#5fd3aa);--stuz:light-dark(#eef8f4,#16211d);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+--biz:light-dark(#c8102e,#ff7385);--bizz:light-dark(#fdf2f3,#2a1a1d);--eng:light-dark(#1557b0,#7fb3ff);--engz:light-dark(#f0f5fd,#18212e);--en:light-dark(#6a3d9a,#c3a6ef);--enz:light-dark(#f6f2fb,#1d1b21);--stu:light-dark(#0b7a5a,#5fd3aa);--stuz:light-dark(#eef8f4,#16211d);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
@@ -34,6 +34,8 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
 .card .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--c)}
 .biz{--c:var(--biz);--z:var(--bizz)}
 .eng{--c:var(--eng);--z:var(--engz)}
+.en{--c:var(--en);--z:var(--enz)}
+@media(min-width:1100px){.pick.p3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .stu{--c:var(--stu);--z:var(--stuz)}
 .sp{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
 .sp h1{font-size:clamp(30px,5vw,44px)}
@@ -47,7 +49,7 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
   <h1>草屯商工-小論文批改室</h1>
   <p class="by">劉如雯老師設計</p>
   <p class="lead">老師專用｜選學生投稿的類別，再選一節貼上學生寫的內容，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題、改法與修訂對照。</p>
-  <div class="pick">
+  <div class="pick p3">
     <a class="card biz" href="business/">
       <h2>商業類</h2>
       <p>行銷、消費者行為、企業經營、會計財務、電子商務、創業等題目。</p>
@@ -65,6 +67,16 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
         <li>附 600 篇工程技術類特優、優等作品的統計</li>
       </ul>
       <span class="go">進入工程技術類批改室 →</span>
+    </a>
+    <a class="card en" href="english/">
+      <h2>英文寫作類</h2>
+      <p>用英文撰寫的小論文，題目多是教育、社會議題、心理、文學與語言，約 7 成用問卷。</p>
+      <ul>
+        <li>回饋用中文說明，修訂對照保留學生原本的英文程度</li>
+        <li>檢查中式英文、時態、引註與參考文獻格式，貼上就先做格式快篩</li>
+        <li>附 464 篇英文寫作類得獎作品的統計</li>
+      </ul>
+      <span class="go">進入英文寫作類批改室 →</span>
     </a>
   </div>
   <section class="sp" aria-labelledby="spH">
