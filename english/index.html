@@ -46,11 +46,12 @@ a{color:var(--blue)}
   <div class="wrap">
     <div>
       <h1>小論文批改室</h1>
-      <p>英文寫作類・老師專用｜選一節、貼上學生寫的英文內容，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題、改法與修訂對照。回饋用中文說明，修訂對照保留學生原本的英文程度。</p>
+      <p>英文寫作類・老師專用｜可貼全文做整篇健檢，或選一節貼上學生寫的英文內容，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題、改法與改寫提示。回饋用中文說明，改寫提示保留學生原本的英文程度。</p>
     </div>
     <p><a href="../">← 回首頁，改選其他類別</a><br><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站得獎作品查詢 ↗</a></p>
   </div>
   <nav class="tabs scroll" id="tabs" role="tablist" aria-label="小論文六大段落">
+    <button role="tab" data-id="whole"><b>篇</b>整篇健檢</button>
     <button role="tab" data-id="intro"><b>I</b>Introduction<span class="zh">前言</span></button>
     <button role="tab" data-id="literature"><b>II</b>Literature Review<span class="zh">文獻探討</span></button>
     <button role="tab" data-id="method"><b>III</b>Research Methods<span class="zh">研究方法</span></button>
@@ -58,6 +59,7 @@ a{color:var(--blue)}
     <button role="tab" data-id="conclusion"><b>V</b>Conclusion and Suggestions<span class="zh">研究結論與建議</span></button>
     <button role="tab" data-id="references"><b>VI</b>References<span class="zh">參考文獻</span></button>
     <button role="tab" data-id="consistency"><b>全</b>全篇一致性檢查</button>
+    <button role="tab" data-id="survey"><b>卷</b>問卷設計檢查</button>
   </nav>
 </header>
 
@@ -86,7 +88,7 @@ a{color:var(--blue)}
         <li><div><b>貼上學生內容，按「複製批改指令」</b><span>選一節、貼上學生寫的內容後按下按鈕，再到 Claude 開一個新對話，貼上送出。</span></div></li>
         <li><div><b>把 Claude 的回覆貼回來</b><span>按 Claude 回覆中程式碼區塊的複製按鈕，貼到右側的框裡，按「顯示批改結果」。</span></div></li>
       </ol>
-      <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「下載 PDF」或「複製回饋」轉交。給學生的回饋建議選「只給改寫提示」，因為比賽規定內文不得以 AI 生成。</p>
+      <p class="gnote">本站供老師使用：Claude 只開放 18 歲以上使用，學生的作品請由老師批改後按「下載 PDF」或「複製回饋」轉交。給學生的回饋請用預設的「只給改寫提示」，因為比賽規定內文（含改寫）不得以 AI 生成。</p>
     </div>
   </div>
 </section>
@@ -171,6 +173,7 @@ legend{font-weight:500;padding:0;margin-bottom:6px}
 .next{margin-top:26px;padding-top:16px;border-top:2px solid var(--acc);font-family:var(--serif);font-size:19px;line-height:1.5}
 .next b{color:var(--acc);margin-right:8px}
 .tb{display:flex;gap:8px;flex-wrap:wrap}
+.btn.arm{border-color:#c8102e;color:#c8102e;font-weight:700}
 .pdfbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:22px}
 .pdfbar .mut{font-size:14px}
 .wait .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
@@ -187,6 +190,7 @@ pre{white-space:pre-wrap;font-size:14px}
 .perr{color:var(--red)!important}
 
 .tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 4px}
+.mr.wsec{display:block}.wsec .btn{margin-top:8px}
 .tally div{display:flex;align-items:baseline;gap:8px}
 .tally b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--acc)}
 .tally b.all{color:var(--blue)}
@@ -235,19 +239,20 @@ pre{white-space:pre-wrap;font-size:14px}
       <div id="multi" hidden>
         <label for="mGoal">研究目的<span class="mut">（從 Introduction 複製，保留編號）</span></label>
         <textarea id="mGoal" class="ln" rows="6" placeholder="A. To investigate ……&#10;B. To compare ……&#10;C. To explore ……"></textarea>
-        <label for="mMeth">研究方法<span class="mut">（可貼整節，或只貼方法、對象、問卷構面）</span></label>
+        <label for="mMeth" id="lMeth">研究方法<span class="mut">（可貼整節，或只貼方法、對象、問卷構面）</span></label>
         <textarea id="mMeth" class="ln" rows="7" placeholder="(I) Participants: a total of 120 second-year students ……&#10;(II) Instrument: a questionnaire with 20 items ……&#10;(III) Data Analysis ……"></textarea>
-        <label for="mConc">研究結論與建議</label>
+        <label for="mConc" id="lConc">研究結論與建議</label>
         <textarea id="mConc" class="ln" rows="7" placeholder="(I) Conclusion&#10;A. ……&#10;(II) Suggestions&#10;A. ……"></textarea>
         <p class="note" id="mQuick"></p>
       </div>
-      <fieldset>
+      <fieldset id="modeF">
         <legend>回饋方式</legend>
         <div class="mode">
-          <label><input type="radio" name="mode" id="mFull" value="full" checked>完整修訂對照（老師示範）</label>
-          <label><input type="radio" name="mode" id="mHint" value="hint">只給改寫提示（學生自己改）</label>
+          <label><input type="radio" name="mode" id="mHint" value="hint" checked>只給改寫提示（給學生用，預設）</label>
           <label><input type="radio" name="mode" id="mGuide" value="guide">引導：依特優公式逐步補齊（剛起步也能用）</label>
+          <label><input type="radio" name="mode" id="mFull" value="full">完整修訂對照（老師備課用，不要直接給學生）</label>
         </div>
+        <p class="note">比賽規定文章內容（含摘要、翻譯、改寫）不得以任何 AI 工具生成。給學生的回饋請用前兩種，讓學生自己寫出句子。</p>
       </fieldset>
       <div class="acts">
         <button class="btn go" id="go">請老師批改</button>
@@ -337,7 +342,7 @@ pre{white-space:pre-wrap;font-size:14px}
     <div class="rg">
       <div>
         <div class="fml" id="fmlBox"><h3 class="rh">特優寫作公式</h3><p class="fsub" id="fmlLead"></p><ol id="fml"></ol><p class="fnote">〔　〕要換成自己的研究內容，不要整句照抄。依中學生網站 110 到 115 學年度英文寫作類得獎作品 464 篇逐篇統計整理；英文句型是常見的學術寫法，學生要換成自己的研究內容，並保持自己的英文程度。</p></div>
-        <h3 class="rh">全國得獎作品的數據</h3>
+        <h3 class="rh" id="obsH">全國得獎作品的數據</h3>
         <ul id="obs"></ul>
         <h3 class="rh">照著做的寫法</h3>
         <ol id="tips"></ol>
@@ -352,12 +357,19 @@ pre{white-space:pre-wrap;font-size:14px}
           <li>報名篇名和頁首篇名不一致；全篇沒有頁首；上傳檔含封面頁</li>
           <li>內文或附錄出現可辨識作者身分的資料（學校名稱除外）</li>
           <li>作品已在校外出版、發表或得獎</li>
+          <li>內容由 AI 工具生成，或沒有交切結書（校內初選就會刪除）</li>
+        </ul>
+        <h4>疑似抄襲（可能停權）</h4>
+        <ul>
+          <li>引用別人的資料、數據或說法，內文卻沒標作者與年代 (Author, Year)，會被視為疑似抄襲</li>
+          <li>引用自己已在校外發表或得獎的內容，也要註明出處</li>
         </ul>
         <h4>每類扣 1 分</h4>
         <ul>
           <li>版面不符：英文用 Times New Roman 12 級、半形標點；單行間距、邊界各 2 公分、頁首篇名與頁尾頁碼 10 級置中</li>
+          <li>用了底線、斜體、粗體或黑色以外的字（直接引用的粗體，以及參考文獻的書名、期刊名、卷期除外）</li>
           <li>引註或參考文獻格式錯誤</li>
-          <li>同一處直接引用超過 50 字（不含標點；英文稿以英文字數計較穩妥）</li>
+          <li>同一處直接引用超過 50 字（不含標點；英文稿以英文字數計較穩妥）；詩文、歌詞、劇本、法律條文不受此限</li>
           <li>段落標題寫錯（要用 I. Introduction、II. Literature Review、III. Research Methods、IV. Analysis and Results、V. Conclusion and Suggestions、VI. References）</li>
         </ul>
         <h4>扣 4 分</h4>
@@ -386,13 +398,18 @@ footer p{margin:0;max-width:70em}
       <li><a href="https://www.pshs.ntct.edu.tw/ischool/rfile/9f08f48c10c49855e4ed7eefa2d5d0f5" target="_blank" rel="noopener">115 學年度全國高級中等學校小論文寫作比賽實施計畫</a></li>
       <li><a href="https://www.shs.edu.tw/Customer/Winning/EssayIndex" target="_blank" rel="noopener">中學生網站小論文得獎作品：英文寫作類 1101015 到 1151015 共 11 梯次，特優 46 篇、優等 81 篇、甲等 339 篇（2026 年 12 月 21 日查詢）</a></li>
     </ul>
-    <p>115 學年度實施計畫規定，文章內容（含摘要、翻譯、改寫、圖表）不得以任何 AI 工具生成。本頁的修訂對照是老師示範改法，學生理解後要用自己的話重寫。每屆規定可能微調，投稿前請以中學生網站公告為準。草稿只存在這台裝置的瀏覽器。</p>
+    <p>115 學年度實施計畫規定，文章內容（含摘要、翻譯、改寫、圖表）不得以任何 AI 工具生成。本頁預設只給改寫提示，句子由學生自己寫；完整修訂對照只供老師備課，不要直接交給學生。每屆規定可能微調，投稿前請以中學生網站公告為準。草稿只存在這台裝置的瀏覽器。</p>
   </div>
 </footer>
 
 <script>
 {
 const S=[
+ {id:'whole',no:'篇',name:'整篇健檢',whole:true,items:['前言：研究背景／動機','前言：研究目的／問題','文獻探討：引用文獻與研究問題相關','文獻探討：敘述客觀且有系統','文獻探討：相關概念正確','研究方法：研究架構／概念陳述清晰','研究方法：研究方法及流程適宜','研究分析與結果：研究分析完整具邏輯性','研究分析與結果：研究結果闡釋合宜','研究分析與結果：圖表表述正確','研究結論與建議：研究結論呼應目的／問題','研究結論與建議：研究問題獲得解決','研究結論與建議：研究建議合宜','參考文獻：尊重著作權，正確引註並詳列參考文獻','參考文獻：符合主辦單位所訂格式'],rub:['六大段落','15 個評審項目','先找最弱的幾節'],
+  ph:'貼上整篇英文小論文，從 I. Introduction 到 VI. References。\n在 Word 按 Ctrl+A 全選、Ctrl+C 複製，再貼到這裡。圖片貼不進來，表格會變成文字，這樣就可以。\n\nI. Introduction\n……\nII. Literature Review\n……',
+  exL:'補充資料（選填）',exP:'例如：這是初稿，圖表還沒放；想先知道研究方法夠不夠清楚',
+  refT:'整篇健檢：先找最弱的幾節，再逐節細改',obs:[],
+  tips:['先做整篇健檢，看 15 個評審項目哪幾項分數最低，再到那一節細改。','特優、優等作品不能有任何一項被兩位評審同時給 1 分，所以先補最弱的，不要先修最強的。','標「先補」的節按「去細改這一節」，會自動把那一節的內容帶過去，不用重貼。','圖片不會一起貼上，批改看不到圖；圖表的編號、標題和來源請老師對著原稿再看一次。','改完兩三節之後，再做一次「全篇一致性檢查」，確認目的、方法、結論還對得上。']},
  {id:'intro',no:'I',name:'Introduction',zh:'前言',items:['研究背景／動機','研究目的／問題'],
   ph:'貼上「I. Introduction」，例如：\n(I) Research Background\n……\n(II) Research Motivation\n……\n(III) Research Purposes\nA. To investigate ……',
   exL:'研究主題與預計的研究方法（選填）',exP:'例如：用問卷調查本校 120 位高二學生睡前使用手機的時間與上課專注度',
@@ -432,24 +449,34 @@ const S=[
  {id:'consistency',no:'全',name:'全篇一致性檢查',multi:true,items:['研究方法能回答每個目的','研究結論逐條呼應目的','前後用詞與範圍一致'],
   refT:'全篇一致性：讓目的、方法、結論對上',
   obs:['研究目的或研究問題 4 點以上的作品，特優比例 52%，3 點以下 31%。','結論分成 3 點以上的作品，特優比例 50%；目的、方法、結論用同一組編號，評審一眼就能對上。','研究分析與結果寫到 1200 字以上的作品，優等以上比例 41%：每個目的都要有足夠的結果回答。'],
-  tips:['先把研究目的編號（A.、B.、C.），全篇沿用同一組編號和關鍵詞，不要中途改寫或增減。','研究方法逐條對應：目的 A 用哪幾題問卷、哪段訪談或哪一份文本回答。','研究分析與結果依目的分節，節名直接用目的裡的關鍵詞。','目的有幾點，結論至少就有幾點，順序也相同；每條結論帶著回答它的數據。','前後用字一致：同一個概念不要一下寫 motivation、一下寫 willingness，研究對象的範圍也要一致。']}
+  tips:['先把研究目的編號（A.、B.、C.），全篇沿用同一組編號和關鍵詞，不要中途改寫或增減。','研究方法逐條對應：目的 A 用哪幾題問卷、哪段訪談或哪一份文本回答。','研究分析與結果依目的分節，節名直接用目的裡的關鍵詞。','目的有幾點，結論至少就有幾點，順序也相同；每條結論帶著回答它的數據。','前後用字一致：同一個概念不要一下寫 motivation、一下寫 willingness，研究對象的範圍也要一致。']},
+ {id:'survey',no:'卷',name:'問卷設計檢查',multi:true,survey:true,items:['問卷題目能回答每個研究目的','題目寫法清楚、中立、一題只問一件事','選項與量表設計正確','問卷架構有文獻依據、對象與抽樣交代清楚'],
+  refT:'問卷設計：每一題都要回答得到某個目的',
+  obs:['約 7 成得獎作品用問卷，但問卷本身不會加分（特優比例 37%，沒用的 35%）；差別在題目能不能回答目的。','有統計檢定或相關分析的作品，特優比例 57%，沒有的 32%：想比較組別或看關係，題目和量表在發放前就要設計好。','研究目的或問題 4 點以上的作品，特優比例 52%，3 點以下 31%；每個目的都要有題目回答。'],
+  tips:['先做「目的 → 構面 → 題號」對照表：每個目的至少有一個構面、3 到 5 題回答它；對不到目的的題目就刪掉。','發給臺灣學生的問卷可以用中文，論文裡再附英文說明；兩種語言的題意要一致，並在 Research Methods 說明用哪一種語言發放。','一題只問一件事：Are you satisfied with the price and quality? 要拆成兩題。','題目不要帶立場：Don\'t you agree that smartphones are harmful? 改成中性的 How do you feel about…?','選項不能重疊、也不能漏：1–2 hours、2–3 hours 要改成 1 to less than 2 hours、2 to less than 3 hours，必要時加 Other。','李克特量表全份統一點數（常用 1 = strongly disagree 到 5 = strongly agree），反向題先標出來。','要做 t-test 或 correlation，就要先問到分組資料（例如年級）和可以計分的量表題。','不問姓名、班級座號等可辨識身分的資料。','題目最好改編自前人問卷，並寫出 adapted from (Author, Year)；發放前先找幾位同學試填。']}
 ];
 const BY={};S.forEach(s=>BY[s.id]=s);
+const ML={consistency:{a:'研究方法',b:'研究結論',ma:'找不到對應的方法',mb:'找不到對應的結論',ta:'個目的有方法回答',tb:'個目的有結論呼應',tag:'一致性檢查・',go:'檢查一致性',file:'全篇一致性',wait:'老師正在逐條對照目的、方法和結論…',ex:'多出來的內容',exs:'沒有對應任何目的',head:'【全篇一致性檢查】'},
+ survey:{a:'對應的題目',b:'題目能不能回答目的',ma:'沒有題目問到這個目的',mb:'無法判斷',ta:'個目的有題目對應',tb:'個目的的題目足以回答',tag:'問卷設計檢查・',go:'檢查問卷',file:'問卷設計檢查',wait:'老師正在逐題檢查問卷、對照研究目的…',ex:'多出來的題目',exs:'對不到任何研究目的',head:'【問卷設計檢查】'}};
+const ml=s=>ML[s.id]||ML.consistency;
 
 const SAMPLE_TXT='(I) Research Background\nNowadays, more and more students use smartphone before sleeping. Many students in our class feel tired in the morning class. There are many people think that using phone at night will make sleep quality worse.\n\n(II) Research Motivation\nWe are senior high school students and we often stay up late. We want to know if using smartphone affect our sleep and our learning. This topic is very interesting and important for students.\n\n(III) Research Purposes\nA. To understand students use smartphone before sleep.\nB. To make students sleep better and get higher grades.\nC. We used questionnaire to ask 100 students in our school.';
-const SAMPLE_FB={sample:true,mode:'full',
+const SAMPLE_FB={sample:true,mode:'hint',
  summary:'題目貼近學生生活，方向清楚；但背景沒有出處，目的 B 研究量不到，目的 C 其實是研究方法。',
  scores:[{item:'研究背景／動機',score:3,reason:'有具體的生活觀察，但 more and more students 沒有數據或文獻支持，也沒說前人研究的不足。'},{item:'研究目的／問題',score:2,reason:'只有目的 A 能被問卷回答；B 是希望達成的效果，研究量不到；C 是研究方法，不是目的。'}],
  strengths:[{point:'從自己的生活經驗切入',evidence:'Many students in our class feel tired in the morning class.',why:'說出了誰、在什麼情況下遇到什麼問題，讀者馬上知道研究對象是誰，符合「清楚描述研究動機」。'},{point:'子標題層次正確',evidence:'(I) Research Background',why:'(I)、(II)、(III) 和官方建議的英文編號一致，評審很快就能找到背景、動機和目的。'}],
  issues:[{level:'重要',title:'背景缺少有出處的數據',evidence:'Nowadays, more and more students use smartphone before sleeping.',problem:'more and more 沒有根據，評審會問：多少學生？誰調查的？用 Nowadays 開頭的空泛句，也是英文寫作常見的弱點。',fix:'換成一筆可查證的數據並加上 (Author, Year)，例如引用政府機關或期刊論文對青少年睡前使用手機的調查，並列入 VI. References。'},{level:'重要',title:'目的 B 和 C 不是研究能回答的目的',evidence:'B. To make students sleep better and get higher grades.',problem:'「讓學生睡得更好、成績更高」是希望達成的效果，問卷量不到；C 寫的是研究方法，應該移到 III. Research Methods。',fix:'改成可以用問卷回答的目的，例如比較睡前使用手機時間不同的學生，在睡眠品質和上課專注度上的差異；最後一點再寫提出建議。'},{level:'語言',title:'主詞動詞一致與單複數',evidence:'if using smartphone affect our sleep',problem:'using smartphone 是單數主詞，動詞要用 affects；smartphone 是可數名詞，要加冠詞或改成複數。',fix:'改成 whether using smartphones affects our sleep，全篇的 smartphone 都檢查一次。'},{level:'語言',title:'中式英文句型',evidence:'There are many people think that',problem:'There are… 後面不能直接再接動詞 think，這是把「有很多人認為」逐字翻譯的結果。',fix:'改成 Many people think that…；如果有文獻支持，改成 Some studies suggest that… 並加上出處。'},{level:'建議',title:'動機沒有說出研究缺口',evidence:'This topic is very interesting and important for students.',problem:'只說主題有趣、重要，沒說前人研究還沒回答什麼，評審看不出這個研究的必要性。',fix:'補一句前人研究的不足，例如多數研究以大學生或國外學生為對象，較少針對臺灣高中職學生。'}],
- revisions:[{original:'There are many people think that using phone at night will make sleep quality worse.',revised:'Many people think that using smartphones at night may make sleep quality worse (【請補：Author, Year】).',note:'刪掉 There are 的中式句型；phone 改成複數 smartphones；will 改成 may，語氣比較謹慎；補上出處。'},{original:'B. To make students sleep better and get higher grades.',revised:'B. To compare the sleep quality of students with different amounts of smartphone use before sleep.',note:'把「希望達成的效果」改成問卷能回答的比較，結論才對得上。'},{original:'C. We used questionnaire to ask 100 students in our school.',revised:'C. To provide suggestions for students about smartphone use before sleep.',note:'原本的句子是研究方法，移到 III. Research Methods；最後一點改成提出建議，研究目的保持 3 到 4 點。'}],
+ revisions:[{original:'There are many people think that using phone at night will make sleep quality worse.',revised:'There are 後面不能直接再接動詞 think：刪掉 There are，phone 改成複數，will 換成比較謹慎的字，再補上出處。句型：Many people think that using ＿＿＿ at night ＿＿＿ make ＿＿＿ worse (【請補：Author, Year】).',note:'這是把「有很多人認為」逐字翻譯造成的中式句型。'},{original:'B. To make students sleep better and get higher grades.',revised:'改成問卷量得到的比較，不要寫希望達成的效果。句型：B. To compare the ＿＿＿ of students with different ＿＿＿.',note:'問卷無法讓學生睡得更好，結論會對不上這個目的。'},{original:'C. We used questionnaire to ask 100 students in our school.',revised:'這句是研究方法，移到 III. Research Methods；這裡改成「提出建議」。句型：C. To provide suggestions for ＿＿＿ about ＿＿＿.',note:'研究目的保持 3 到 4 點，最後一點寫建議。'}],
  format:['子標題 (I)、(II)、(III) 用得正確，繼續保持。','背景裡的數據都要加上 (Author, Year)，並列入 VI. References。','把 We used questionnaire… 移到 III. Research Methods，寫清楚對象、人數和時間。'],
  next:'先把研究目的改成 3 到 4 點可以用問卷回答的句子（To investigate／To compare…），再回頭補背景數據的出處。'};
 
 const KEY='xlw-shs-en-v1';
-let st={title:'',topic:'',mode:'full',secs:{}};
+let st={title:'',topic:'',mode:'hint',secs:{}};
 try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')st=Object.assign(st,v);}catch(e){}
 if(!st.secs||typeof st.secs!=='object')st.secs={};
+// 2026/12 起預設改為「只給改寫提示」，舊草稿只轉換一次，之後照老師自己的選擇
+if(!st.modeV2){st.mode=st.mode==='guide'?'guide':'hint';st.modeV2=1;}
+if(st.secs.intro&&st.secs.intro.fb&&st.secs.intro.fb.sample)st.secs.intro.fb=SAMPLE_FB;
 if(!st.secs.intro)st.secs.intro={txt:SAMPLE_TXT,ex:'',model:'',fb:SAMPLE_FB};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function blank(){return {txt:'',ex:'',model:'',goal:'',meth:'',conc:'',fb:null}}
@@ -460,9 +487,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rich=s=>esc(s).replace(/【請補：([^】]*)】/g,'<span class="fill">請補：$1</span>');
 
 let canAI=null;
-const goLabel=s=>canAI===false?'複製批改指令':(s.multi?'檢查一致性':'請老師批改');
+const goLabel=s=>canAI===false?'複製批改指令':(s.whole?'開始整篇健檢':s.multi?ml(s).go:'請老師批改');
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){}try{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}}
-let curId='intro',busy=false,reqId=null,ctl=null,sampP=null,progN=0;
+let clrArm=false,clrT=0,curId='intro',busy=false,reqId=null,ctl=null,sampP=null,progN=0;
 
 async function getSample(){
   for(let i=0;i<30&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,100));
@@ -480,12 +507,18 @@ function concPart(t){const m=t.search(/^\s*(?:\([IVX]+\)|[IVX]+\.|[0-9]\.)?\s*Su
 function mquick(){
   const g=$('#mGoal').value,c=$('#mConc').value,ng=nItems(g),nc=nItems(concPart(c)),out=[];
   if(g.trim())out.push('<span>研究目的 '+ng+' 點</span>');
+  if(BY[curId].survey){const q=$('#mMeth').value,nq=(q.match(/^\s*(?:[QＱ]?\d+[\.、．)）]|[（(]\d+[）)]|第\s*\d+\s*題)/gm)||[]).length;
+    if(q.trim())out.push('<span>問卷題目約 '+nq+' 題</span>');
+    if(ng&&nq&&nq<ng*2)out.push('<span class="warn">題目偏少，每個目的通常要 3 到 5 題</span>');
+    $('#mQuick').innerHTML=out.join('');return;}
   if(c.trim())out.push('<span>研究結論約 '+nc+' 點</span>');
   if(ng&&nc&&nc<ng)out.push('<span class="warn">結論比目的少，可能有目的沒被回答</span>');
   $('#mQuick').innerHTML=out.join('');
 }
 function quick(){
   if(BY[curId].multi){mquick();return;}
+  if(BY[curId].whole){const t=$('#txt').value,p=split6(t),miss=SEC6.filter((x,i)=>!p[i]).map(x=>x[1]);
+    $('#quick').innerHTML=!t.trim()?'':'<span>約 '+(t.match(/[A-Za-z][A-Za-z'’-]*/g)||[]).length+' 個英文字'+'</span><span>找到 '+(6-miss.length)+' 個段落標題</span>'+(miss.length?'<span class="warn">沒找到：'+esc(miss.join('、'))+'（標題寫錯會扣分）</span>':'');return;}
   const t=$('#txt').value,s=BY[curId],out=[];
   const words=(t.match(/[A-Za-z][A-Za-z'’-]*/g)||[]).length;
   out.push('<span>約 '+words+' 個英文字</span>');
@@ -512,13 +545,18 @@ function quick(){
 }
 
 function emptyView(s){
+  if(s.whole)return '<div class="top"><span class="tag">尚未健檢</span></div><p class="sum">貼上整篇小論文，一次看完 15 個評審項目。</p><h3>會告訴你</h3><ul><li>六節各自是「先補」「可加強」還是「穩固」</li><li>15 個評審項目的預估分，最低的先補</li><li>跨節的問題：目的、方法、結論對不上，引註和參考文獻對不上</li></ul><p class="mut" style="margin-top:18px">健檢只找問題，不改句子。看完後按「去細改這一節」，會把那一節的內容自動帶過去。</p>';
+  if(s.survey)return '<div class="top"><span class="tag">尚未檢查</span></div><p class="sum">貼上研究目的和問卷題目，按「檢查問卷」。</p><h3>會逐條對照</h3>'+
+    '<div class="mr"><div><h4>研究目的</h4><div class="g">（一）……</div></div><div><h4>對應的題目</h4><div class="c"><span class="ok y">對上</span><span class="none">第幾題、哪個構面問到它</span></div></div><div><h4>題目能不能回答目的</h4><div class="c"><span class="ok p">部分對上</span><span class="none">能回答什麼、還缺什麼</span></div></div></div>'+
+    '<h3>評審會看</h3>'+s.items.map(x=>'<div class="sr"><span class="si">'+esc(x)+'</span><span class="cells">'+'<i></i>'.repeat(5)+'<b></b></span></div>').join('')+
+    '<p class="mut" style="margin-top:18px">每個目的會標出有沒有題目問到、題目夠不夠回答；再逐題找出一題問兩件事、帶立場、選項重疊、量表不一致等問題，列出多出來的題目和題目改寫。</p>';
   if(s.multi)return '<div class="top"><span class="tag">尚未檢查</span></div><p class="sum">貼上研究目的、研究方法和研究結論，按「檢查一致性」。</p><h3>會逐條對照</h3>'+
     '<div class="mr"><div><h4>研究目的</h4><div class="g">（一）……</div></div><div><h4>研究方法</h4><div class="c"><span class="ok y">對上</span><span class="none">哪個方法、哪些題目回答它</span></div></div><div><h4>研究結論</h4><div class="c"><span class="ok p">部分對上</span><span class="none">哪一條結論回答它</span></div></div></div>'+
     '<h3>評審會看</h3>'+s.items.map(x=>'<div class="sr"><span class="si">'+esc(x)+'</span><span class="cells">'+'<i></i>'.repeat(5)+'<b></b></span></div>').join('')+
-    '<p class="mut" style="margin-top:18px">每一條目的都會標出方法和結論是「對上」「部分對上」還是「沒有對應」，再列出多出來的內容、問題與改法和修訂對照。</p>';
+    '<p class="mut" style="margin-top:18px">每一條目的都會標出方法和結論是「對上」「部分對上」還是「沒有對應」，再列出多出來的內容、問題與改法和改寫提示。</p>';
   return '<div class="top"><span class="tag">尚未批改</span></div><p class="sum">貼上學生的「'+esc(s.name)+'」，按「請老師批改」。</p><h3>評審會看</h3>'+
     s.items.map(x=>'<div class="sr"><span class="si">'+esc(x)+'</span><span class="cells">'+'<i></i>'.repeat(5)+'<b></b></span></div>').join('')+
-    '<p class="mut" style="margin-top:18px">回饋依序列出：各評審向度的預估分、有根據的優點、問題與改法、修訂對照、格式提醒與下一步。</p>';
+    '<p class="mut" style="margin-top:18px">回饋依序列出：各評審向度的預估分、有根據的優點、問題與改法、改寫提示、格式提醒與下一步。</p>';
 }
 
 function lvC(l){return l==='重要'?'hi':l==='格式'?'fmt':l==='語言'?'lang':'mid'}
@@ -526,7 +564,7 @@ function lvC(l){return l==='重要'?'hi':l==='格式'?'fmt':l==='語言'?'lang':
 function render(){
   const s=BY[curId],c=sec(curId),o=$('#out');
   if(busy&&reqId===curId){
-    o.innerHTML='<div class="wait"><div class="top"><span class="tag">批改中</span></div><p class="sum">'+(s.multi?'老師正在逐條對照目的、方法和結論…':'老師正在讀「'+esc(s.name)+'」…')+'</p><div class="bar"><i></i></div><p class="mut" id="prog">已寫 '+progN+' 字回饋</p></div>';
+    o.innerHTML='<div class="wait"><div class="top"><span class="tag">批改中</span></div><p class="sum">'+(s.whole?'老師正在讀整篇小論文…':s.multi?ml(s).wait:'老師正在讀「'+esc(s.name)+'」…')+'</p><div class="bar"><i></i></div><p class="mut" id="prog">已寫 '+progN+' 字回饋</p></div>';
     return;
   }
   if(c.pending){
@@ -549,39 +587,43 @@ function render(){
   const is=(fb.issues||[]).map(x=>'<li><span class="pt"><span class="lv '+lvC(x.level)+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev bad">“'+esc(x.evidence)+'”</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+rich(x.fix)+'</span></li>').join('');
   const rv=(fb.revisions||[]).map(x=>'<div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(guide?'句型骨架':hint?'改寫提示':'修訂後')+'</h4><div class="n"><mark>'+rich(x.revised)+'</mark></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
   const fm=(fb.format||[]).map(x=>'<li>'+rich(x)+'</li>').join('');
+  const sx=s.whole&&(fb.sections||[]).length?'<h3>先改哪幾節</h3>'+fb.sections.map(x=>{const n=SEC6.find(y=>y[0]===x.id);if(!n)return '';
+    return '<div class="mr wsec"><span class="pt"><span class="ok '+(x.status==='穩固'?'y':x.status==='先補'?'n':'p')+'">'+esc(x.status)+'</span>'+n[1]+'</span><span class="why">'+rich(x.why)+'</span>'+(x.todo?'<span class="fix"><b>先做：</b>'+rich(x.todo)+'</span>':'')+'<button class="btn" data-goto="'+n[0]+'">去細改這一節</button></div>';}).join(''):'';
   let mx='';
   if(Array.isArray(fb.rows)){
     const R=fb.rows,N=R.length,okc=v=>v==='對上'?'y':v==='部分'?'p':'n',okt=v=>v==='對上'?'對上':v==='部分'?'部分對上':'沒有對應';
-    const nm=R.filter(r=>r.methodOk==='對上').length,nc=R.filter(r=>r.conclusionOk==='對上').length;
+    const nm=R.filter(r=>r.methodOk==='對上').length,nc=R.filter(r=>r.conclusionOk==='對上').length,L=ml(s);
     const cell=(t,ok,miss)=>'<div class="c"><span class="ok '+okc(ok)+'">'+okt(ok)+'</span>'+(t?esc(t):'<span class="none">'+miss+'</span>')+'</div>';
-    mx=(N?'<div class="tally"><div><b class="'+(nm===N?'all':'')+'">'+nm+'/'+N+'</b><span>個目的有方法回答</span></div><div><b class="'+(nc===N?'all':'')+'">'+nc+'/'+N+'</b><span>個目的有結論呼應</span></div></div>':'')+
-      '<h3>逐條對照</h3>'+R.map(r=>'<div class="mr"><div><h4>研究目的</h4><div class="g">'+esc(r.goal)+'</div></div><div><h4>研究方法</h4>'+cell(r.method,r.methodOk,'找不到對應的方法')+'</div><div><h4>研究結論</h4>'+cell(r.conclusion,r.conclusionOk,'找不到對應的結論')+'</div>'+(r.note?'<span class="why">'+rich(r.note)+'</span>':'')+'</div>').join('')+
-      ((fb.extras||[]).length?'<h3>多出來的內容 <small>沒有對應任何目的</small></h3><ul>'+fb.extras.map(x=>'<li><span class="pt">'+esc(x.where)+'</span><span class="ev bad">“'+esc(x.text)+'”</span><span class="why">'+rich(x.note)+'</span></li>').join('')+'</ul>':'');
+    mx=(N?'<div class="tally"><div><b class="'+(nm===N?'all':'')+'">'+nm+'/'+N+'</b><span>'+L.ta+'</span></div><div><b class="'+(nc===N?'all':'')+'">'+nc+'/'+N+'</b><span>'+L.tb+'</span></div></div>':'')+
+      '<h3>逐條對照</h3>'+R.map(r=>'<div class="mr"><div><h4>研究目的</h4><div class="g">'+esc(r.goal)+'</div></div><div><h4>'+L.a+'</h4>'+cell(r.method,r.methodOk,L.ma)+'</div><div><h4>'+L.b+'</h4>'+cell(r.conclusion,r.conclusionOk,L.mb)+'</div>'+(r.note?'<span class="why">'+rich(r.note)+'</span>':'')+'</div>').join('')+
+      ((fb.extras||[]).length?'<h3>'+L.ex+' <small>'+L.exs+'</small></h3><ul>'+fb.extras.map(x=>'<li><span class="pt">'+esc(x.where)+'</span><span class="ev bad">“'+esc(x.text)+'”</span><span class="why">'+rich(x.note)+'</span></li>').join('')+'</ul>':'');
   }
-  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':(mx?'一致性檢查・':'')+(guide?'公式引導版':hint?'改寫提示版':'完整修訂對照版'))+'</span><span class="tb"><button class="btn pdfBtn">下載 PDF</button><button class="btn" id="cp">複製回饋</button></span></div>'+
-    '<p class="sum">'+esc(fb.summary)+'</p>'+mx+
+  o.innerHTML='<div class="top"><span class="tag">'+(fb.sample?'範例回饋：虛構的學生前言':s.whole?'整篇健檢':(mx?ml(s).tag:'')+(guide?'公式引導版':hint?'改寫提示版':'完整修訂對照版'))+'</span><span class="tb"><button class="btn pdfBtn">下載 PDF</button><button class="btn" id="cp">複製回饋</button></span></div>'+
+    '<p class="sum">'+esc(fb.summary)+'</p>'+sx+mx+
     (sc?'<h3>評審向度預估 <small>1 到 5 分，僅供參考</small></h3>'+sc:'')+
     (gd?'<h3>做得好的地方</h3><ol class="good-l">'+gd+'</ol>':'')+
     (is?'<h3>問題與改法</h3><ol>'+is+'</ol>':'')+
-    (rv?'<h3>'+(guide?'照公式補這幾步':hint?'改寫提示':'修訂對照')+'</h3><p class="ai">示範改法：比賽規定內文不得以 AI 工具生成，請學生理解後用自己的話改寫。虛線框是要學生自己查證補上的資料。</p>'+rv:'')+
+    (rv?'<h3>'+(s.survey?(hint?'題目改寫提示':'題目修訂對照'):guide?'照公式補這幾步':hint?'改寫提示':'修訂對照')+'</h3><p class="ai">'+(hint?'空格和虛線框要由學生自己查證、自己寫：比賽規定內文（含改寫）不得以 AI 工具生成。':'老師備課用：比賽規定內文（含改寫）不得以 AI 工具生成，請不要把修訂後的句子直接交給學生貼上。要給學生，請改選「只給改寫提示」重新批改。')+'</p>'+rv:'')+
     (fm?'<h3>格式提醒</h3><ul>'+fm+'</ul>':'')+
     (fb.next?'<p class="next"><b>下一步</b>'+esc(fb.next)+'</p>':'')+
-    '<div class="pdfbar"><button class="btn go pdfBtn">下載 PDF 給學生</button><span class="mut" id="pdfMsg"></span></div>';
+    '<div class="pdfbar"><button class="btn go pdfBtn">'+(hint?'下載 PDF 給學生':'下載 PDF（老師備課用）')+'</button><span class="mut" id="pdfMsg"></span></div>';
 }
 
 function plain(s,fb){
-  const L=[s.multi?'【全篇一致性檢查】':'【'+s.no+'. '+s.name+'（'+s.zh+'）】批改回饋','總評：'+(fb.summary||'')];
-  if(fb.rows&&fb.rows.length){L.push('','逐條對照');fb.rows.forEach((r,i)=>L.push((i+1)+'. 目的：'+r.goal+'\n   方法〔'+(r.methodOk||'')+'〕'+(r.method||'找不到')+'\n   結論〔'+(r.conclusionOk||'')+'〕'+(r.conclusion||'找不到')+(r.note?'\n   說明：'+r.note:'')));}
-  if(fb.extras&&fb.extras.length){L.push('','多出來的內容');fb.extras.forEach(x=>L.push('・'+x.where+'：'+x.text+(x.note?'（'+x.note+'）':'')));}
+  const M=ml(s),L=[s.whole?'【整篇健檢】':s.multi?M.head:'【'+s.no+'. '+s.name+'（'+s.zh+'）】批改回饋','總評：'+(fb.summary||'')];
+  if(s.whole&&(fb.sections||[]).length){L.push('','先改哪幾節');fb.sections.forEach(x=>{const n=SEC6.find(y=>y[0]===x.id);if(n)L.push('・'+n[1]+'〔'+x.status+'〕'+x.why+(x.todo?'\n   先做：'+x.todo:''));});}
+  if(fb.rows&&fb.rows.length){L.push('','逐條對照');fb.rows.forEach((r,i)=>L.push((i+1)+'. 目的：'+r.goal+'\n   '+M.a+'〔'+(r.methodOk||'')+'〕'+(r.method||'找不到')+'\n   '+M.b+'〔'+(r.conclusionOk||'')+'〕'+(r.conclusion||'找不到')+(r.note?'\n   說明：'+r.note:'')));}
+  if(fb.extras&&fb.extras.length){L.push('',M.ex);fb.extras.forEach(x=>L.push('・'+x.where+'：'+x.text+(x.note?'（'+x.note+'）':'')));}
   if(fb.scores&&fb.scores.length){L.push('','評審向度預估（1–5 分）');fb.scores.forEach(x=>L.push('・'+x.item+' '+x.score+'/5：'+x.reason));}
   if(fb.strengths&&fb.strengths.length){L.push('','做得好的地方');fb.strengths.forEach((x,i)=>L.push((i+1)+'. '+x.point+(x.evidence?'\n   原文“'+x.evidence+'”':'')+'\n   '+x.why));}
   if(fb.issues&&fb.issues.length){L.push('','問題與改法');fb.issues.forEach((x,i)=>L.push((i+1)+'. ['+(x.level||'建議')+'] '+x.title+(x.evidence?'\n   原文“'+x.evidence+'”':'')+'\n   '+x.problem+'\n   改法：'+x.fix));}
-  if(fb.revisions&&fb.revisions.length){L.push('',fb.mode==='guide'?'照公式補這幾步':fb.mode==='hint'?'改寫提示':'修訂對照（示範，請用自己的話改寫）');fb.revisions.forEach((x,i)=>L.push((i+1)+'. 原文：'+x.original+'\n   '+(fb.mode==='guide'?'句型':fb.mode==='hint'?'提示':'修訂')+'：'+x.revised+(x.note?'\n   說明：'+x.note:'')));}
+  if(fb.revisions&&fb.revisions.length){L.push('',fb.mode==='guide'?'照公式補這幾步':fb.mode==='hint'?'改寫提示':'修訂對照（老師備課用，請勿直接轉交學生）');fb.revisions.forEach((x,i)=>L.push((i+1)+'. 原文：'+x.original+'\n   '+(fb.mode==='guide'?'句型':fb.mode==='hint'?'提示':'修訂')+'：'+x.revised+(x.note?'\n   說明：'+x.note:'')));}
   if(fb.format&&fb.format.length){L.push('','格式提醒');fb.format.forEach(x=>L.push('・'+x));}
   if(fb.next)L.push('','下一步：'+fb.next);
   return L.join('\n');
 }
 
+const METH0={l:$('#lMeth').innerHTML,lc:$('#lConc').innerHTML,p:$('#mMeth').placeholder,pc:$('#mConc').placeholder};
 function load(keep){
   const s=BY[curId],c=sec(curId);
   document.querySelectorAll('#tabs button').forEach(b=>{
@@ -589,19 +631,25 @@ function load(keep){
     const has=!!(st.secs[b.dataset.id]&&st.secs[b.dataset.id].fb&&!st.secs[b.dataset.id].fb.sample);
     let d=b.querySelector('.dot');if(has&&!d){d=document.createElement('span');d.className='dot';d.title='已批改';b.appendChild(d)}else if(!has&&d)d.remove();
   });
-  $('#secNo').textContent=s.multi?'':s.no+'. ';$('#secName').textContent=s.name+(s.zh?'（'+s.zh+'）':'');
-  $('#rub').innerHTML=s.items.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('#secNo').textContent=s.multi||s.whole?'':s.no+'. ';$('#secName').textContent=s.name+(s.zh?'（'+s.zh+'）':'');
+  $('#rub').innerHTML=(s.rub||s.items).map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('#modeF').hidden=!!s.whole;$('#mdl').hidden=!!s.whole;$('#obsH').hidden=!(s.obs||[]).length;
   $('#single').hidden=!!s.multi;$('#multi').hidden=!s.multi;
-  if(s.multi){$('#mGoal').value=c.goal||'';$('#mMeth').value=c.meth||'';$('#mConc').value=c.conc||'';}
+  if(s.multi){const sv=!!s.survey;
+    $('#lMeth').innerHTML=sv?'問卷題目<span class="mut">（含構面、題號、選項或量表，可整份貼上）</span>':METH0.l;
+    $('#lConc').innerHTML=sv?'問卷說明<span class="mut">（選填：對象、抽樣、發放方式與期間、題目參考的文獻）</span>':METH0.lc;
+    $('#mMeth').placeholder=sv?'Part 1: Smartphone use\n1. How long do you use your smartphone before sleep? □ Less than 1 hour □ 1 to less than 2 hours □ 2 hours or more\nPart 2: Sleep quality (1 = strongly disagree, 5 = strongly agree)\n5. I feel rested when I wake up.':METH0.p;
+    $('#mConc').placeholder=sv?'Participants: students at our school\nDistribution: Google Forms, March 1 to March 14, 2025\nAdapted from: Smith (2020)':METH0.pc;
+    $('#mGoal').value=c.goal||'';$('#mMeth').value=c.meth||'';$('#mConc').value=c.conc||'';}
   else{
-    $('#lbName').textContent=s.name;
+    $('#lbName').textContent=s.whole?'整篇小論文':s.name;
     $('#txt').value=c.txt||'';$('#txt').placeholder=s.ph;
     $('#exL').textContent=s.exL;$('#ex').placeholder=s.exP;$('#ex').value=c.ex||'';
     $('#model').value=c.model||'';$('#mdl').open=!!c.model;
     $('#sampTag').hidden=c.txt!==SAMPLE_TXT;
   }
   $('#go').textContent=goLabel(s);
-  $('#clr').textContent=s.multi?'清空這三欄':'清空這一節';
+  $('#clr').textContent=s.survey?'清空這些欄位':s.multi?'清空這三欄':s.whole?'清空全文':'清空這一節';clrArm=false;$('#clr').classList.remove('arm');
   $('#refH').textContent=s.refT||(s.name+'：怎麼寫');
   renderFml(s);
   $('#tips').innerHTML=s.tips.map(x=>'<li><span>'+esc(x)+'</span></li>').join('');
@@ -615,7 +663,7 @@ function load(keep){
 
 function switchTo(id){if(!BY[id]||id===curId&&$('#secName').textContent===BY[id].name)return;curId=id;load();}
 
-const COMMON='- 六大段落依序為：I. Introduction；II. Literature Review；III. Research Methods；IV. Analysis and Results；V. Conclusion and Suggestions；VI. References（照官方英文名稱寫）。\n- 論述層次的英文編號可依序用：I. →（I）→ A. →（A）。\n- 英文撰寫用 Times New Roman 12 級字、半形標點；字體限黑色，不可使用底線、斜體、粗體（原文引用及參考文獻的書名、期刊名及卷期除外）。\n- 內文引註用 Author (Year) 或 (Author, Year)；三位以上作者只寫第一位加 et al.；不使用註腳。\n- 直接引用要加引號，同一處原文不得超過 50 字（不含標點；英文稿以英文字數計較穩妥）；改寫（間接引用）不加引號，但仍要註明出處。\n- 圖表的編號與標題放在圖表上方靠左；引用的圖表在下方註明資料來源，自製的註明研究者自行繪製。\n- 嚴禁引用論壇、問答或聊天網站；引用維基百科應引其列出的原始文獻。\n- 內文引用的資料都要列入參考文獻，沒有引用的不能列。';
+const COMMON='- 疑似抄襲檢查：敘述別人的數據、定義、觀點或研究發現，卻沒有在內文標出作者與年代，官方會視為疑似抄襲，後果比扣分嚴重。逐句找出這類句子，列為 level「重要」，title 寫「疑似未標出處」，請學生補上來源；常識、學生自己的調查結果和觀察不算。只提醒補引註，不要指控學生抄襲。\n- 全文用黑色字，不用底線、斜體、粗體；直接引用的粗體，以及參考文獻的書名、期刊名與卷期除外。你看到的是純文字，無法判斷字型，只在 format 提醒，不要說學生用錯。\n- 六大段落依序為：I. Introduction；II. Literature Review；III. Research Methods；IV. Analysis and Results；V. Conclusion and Suggestions；VI. References（照官方英文名稱寫）。\n- 論述層次的英文編號可依序用：I. →（I）→ A. →（A）。\n- 英文撰寫用 Times New Roman 12 級字、半形標點；字體限黑色，不可使用底線、斜體、粗體（原文引用及參考文獻的書名、期刊名及卷期除外）。\n- 內文引註用 Author (Year) 或 (Author, Year)；三位以上作者只寫第一位加 et al.；不使用註腳。\n- 直接引用要加引號，同一處原文不得超過 50 字（不含標點；英文稿以英文字數計較穩妥）；改寫（間接引用）不加引號，但仍要註明出處。\n- 圖表的編號與標題放在圖表上方靠左；引用的圖表在下方註明資料來源，自製的註明研究者自行繪製。\n- 嚴禁引用論壇、問答或聊天網站；引用維基百科應引其列出的原始文獻。\n- 內文引用的資料都要列入參考文獻，沒有引用的不能列。';
 
 const FML={
  intro:{lead:'從現象和有出處的數據開始，收斂到研究缺口，再逐點寫研究目的。前言有 3 處以上引註的作品，優等以上比例 44%（不到 3 處的 23%）；研究目的或問題 4 點以上的作品，特優比例 52%。',steps:[
@@ -652,6 +700,11 @@ const FML={
   ['書籍','Author, A. A. (Year). Title of book. Publisher.'],
   ['期刊','Author, A. A., & Author, B. B. (Year). Title of article. Journal Name, volume(issue), pages.'],
   ['對齊','內文的 (Author, Year) 和清單一一對應，姓氏、年代一致；內文三位以上作者用 et al.']]},
+ survey:{lead:'先畫「目的 → 構面 → 題號」對照表，再寫題目；每一題都要說得出它回答哪個目的。',steps:[
+  ['對照表','Purpose 〔A〕 → 〔construct〕 → Items 〔1–5〕；Purpose 〔B〕 → ……'],
+  ['題目來源','The items on 〔construct〕 were adapted from 〔Author〕 (〔Year〕).'],
+  ['量表','A 5-point Likert scale was used (1 = strongly disagree, 5 = strongly agree).'],
+  ['方法裡交代','The questionnaire was distributed to 〔participants〕 from 〔date〕 to 〔date〕. A total of 〔n〕 valid responses were collected.']]},
  consistency:{lead:'用同一組編號往下對：每個目的都有方法回答，每條結論都帶著回答它的數據。',steps:[
   ['目的 → 方法','Purpose 〔A〕 is answered by 〔問卷第○到○題／訪談／文本分析〕.'],
   ['目的 → 分析','IV 的小節名稱直接用目的裡的關鍵詞，例如 (I) 〔變項〕 among 〔對象〕。'],
@@ -665,13 +718,13 @@ function renderFml(s){const f=FML[s.id];$('#fmlBox').hidden=!f;if(!f)return;
 const fmlText=s=>{const f=FML[s.id];return f?'\n\n【特優寫作公式（這一節）】（依 110 到 115 學年度英文寫作類得獎作品統計整理的英文句型骨架，〔〕是要學生自己填的部分；依學生的研究類型選用對應的步驟，句型可依學生的研究調整）\n'+f.lead+'\n'+f.steps.map((x,i)=>(i+1)+'. '+x[0]+'：'+x[1]).join('\n'):'';};
 
 const bench=s=>'\n\n【英文寫作類得獎作品的常見做法】（逐篇分析中學生網站 110 到 115 學年度英文寫作類得獎作品共 464 篇（特優 46、優等 81、甲等 339）的統計。可以拿來和學生比較、指出差距；這些是相關性，不要說成保證得獎，也不要聲稱讀過某一篇作品的全文）\n'+(s.obs||[]).map(x=>'- '+x).join('\n');
-const OUT_DIRECT='只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
-const OUT_PASTE='只輸出一個 JSON 物件，放在一個 ```json 程式碼區塊裡，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。';
+const OUT_DIRECT='只輸出一個 JSON 物件，不要用 ``` 包住，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。字串內容裡要引用文字時用「」；摘錄的原文若含有半形雙引號，一定要寫成 \\"。';
+const OUT_PASTE='只輸出一個 JSON 物件，放在一個 ```json 程式碼區塊裡，前後不要有其他文字。JSON 的引號一律用半形 "，不要用彎引號。字串內容裡要引用文字時用「」；摘錄的原文若含有半形雙引號，一定要寫成 \\"。';
 let OUT=OUT_DIRECT;
 function modeText(){return st.mode==='guide'
     ?'這次採「引導」：學生可能剛起步，只寫了一部分。請拿【特優寫作公式】逐步對照學生的內容。issues 依公式步驟順序列出學生還沒做到或只做一半的步驟，title 寫步驟名稱，problem 說明差在哪，fix 說明這一步要寫什麼。revisions 挑 2 到 4 個最該先補的步驟：original 摘錄學生最接近的原文片段（沒有就寫「（尚未撰寫）」），revised 給公式的句型骨架，用＿＿＿或【請補：說明】留空讓學生自己填，不要替學生寫出完整句子，也不要替學生編造測試數據。next 依公式說下一步先補哪一步。'
     :st.mode==='hint'
-    ?'每一處的 revised 欄位不要寫出完整改好的句子，而是寫「改寫提示」：先用一句話說往哪個方向改，再給一個用＿＿＿留空的句型，讓學生自己填寫。'
+    ?'fix 只說明方向和要補什麼，不要寫出改好的句子。每一處的 revised 欄位不要寫出完整改好的句子，而是寫「改寫提示」：先用一句話說往哪個方向改，再給一個用＿＿＿留空的句型，讓學生自己填寫。參考文獻的格式例外：只調整標點和順序，可以直接示範。'
     :'每一處給 original（照抄學生原文片段）與 revised（修訂後）。revised 只改必要的字句，其餘保留原文。';}
 
 function buildMulti(s,c){
@@ -681,6 +734,34 @@ function buildMulti(s,c){
   return '你是台灣高中職「小論文」的指導老師，專長英文寫作類：熟悉英文學術寫作（段落主題句、論點與證據、轉折、引註與參考文獻），也熟悉台灣高中職學生常見的英文問題（中式英文、時態與主詞動詞一致、冠詞與單複數、句子過長或 run-on、口語用字與縮寫、逐字翻譯造成的不自然用語），以及問卷、訪談、文本分析與實驗等研究方法。評審要點沒有另列語言分數，但英文不清楚會讓評審看不懂論點，連帶影響各向度的分數，所以除了內容與格式，也要指出影響理解的語言問題。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」。\n\n學生貼上同一篇小論文的研究目的、研究方法、研究結論與建議。請檢查三者有沒有逐條對上。\n\n【評審向度（每項 1 到 5 分）】\n1. 研究方法能回答每個目的（對應評審要點「研究方法及流程適宜」）\n2. 研究結論逐條呼應目的（對應「研究結論呼應目的／問題」與「研究問題獲得解決」）\n3. 前後用詞與範圍一致（篇名、目的、方法、結論中的研究對象、地區、變項或構面名稱要一致）\n\n【檢查步驟】\n1. 依學生的編號把研究目的逐條拆開，每一條是 rows 的一列，goal 照抄原文。\n2. 從研究方法找出能回答這條目的的內容（研究對象、問卷構面與題目、訪談題綱、分析的文本範圍、實驗流程或統計方法），method 摘錄原文 40 個英文字以內；methodOk 判定「對上」「部分」「沒有」。只寫方法名稱（例如「問卷調查法」）卻看不出用哪些內容回答這條目的，算「部分」。\n3. 從結論找出回答這條目的的內容，conclusion 摘錄原文 40 個英文字以內；conclusionOk 判定「對上」「部分」「沒有」。有提到但沒有真正回答，或對象、用詞、範圍和目的不一致，算「部分」。\n4. note 用一兩句說這一列的問題和改法；都對上就簡短肯定。\n5. extras 列出方法、結論或建議中沒有對應任何目的的內容（where 填「方法」「結論」或「建議」），並建議刪除或回頭補進研究目的。沒有就給空陣列。\n6. 有篇名時，檢查篇名的關鍵詞和研究對象是否出現在目的裡；有研究建議時，檢查建議是否從結論推出。\n7. 摘錄必須一字不改照抄學生原文；找不到就留空字串，不要自己補寫。'+bench(s)+fmlText(s)+'\n\n【批改原則】\n1. strengths：先寫做得好的地方，evidence 摘錄原文，並說明為什麼好。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. issues：最多 5 項，依重要性排序，level 只能是「重要」「建議」「語言」「格式」其中之一。\n3. revisions：挑 2 到 4 處最需要對齊的句子（目的、方法或結論都可以）。'+modeText()+
   '\n4. 保留學生的英文程度：沿用學生原本的用字、句型與人稱，只修正文法、用字和不清楚的地方，不要換成艱深字彙或母語人士的學術腔調。\n5. 絕對不可編造文獻、數據、研究發現或樣本數。結論需要的研究發現，用【請補：說明】讓學生從自己的分析結果填入。\n6. 比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n7. 說明文字（summary、reason、why、problem、fix、note、format、next）使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師；摘錄的學生原文與修訂後的句子保持英文。\n\n【背景資料】\n'+ctx+
   '\n【研究目的】\n<<<\n'+c.goal.trim()+'\n>>>\n\n【研究方法】\n<<<\n'+c.meth.trim()+'\n>>>\n\n【研究結論與建議】\n<<<\n'+c.conc.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"rows":[{"goal":"目的原文","method":"方法摘錄","methodOk":"對上","conclusion":"結論摘錄","conclusionOk":"部分","note":"說明與改法"}],"extras":[{"where":"結論","text":"原文摘錄","note":"建議"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"可行改法"}],"revisions":[{"original":"原文","revised":"修訂後或改寫提示","note":"改了什麼、為什麼"}],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面三個評審向度，item 用上面的名稱。';
+}
+
+function buildSurvey(s,c){
+  let ctx='投稿類別：英文寫作類\n';
+  if(st.title.trim())ctx+='篇名：'+st.title.trim()+'\n';
+  if(st.topic)ctx+='研究類型：'+st.topic+'\n';
+  const info=(c.conc||'').trim();
+  return '你是台灣高中職「小論文」的指導老師，專長英文寫作類：熟悉英文學術寫作（段落主題句、論點與證據、轉折、引註與參考文獻），也熟悉台灣高中職學生常見的英文問題（中式英文、時態與主詞動詞一致、冠詞與單複數、句子過長或 run-on、口語用字與縮寫、逐字翻譯造成的不自然用語），以及問卷、訪談、文本分析與實驗等研究方法。評審要點沒有另列語言分數，但英文不清楚會讓評審看不懂論點，連帶影響各向度的分數，所以除了內容與格式，也要指出影響理解的語言問題。你也熟悉問卷設計與社會科學研究方法。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」。\n\n學生貼上小論文的研究目的和問卷題目'+(info?'，以及問卷說明（對象、抽樣、發放方式或題目來源）':'')+'。請檢查問卷設計，重點是：題目能不能回答研究目的，以及題目本身有沒有需要修正的地方。\n\n【評審向度（每項 1 到 5 分）】\n1. 問卷題目能回答每個研究目的（對應評審要點「研究方法及流程適宜」與「研究問題獲得解決」）\n2. 題目寫法清楚、中立、一題只問一件事\n3. 選項與量表設計正確\n4. 問卷架構有文獻依據、對象與抽樣交代清楚（學生沒提供問卷說明時，依題目本身判斷，並在 reason 說明缺少哪些資訊）\n\n【第一部分：目的與題目對照】\n1. 依學生的編號把研究目的逐條拆開，每一條是 rows 的一列，goal 照抄原文。\n2. method 寫出能回答這條目的的題號與構面（例如「構面二，第 5 到 9 題」），必要時摘錄題目原文 40 字以內；methodOk 判定「對上」「部分」「沒有」：有明確對應的題目算「對上」，只有一兩題或只問到一部分算「部分」，完全沒有題目問到算「沒有」。\n3. conclusion 寫這些題目收回來的資料能回答到什麼、還缺什麼（例如：目的要「比較不同年級的差異」，基本資料卻沒問年級；目的要「探討原因」，題目卻只問使用頻率；目的要「提出建議」，可說明建議會從哪些題目的結果推出）；conclusionOk 判定「對上」「部分」「沒有」：資料足以回答目的算「對上」。\n4. note 用一兩句說這一列要補哪些題目或怎麼改；都對上就簡短肯定。\n5. extras 列出對不到任何研究目的的題目（where 寫題號，例如「第 12 題」或「基本資料」，text 照抄題目），說明建議刪除，或回頭在研究目的補上對應的目的。沒有就給空陣列。\n\n【第二部分：逐題體檢】逐題檢查以下常見問題，有問題的放進 issues，evidence 照抄有問題的題目或選項原文：\n- 一題問兩件事（雙重問題），例如「價格和品質讓你滿意嗎」。\n- 帶立場或誘導的題目，或預設受訪者一定有某種經驗。\n- 用詞模糊（「常常」「偶爾」沒有定義頻率）、專有名詞或外語縮寫沒有說明、題目太長。\n- 否定句或雙重否定，容易讓人看錯。\n- 單選題選項重疊、有缺口、沒有涵蓋所有情況（缺「其他」或「沒有使用過」），單選或複選沒有標清楚。\n- 李克特量表點數或方向前後不一致、量表文字和題目對不上（例如題目問頻率，量表卻是同意程度）、反向題沒有標示。\n- 基本資料問了分析用不到的項目，或詢問姓名、班級座號、聯絡方式等可辨識個人身分的資料。\n- 題目順序：篩選題（例如「是否使用過」）沒放在前面或沒有跳題說明、敏感題太前面。\n- 題數過多或過少：每個構面通常 3 到 5 題。\n- 若有問卷說明：對象、抽樣方式、發放期間、預計或實際回收份數、題目參考來源是否交代；缺少的在 issues 用「格式」或「建議」提醒。\n\n【批改原則】\n1. strengths：先寫做得好的地方，evidence 摘錄原文，並說明為什麼好。真的沒有就少寫，不可硬湊或空泛稱讚。\n2. issues：最多 8 項，依重要性排序，同一類問題出現在多題時合併成一項，evidence 摘錄最典型的一題、problem 列出題號。level 只能是「重要」「建議」「語言」「格式」其中之一，英文題目的文法或用字問題用「語言」；題目對不到目的、雙重問題、選項重疊屬於「重要」。\n3. revisions：挑 2 到 5 題最需要修改的題目或選項，original 照抄原題（含選項），'+(st.mode==='full'?'revised 寫改好的題目與選項，只改必要的字句。':st.mode==='hint'?'revised 不要寫出完整改好的題目，先用一句話說往哪個方向改，再給一個用＿＿＿留空的題目句型，讓學生自己填寫。':'revised 給題目的句型骨架，用＿＿＿或【請補：說明】留空讓學生自己填，不要替學生寫出完整題目；若有目的完全沒有題目，original 寫「（目的〔○〕尚無題目）」，revised 給這個目的要補的題目骨架。')+'note 說明改了什麼、為什麼。若有目的沒有題目問到，可以用一筆 revision 示範要補的題目（original 寫「（目的〔○〕尚無題目）」）。\n4. format：列出問卷版面與交代的提醒（例如填答說明、量表說明放在題組前、研究方法要寫有效問卷數）。\n5. 保留高中職學生的語氣，題目要讓高中職學生一看就懂。\n6. 絕對不可編造文獻、作者、量表出處或數據。需要文獻依據時，用【請補：參考的文獻（作者，年）】讓學生自己查。\n7. 比賽規定內文不得由 AI 生成，你的修訂只是示範，學生要理解後用自己的話改寫。\n8. 說明文字使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師。題目可能是中文或英文：evidence、original 照抄原文，revised 用學生原題的語言，英文保持在 CEFR B1 到 B2 的程度。\n9. 若研究目的是英文、題目是中文，不算錯誤；檢查兩邊題意和用詞是否一致，並提醒在 Research Methods 說明問卷用哪一種語言發放。'+bench(s)+fmlText(s)+'\n\n【背景資料】\n'+ctx+
+  '\n【研究目的】\n<<<\n'+c.goal.trim()+'\n>>>\n\n【問卷題目】\n<<<\n'+c.meth.trim()+'\n>>>\n'+(info?'\n【問卷說明】\n<<<\n'+info+'\n>>>\n':'')+'\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（50 字內）","scores":[{"item":"評審向度名稱","score":1到5的整數,"reason":"一句話理由"}],"rows":[{"goal":"目的原文","method":"對應的題號與構面","methodOk":"對上","conclusion":"能回答到什麼、還缺什麼","conclusionOk":"部分","note":"要補的題目或改法"}],"extras":[{"where":"第 12 題","text":"題目原文","note":"建議"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"問題標題","evidence":"題目原文","problem":"問題說明（列出題號）","fix":"可行改法"}],"revisions":[{"original":"原題","revised":"修訂後的題目或改寫提示","note":"改了什麼、為什麼"}],"format":["提醒"],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面四個評審向度，item 用上面的名稱。';
+}
+
+const SEC6=[['intro','I. Introduction'],['literature','II. Literature Review'],['method','III. Research Methods'],['analysis','IV. Analysis and Results'],['conclusion','V. Conclusion and Suggestions'],['references','VI. References']],HEAD6=[/^\s*(?:I|Ⅰ)\s*[.．、]\s*[A-Za-z]/,/^\s*(?:II|Ⅱ)\s*[.．、]\s*[A-Za-z]/,/^\s*(?:III|Ⅲ)\s*[.．、]\s*[A-Za-z]/,/^\s*(?:IV|Ⅳ)\s*[.．、]\s*[A-Za-z]/,/^\s*(?:V|Ⅴ)\s*[.．、]\s*[A-Za-z]/,/^\s*(?:VI|Ⅵ)\s*[.．、]\s*[A-Za-z]/];
+// 依六大段落標題把全文切成六節；找不到的節回傳空字串
+function split6(t){
+  const L=String(t||'').split('\n'),at=[];let from=0;
+  HEAD6.forEach((re,i)=>{let p=-1;for(let n=from;n<L.length;n++)if(L[n].trim().length<=60&&re.test(L[n]+' ')){p=n;break;}at[i]=p;if(p>=0)from=p+1;});
+  return at.map((p,i)=>{if(p<0)return '';let e=L.length;for(let k=i+1;k<at.length;k++)if(at[k]>=0){e=at[k];break;}return L.slice(p,e).join('\n').trim();});
+}
+function buildWhole(s,c){
+  let ctx='投稿類別：英文寫作類\n';
+  if(st.title.trim())ctx+='篇名：'+st.title.trim()+'\n';
+  if(st.topic)ctx+='研究類型：'+st.topic+'\n';
+  if(c.ex&&c.ex.trim())ctx+='補充資料：\n'+c.ex.trim()+'\n';
+  return '你是台灣高中職「小論文」的指導老師，專長英文寫作類：熟悉英文學術寫作（段落主題句、論點與證據、轉折、引註與參考文獻），也熟悉台灣高中職學生常見的英文問題（中式英文、時態與主詞動詞一致、冠詞與單複數、句子過長或 run-on、口語用字與縮寫、逐字翻譯造成的不自然用語），以及問卷、訪談、文本分析與實驗等研究方法。評審要點沒有另列語言分數，但英文不清楚會讓評審看不懂論點，連帶影響各向度的分數，所以除了內容與格式，也要指出影響理解的語言問題。你熟悉「全國高級中等學校小論文寫作比賽格式說明暨評審要點」與「引註及參考文獻格式範例」（英文文獻格式參考 APA 精神）。\n\n學生貼上的是整篇小論文。這次做「整篇健檢」：找出最弱、最該先補的幾節，讓老師知道先改哪裡。不要逐句修改，也不要改寫任何段落。\n\n【評審項目（每項 1 到 5 分）】\n'+s.items.map((x,i)=>(i+1)+'. '+x).join('\n')+
+  '\n\n【各節檢查重點】\n'+SEC6.map(x=>'〔'+x[1]+'〕\n'+BY[x[0]].chk).join('\n')+
+  '\n\n【全篇共通規則】\n'+COMMON+
+  '\n\n【批改原則】\n1. sections 依序列出六節，id 固定用 '+SEC6.map(x=>x[0]).join('、')+'。status 只能是「先補」「可加強」「穩固」其中之一；「先補」最多 3 節，挑最影響得分的。缺少整節時 status 用「先補」，並在 why 說明沒有看到這一節。\n2. 特優、優等作品不能有任何一項被兩位評審同時給 1 分，所以分數最低的項目優先。評分要有原文根據，不要全部給中間分數。\n3. strengths 最多 4 項，evidence 直接摘錄學生原文 40 字以內，一字不改。\n4. issues 最多 8 項，依重要性排序，title 開頭寫出是哪一節，例如「研究方法：沒有寫有效問卷數」。level 只能是「重要」「建議」「語言」「格式」其中之一。跨節的問題（研究目的、方法、結論對不上，前後用詞或數字不一致，內文引註和參考文獻對不上）要優先列出。\n5. fix 只說明要補什麼、往哪個方向改，不要寫出改好的句子或段落。比賽規定內文（含摘要、翻譯、改寫）不得由 AI 生成。\n6. 你看不到圖片和版面，不要評論字型、邊界、頁首頁尾；圖表只能依文字判斷，看不到的請老師對照原稿確認。\n7. 絕對不可編造文獻、數據或學生沒寫的內容。你無法上網查證，不可斷定某筆來源不存在。\n8. 說明文字使用台灣繁體中文與台灣用語，語氣像溫和但直接的導師；evidence 照抄學生的英文原文。英文表達問題用「語言」，最多 3 項，挑最影響理解的。\n\n【背景資料】\n'+ctx+
+  '\n【學生的全文】\n<<<\n'+c.txt.trim()+'\n>>>\n\n'+OUT+'字串裡的換行用 \\n 表示。格式：\n{"summary":"一句話總評（60 字內）","sections":[{"id":"intro","status":"先補","why":"為什麼（一兩句）","todo":"先補什麼（一兩句）"}],"scores":[{"item":"評審項目名稱","score":1到5的整數,"reason":"一句話理由"}],"strengths":[{"point":"優點","evidence":"原文摘錄","why":"為什麼是優點"}],"issues":[{"level":"重要","title":"哪一節：問題標題","evidence":"原文摘錄（可留空）","problem":"問題說明","fix":"改的方向"}],"format":["格式提醒"],"next":"下一步建議（一兩句）"}\nscores 要依序涵蓋上面 15 個評審項目，item 用上面的名稱。';
 }
 
 function buildPrompt(s,c){
@@ -699,17 +780,38 @@ function buildPrompt(s,c){
 }
 
 function fixQuotes(x){return x.replace(/([{\[,]\s*)[“”＂]/g,'$1"').replace(/[“”＂](\s*[:：])/g,'"$1').replace(/([:：]\s*)[“”＂]/g,'$1"').replace(/[“”＂](\s*[,}\]])/g,'"$1').replace(/"\s*：\s*/g,'":');}
+// 修補 Claude 回覆裡常見的 JSON 小錯：字串中沒跳脫的引號、直接換行、多餘的反斜線
+function repairJson(x){
+  let o='',q=false,key=false;const stk=[],last=()=>{const m=o.match(/(\S)\s*$/);return m?m[1]:'';};
+  const ends=i=>{const r=x.slice(i),arr=stk[stk.length-1]==='[';
+    if(key)return /^\s*:/.test(r);
+    return arr?/^\s*(?:,\s*(?:"|\])|\]\s*(?:[,}\]]|$))/.test(r):/^\s*(?:,\s*"[A-Za-z]+"\s*:|,?\s*\}\s*(?:[,}\]]|$))/.test(r);};
+  for(let i=0;i<x.length;i++){const ch=x[i];
+    if(!q){if(ch==='"'){const p=last();key=stk[stk.length-1]==='{'&&(p==='{'||p===',');q=true;}
+      else if(ch==='{'||ch==='[')stk.push(ch);else if(ch==='}'||ch===']')stk.pop();
+      o+=ch;continue;}
+    if(ch==='\\'){const n=x[i+1]||'';if(/["\\\/bfnrt]/.test(n)||(n==='u'&&/^[0-9a-fA-F]{4}/.test(x.slice(i+2,i+6)))){o+=ch+n;i++;}else o+='\\\\';continue;}
+    if(ch==='\n'){o+='\\n';continue;}
+    if(ch==='\r')continue;
+    if(ch<' '){o+=' ';continue;}
+    if(ch==='"'){if(ends(i+1)){o+=ch;q=false;}else o+='\\"';continue;}
+    o+=ch;}
+  return {text:o,open:q||stk.length>0};
+}
 function parseFb(t){
-  const raw=String(t).replace(/```[a-zA-Z]*/g,'');
-  const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
-  if(a<0||b<a)throw new Error('nojson');
-  const body=raw.slice(a,b+1),noTrail=x=>x.replace(/,\s*([}\]])/g,'$1');
+  const src=String(t);
+  if(src.includes('【批改原則】'))throw new Error('prompt');
+  const raw=src.replace(/```[a-zA-Z]*/g,''),a=raw.indexOf('{'),b=raw.lastIndexOf('}');
+  if(a<0)throw new Error('nojson');
+  const body=b>a?raw.slice(a,b+1):raw.slice(a),noTrail=x=>x.replace(/,\s*([}\]])/g,'$1');
   let v=null;
-  for(const f of [x=>x,fixQuotes,x=>fixQuotes(x).replace(/[“”＂]/g,'\\"')]){try{v=JSON.parse(noTrail(f(body)));break;}catch(e){}}
-  if(!v||typeof v!=='object')throw new Error('badjson');
-  ['scores','strengths','issues','revisions','format','extras'].forEach(k=>{if(!Array.isArray(v[k]))v[k]=[]});
+  for(const f of [x=>x,noTrail,x=>noTrail(repairJson(x).text),x=>noTrail(fixQuotes(x)),x=>noTrail(repairJson(fixQuotes(x)).text),x=>noTrail(fixQuotes(x).replace(/[“”＂]/g,'\\"'))]){try{v=JSON.parse(f(body));break;}catch(e){}}
+  if(!v||typeof v!=='object')throw new Error(b<a||raw.slice(b+1).trim()||repairJson(raw.slice(a)).open?'cut':'badjson');
+  if(!v.summary&&!Array.isArray(v.scores)&&!Array.isArray(v.issues))throw new Error('badjson');
+  ['scores','strengths','issues','revisions','format','extras','sections'].forEach(k=>{if(!Array.isArray(v[k]))v[k]=[]});
   return v;
 }
+const PERR={prompt:'這是批改指令，不是 Claude 的回覆。請把指令貼到 Claude，等它回覆後，再複製它的回覆貼回來。',nojson:'這段文字裡沒有批改內容。請按 Claude 回覆中程式碼區塊右上角的複製按鈕，整段貼上。',cut:'Claude 的回覆好像沒有複製完整。請等它寫完，再按程式碼區塊的複製按鈕整段貼上；如果它寫到一半停住，請在 Claude 輸入「請從頭重新輸出完整的 JSON」。',badjson:'讀不到批改內容。請在同一個 Claude 對話輸入「請把剛才的內容重新輸出成正確的 JSON，只要一個程式碼區塊」，再把新的回覆貼回來。'};
 
 function status(msg,err){$('#st').textContent=msg;$('#st').className=err?'err':'';}
 
@@ -718,14 +820,15 @@ async function run(){
   const s=BY[curId],c=sec(curId);
   if(s.multi){
     c.goal=$('#mGoal').value;c.meth=$('#mMeth').value;c.conc=$('#mConc').value;save();
-    const miss=[['研究目的',c.goal],['研究方法',c.meth],['研究結論',c.conc]].filter(x=>x[1].replace(/\s/g,'').length<8).map(x=>x[0]);
-    if(miss.length){status('請貼上'+miss.join('、')+'，三欄都要有內容才能對照。',true);return;}
+    const miss=(s.survey?[['研究目的',c.goal],['問卷題目',c.meth]]:[['研究目的',c.goal],['研究方法',c.meth],['研究結論',c.conc]]).filter(x=>x[1].replace(/\s/g,'').length<8).map(x=>x[0]);
+    if(miss.length){status('請貼上'+miss.join('、')+(s.survey?'，才能對照題目和目的。':'，三欄都要有內容才能對照。'),true);return;}
   }else{
     c.txt=$('#txt').value;c.ex=$('#ex').value;c.model=$('#model').value;save();
+    if(s.whole&&c.txt.replace(/\s/g,'').length<300){status('整篇健檢要貼全文，內容太短了。只有一節的話，請到上方那一節的分頁批改。',true);return;}
     const minN=st.mode==='guide'?8:20;
     if(c.txt.replace(/\s/g,'').length<minN){status(st.mode==='guide'?'請至少寫下題目構想或幾句草稿，引導會依公式告訴你下一步。':'內容太短了，請貼上至少一段完整的「'+s.name+'」。',true);return;}
   }
-  const mode=st.mode,mk=out=>{OUT=out;const p=s.multi?buildMulti(s,c):buildPrompt(s,c);OUT=OUT_DIRECT;return p;},prompt=mk(OUT_DIRECT),pastePrompt=mk(OUT_PASTE);
+  const mode=s.whole?'hint':st.mode,mk=out=>{OUT=out;const p=s.whole?buildWhole(s,c):s.survey?buildSurvey(s,c):s.multi?buildMulti(s,c):buildPrompt(s,c);OUT=OUT_DIRECT;return p;},prompt=mk(OUT_DIRECT),pastePrompt=mk(OUT_PASTE);
   if(canAI===false){startPaste(curId,pastePrompt,mode,!!s.multi);return;}
   delete c.pending;
   busy=true;reqId=curId;progN=0;ctl=new AbortController();
@@ -773,17 +876,19 @@ function pdfHtml(s,fb){
   '.pd .pfill{color:#c8102e;font-weight:700;border:0;padding:0;background:none}.pd .note{margin-top:20px;padding:10px 12px;background:#f6f2fb;border-radius:6px;font-size:12.5px;color:#444}'+
   '.pd .ok{font-size:12px;font-weight:700;border:1.5px solid #0a7c6b;color:#0a7c6b;border-radius:3px;padding:0 5px;margin-right:4px}.pd .ok.p{border-color:#c8102e;color:#c8102e}.pd .ok.n{background:#c8102e;border-color:#c8102e;color:#fff}'+
   '</style>';
-  h+='<h1>小論文批改回饋</h1><p class="meta">'+(st.title.trim()?'篇名：'+esc(st.title.trim())+'　':'')+'段落：'+esc(s.multi?'全篇一致性檢查':s.no+'. '+s.name+'（'+s.zh+'）')+'　投稿類別：英文寫作類　日期：'+date+'　回饋方式：'+(guide?'公式引導':hint?'改寫提示':'修訂對照')+'</p>';
+  h+='<h1>小論文批改回饋</h1><p class="meta">'+(st.title.trim()?'篇名：'+esc(st.title.trim())+'　':'')+'段落：'+esc(s.multi||s.whole?s.name:s.no+'. '+s.name+'（'+s.zh+'）')+'　投稿類別：英文寫作類　日期：'+date+'　回饋方式：'+(guide?'公式引導':hint?'改寫提示':'修訂對照')+'</p>';
+  if(!hint)h+='<div class="note" style="margin:0 0 12px;color:#c8102e;font-weight:700">老師備課用，請勿直接轉交學生：內含改好的句子，比賽規定內文（含改寫）不得以 AI 工具生成。</div>';
   h+='<p class="sum">'+esc(fb.summary)+'</p>';
-  if(Array.isArray(fb.rows)&&fb.rows.length){h+='<h2>逐條對照</h2>'+fb.rows.map((r,i)=>'<div class="pi"><span class="lab">目的'+(i+1)+'：</span>'+esc(r.goal)+'<span class="why">方法：<span class="ok '+(r.methodOk==='對上'?'':r.methodOk==='部分'?'p':'n')+'">'+okt(r.methodOk)+'</span>'+esc(r.method||'找不到對應的方法')+'</span><span class="why">結論：<span class="ok '+(r.conclusionOk==='對上'?'':r.conclusionOk==='部分'?'p':'n')+'">'+okt(r.conclusionOk)+'</span>'+esc(r.conclusion||'找不到對應的結論')+'</span>'+(r.note?'<span class="fix"><b>改法：</b>'+E(r.note)+'</span>':'')+'</div>').join('');
-    if((fb.extras||[]).length)h+='<h2>多出來的內容</h2>'+fb.extras.map(x=>'<div class="pi"><span class="lab">'+esc(x.where)+'：</span>“'+esc(x.text)+'”<span class="why">'+E(x.note)+'</span></div>').join('');}
+  if(s.whole&&(fb.sections||[]).length)h+='<h2>先改哪幾節</h2>'+fb.sections.map(x=>{const n=SEC6.find(y=>y[0]===x.id);return n?'<div class="pi"><span class="ok '+(x.status==='穩固'?'':x.status==='先補'?'n':'p')+'">'+esc(x.status)+'</span><span class="lab">'+n[1]+'</span><span class="why">'+E(x.why)+'</span>'+(x.todo?'<span class="fix"><b>先做：</b>'+E(x.todo)+'</span>':'')+'</div>':'';}).join('');
+  if(Array.isArray(fb.rows)&&fb.rows.length){h+='<h2>逐條對照</h2>'+fb.rows.map((r,i)=>'<div class="pi"><span class="lab">目的'+(i+1)+'：</span>'+esc(r.goal)+'<span class="why">'+ml(s).a+'：<span class="ok '+(r.methodOk==='對上'?'':r.methodOk==='部分'?'p':'n')+'">'+okt(r.methodOk)+'</span>'+esc(r.method||ml(s).ma)+'</span><span class="why">'+ml(s).b+'：<span class="ok '+(r.conclusionOk==='對上'?'':r.conclusionOk==='部分'?'p':'n')+'">'+okt(r.conclusionOk)+'</span>'+esc(r.conclusion||ml(s).mb)+'</span>'+(r.note?'<span class="fix"><b>改法：</b>'+E(r.note)+'</span>':'')+'</div>').join('');
+    if((fb.extras||[]).length)h+='<h2>'+ml(s).ex+'</h2>'+fb.extras.map(x=>'<div class="pi"><span class="lab">'+esc(x.where)+'：</span>「'+esc(x.text)+'」<span class="why">'+E(x.note)+'</span></div>').join('');}
   if((fb.scores||[]).length)h+='<h2>評審向度預估（1 到 5 分，僅供參考）</h2>'+fb.scores.map(x=>{const n=Math.max(0,Math.min(5,parseInt(x.score,10)||0));return '<div class="pi"><span class="lab">'+esc(x.item)+'</span><span class="cells">'+cells(n)+'</span><b>'+n+'</b>'+(n&&n<=2?'　<b style="color:#c8102e">先補這裡</b>':'')+'<span class="why">'+esc(x.reason)+'</span></div>';}).join('');
   if((fb.strengths||[]).length)h+='<h2>做得好的地方</h2>'+fb.strengths.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. '+esc(x.point)+'</span>'+(x.evidence?'<span class="ev">原文：“'+esc(x.evidence)+'”</span>':'')+'<span class="why">'+esc(x.why)+'</span></div>').join('');
   if((fb.issues||[]).length)h+='<h2>問題與改法</h2>'+fb.issues.map((x,i)=>'<div class="pi"><span class="lab">'+(i+1)+'. <span class="lv'+(x.level==='重要'?' hi':'')+'">'+esc(x.level||'建議')+'</span>'+esc(x.title)+'</span>'+(x.evidence?'<span class="ev">原文：“'+esc(x.evidence)+'”</span>':'')+'<span class="why">'+esc(x.problem)+'</span><span class="fix"><b>改法：</b>'+E(x.fix)+'</span></div>').join('');
-  if((fb.revisions||[]).length)h+='<h2>'+(guide?'照公式補這幾步':hint?'改寫提示':'修訂對照（示範）')+'</h2>'+fb.revisions.map(x=>'<div class="pi"><div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(guide?'句型骨架':hint?'改寫提示':'修訂後')+'</h4><div><mark>'+E(x.revised)+'</mark></div></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
+  if((fb.revisions||[]).length)h+='<h2>'+(guide?'照公式補這幾步':hint?'改寫提示':'修訂對照（老師備課用）')+'</h2>'+fb.revisions.map(x=>'<div class="pi"><div class="rv"><div><h4>原文</h4><div class="o">'+esc(x.original)+'</div></div><div><h4>'+(guide?'句型骨架':hint?'改寫提示':'修訂後')+'</h4><div><mark>'+E(x.revised)+'</mark></div></div></div>'+(x.note?'<span class="why">'+esc(x.note)+'</span>':'')+'</div>').join('');
   if((fb.format||[]).length)h+='<h2>格式提醒</h2>'+fb.format.map(x=>'<div class="pi">・'+E(x)+'</div>').join('');
   if(fb.next)h+='<h2>下一步</h2><div class="pi">'+esc(fb.next)+'</div>';
-  h+='<div class="note">分數依「全國高級中等學校小論文寫作比賽」評審要點預估，僅供參考。修訂對照與改寫提示是示範：比賽規定內文（含摘要、改寫、圖表）不得以 AI 工具生成，請理解後用自己的話改寫。紅字［請補：…］是要自己查證補上的資料。</div></div>';
+  h+='<div class="note">分數依「全國高級中等學校小論文寫作比賽」評審要點預估，僅供參考。比賽規定內文（含摘要、翻譯、改寫、圖表）不得以 AI 工具生成，提示只說明方向，句子請自己寫。紅字［請補：…］是要自己查證補上的資料。</div></div>';
   return h;
 }
 async function savePdf(blob,filename){
@@ -803,7 +908,7 @@ async function makePdf(btn){
     await loadH2P();
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     const clean=x=>String(x||'').replace(/[^\p{L}\p{N}]+/gu,'').slice(0,20);
-    const filename='小論文批改回饋_'+clean(s.multi?'全篇一致性':s.name)+(clean(st.title)?'_'+clean(st.title):'')+'.pdf';
+    const filename='小論文批改回饋_'+clean(s.multi?ml(s).file:s.name)+(clean(st.title)?'_'+clean(st.title):'')+(fb.mode==='full'?'_老師備課用':'')+'.pdf';
     const blob=await window.html2pdf().set({margin:[12,12,14,12],image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.pi']}}).from(pdfHtml(s,fb),'string').outputPdf('blob');
     const r=await savePdf(blob,filename);
     msg(r==='saved'?'已下載：'+filename:r==='declined'?'已取消下載。':'這個視窗不能下載檔案，請在瀏覽器分頁開啟批改室再試。');
@@ -830,13 +935,22 @@ document.querySelectorAll('input[name=mode]').forEach(r=>r.addEventListener('cha
 $('#go').addEventListener('click',run);
 $('#stop').addEventListener('click',()=>{if(ctl)ctl.abort();});
 [['mGoal','goal'],['mMeth','meth'],['mConc','conc']].forEach(([id,k])=>$('#'+id).addEventListener('input',()=>{sec(curId)[k]=$('#'+id).value;mquick();save();}));
-$('#clr').addEventListener('click',()=>{if(busy&&reqId===curId)return;st.secs[curId]=blank();save();load();$(BY[curId].multi?'#mGoal':'#txt').focus();});
+$('#clr').addEventListener('click',()=>{if(busy&&reqId===curId)return;const c=sec(curId),b=$('#clr');
+  const has=[c.txt,c.ex,c.model,c.goal,c.meth,c.conc].some(x=>(x||'').trim())||c.fb||c.pending;
+  if(has&&!clrArm){clrArm=true;b.textContent='確定清空？再按一次';b.classList.add('arm');status('會刪掉這裡貼的內容和批改結果，無法復原。');
+    clearTimeout(clrT);clrT=setTimeout(()=>{if(clrArm)load();},6000);return;}
+  clearTimeout(clrT);st.secs[curId]=blank();save();load();status('已清空。');$(BY[curId].multi?'#mGoal':'#txt').focus();});
 $('#out').addEventListener('click',e=>{
   const c=sec(curId);
   if(e.target.id==='cpP'&&c.pending){const b=e.target;copyText(c.pending.prompt).then(ok=>{if(ok){b.textContent='已複製';setTimeout(()=>{b.textContent='複製批改指令'},2000);}else{const t=$('#pText');t.closest('details').open=true;t.focus();t.select();b.textContent='請手動複製下方文字';}});return;}
   if(e.target.id==='showFb'&&c.pending){const raw=$('#paste').value.trim();if(!raw){$('#pErr').textContent='請先貼上 Claude 的回覆。';return;}
-    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent='讀不到批改內容。請按 Claude 回覆中程式碼區塊的複製按鈕，整段貼上；如果 Claude 還沒寫完，請等它寫完再複製。';return;}
+    let fb;try{fb=parseFb(raw);}catch(err){$('#pErr').textContent=PERR[err.message]||PERR.badjson;return;}
     if(c.pending.multi&&!Array.isArray(fb.rows))fb.rows=[];fb.mode=c.pending.mode;c.fb=fb;delete c.pending;save();load();status('批改完成。');return;}
+  if(e.target.dataset.goto){const id=e.target.dataset.goto,i=SEC6.findIndex(x=>x[0]===id),part=split6(c.txt)[i],d=sec(id),free=!(d.txt||'').trim()||d.txt===SAMPLE_TXT;let m='';
+    if(part&&free){st.secs[id]=Object.assign(blank(),{txt:part});save();m='已把全文的「'+BY[id].name+'」帶過來，可以直接批改。';}
+    else if(!free)m=d.txt.trim()===part?'':'這一節原本就有內容，沒有覆蓋。要換成全文裡的版本，請先清空這一節，再從整篇健檢進來。';
+    else m='全文裡找不到這一節的標題，請自己貼上這一節。';
+    location.hash=id;setTimeout(()=>{status(m);$('#secT').scrollIntoView({block:'start'});},60);return;}
   if(e.target.classList.contains('pdfBtn')){makePdf(e.target);return;}
   if(e.target.id!=='cp')return;const fb=sec(curId).fb;if(!fb)return;const b=e.target;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='複製回饋'},1800)};
