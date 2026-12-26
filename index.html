@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>草屯商工-小論文批改室</title>
-<meta name="description" content="給高中職老師用的小論文批改工具：選擇商業類或工程技術類，依全國高級中等學校小論文寫作比賽評審要點批改學生的每一節。">
+<meta name="description" content="商業類、工程技術類、英文寫作類小論文批改。可選 Gemini Nano 一鍵判讀或 Claude 複製貼上。">
 <script>
 // 舊網址相容：以前的 /essay/#method 這類連結，自動導到商業類同一節
 (function(){var h=location.hash.slice(1);
-if(/^(intro|literature|method|analysis|conclusion|references|consistency)$/.test(h))location.replace('business/#'+h);})();
+if(/^(whole|intro|literature|method|analysis|conclusion|references|consistency|survey)$/.test(h))location.replace('business/#'+h);})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,43 +42,69 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
 .note{margin-top:32px;font-size:14px;color:var(--mut);max-width:62em}
 .note a{color:inherit}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.paths{display:grid;gap:18px 28px;grid-template-columns:1fr 1fr;padding:16px 0;margin-top:20px;border-block:1px solid var(--line)}
+.paths span{display:block;color:var(--mut);font-size:15px;line-height:1.65}
+.paths+.pick{margin-top:24px}
+.teacher h2 a{color:inherit;text-decoration:none}
+.teacher h2 a:hover{text-decoration:underline}
+.teacher .actions{display:grid;gap:9px;margin-top:auto;padding-top:10px}
+.teacher .actions a{display:block;color:var(--c);background:var(--bg);border:1px solid var(--c);border-radius:9px;text-decoration:none;font-weight:700;line-height:1.55;text-align:center;padding:9px}
+.teacher .actions a:first-child,.teacher .actions a:hover{background:var(--c);color:var(--bg)}
+.teacher .actions a:hover{text-decoration:underline;text-underline-offset:4px}
+.teacher a:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.path-note{margin-top:20px}
+@media(max-width:660px){.paths{grid-template-columns:1fr;gap:12px}.teacher{padding:20px}.teacher .actions{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.teacher .actions a{font-size:14px;padding:10px 2px}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>草屯商工-小論文批改室</h1>
   <p class="by">劉如雯老師設計</p>
-  <p class="lead">老師專用｜選學生投稿的類別，可以貼全文做整篇健檢，或選一節細改，依「全國高級中等學校小論文寫作比賽」評審要點批改：先講有根據的優點，再講問題和改寫提示。</p>
+  <p class="lead">老師專用｜選擇論文類別和批改方式，進入後也能隨時切換。</p>
+  <div class="paths">
+    <div><strong>Gemini 一鍵判讀</strong><span>支援的電腦版 Chrome 可免費使用內建 Gemini Nano。貼上稿件，按一下就能看評語。</span></div>
+    <div><strong>Claude 複製貼上</strong><span>複製批改指令，貼到 Claude 對話，再把回覆貼回批改室整理。</span></div>
+  </div>
   <div class="pick p3">
-    <a class="card biz" href="business/">
-      <h2>商業類</h2>
+    <article class="card teacher biz">
+      <h2><a href="business/">商業類</a></h2>
       <p>行銷、消費者行為、企業經營、會計財務、電子商務、創業等題目。</p>
       <ul>
         <li>問卷、訪談、SWOT、4P、IPA 等分析工具的檢查</li>
         <li>附 978 篇商業類特優、優等作品的統計</li>
       </ul>
-      <span class="go">進入商業類批改室 →</span>
-    </a>
-    <a class="card eng" href="engineering/">
-      <h2>工程技術類</h2>
+      <div class="actions">
+        <a href="business/?via=gemini" aria-label="商業類 Gemini 一鍵判讀">Gemini 一鍵判讀</a>
+        <a href="business/?via=claude" aria-label="商業類 Claude 複製貼上">Claude 複製貼上</a>
+      </div>
+    </article>
+    <article class="card teacher eng">
+      <h2><a href="engineering/">工程技術類</a></h2>
       <p>設計並製作裝置或系統再測試，或比較變因的實驗，例如高齡智慧產品、輔具、物聯網裝置。</p>
       <ul>
         <li>設計依據、測試數據、設計歷程、使用者實測與問卷的檢查</li>
         <li>附 600 篇工程技術類特優、優等作品的統計</li>
       </ul>
-      <span class="go">進入工程技術類批改室 →</span>
-    </a>
-    <a class="card en" href="english/">
-      <h2>英文寫作類</h2>
+      <div class="actions">
+        <a href="engineering/?via=gemini" aria-label="工程技術類 Gemini 一鍵判讀">Gemini 一鍵判讀</a>
+        <a href="engineering/?via=claude" aria-label="工程技術類 Claude 複製貼上">Claude 複製貼上</a>
+      </div>
+    </article>
+    <article class="card teacher en">
+      <h2><a href="english/">英文寫作類</a></h2>
       <p>用英文撰寫的小論文，題目多是教育、社會議題、心理、文學與語言，約 7 成用問卷。</p>
       <ul>
         <li>回饋用中文說明，保留學生原本的英文程度；可檢查問卷設計</li>
         <li>檢查中式英文、時態、引註與參考文獻格式，貼上就先做格式快篩</li>
         <li>附 464 篇英文寫作類得獎作品的統計</li>
       </ul>
-      <span class="go">進入英文寫作類批改室 →</span>
-    </a>
+      <div class="actions">
+        <a href="english/?via=gemini" aria-label="英文寫作類 Gemini 一鍵判讀">Gemini 一鍵判讀</a>
+        <a href="english/?via=claude" aria-label="英文寫作類 Claude 複製貼上">Claude 複製貼上</a>
+      </div>
+    </article>
   </div>
+  <p class="note path-note">Gemini 判讀會在電腦上處理稿件及翻譯，首次使用可能要下載模型。手機或不支援的裝置可用 Claude，或選「一鍵本機初判」檢查文字和數據。請對照<a href="https://www.pshs.ntct.edu.tw/ischool/rfile/9f08f48c10c49855e4ed7eefa2d5d0f5#page=21" target="_blank" rel="noopener noreferrer">競賽評審表</a>和原稿確認。</p>
   <section class="sp" aria-labelledby="spH">
     <h1 id="spH">小論文引導室</h1>
     <p class="lead">學生用｜不用登入、沒有 AI。照特優作品整理出的寫作公式，一步一步用自己的話寫，邊寫邊自我檢查，寫完交給老師批改。</p>
@@ -119,7 +145,7 @@ h1{font-size:clamp(36px,6vw,56px);font-weight:900}
 <h2>商業小論文五階段審核</h2>
 <p>老師用｜檢查選題、問卷數據、理論與策略、實作展示及商業價值。請先移除學生個資，再將論文交給選用的 AI。</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap">
-<button id="copyAI" style="font:inherit;background:var(--ink);color:var(--bg);border:none;border-radius:8px;padding:10px 16px;cursor:pointer">複製 Gemini／Claude 指令</button>
+<button id="copyAI" style="font:inherit;background:var(--ink);color:var(--bg);border:none;border-radius:8px;padding:10px 16px;cursor:pointer">複製五階段審核指令</button>
 <a style="padding:10px;color:var(--eng)" href="downloads/review-business-paper.txt" download>下載通用指令 TXT</a>
 <a style="padding:10px;color:var(--eng)" href="downloads/review-business-paper.zip" download>下載 ChatGPT 技能 ZIP</a></div>
 <span id="msgAI" role="status"></span>
@@ -162,7 +188,7 @@ try{await navigator.clipboard.writeText(box.value);msg.textContent='已複製。
 catch{box.parentElement.open=true;box.focus();box.select();msg.textContent='已選取指令，請手動複製。'}
 }
 </script></section>
-  <p class="note">三個批改室的草稿分開存放在這台裝置的瀏覽器裡，不會互相蓋掉。批改的用量算在老師自己的 Claude 帳號。使用說明請見 <a href="https://github.com/lrw-crypto/essay#readme">README</a>。比賽規定內文（含翻譯、改寫）不得以 AI 工具生成，所以批改預設只給改寫提示，句子要由學生自己寫。</p>
+  <p class="note">三個批改室的草稿分開存放在這台裝置的瀏覽器裡，不會互相蓋掉。離開共用電腦前請清空草稿與篇名。使用 Claude 前，請確認可提供稿件並移除學生個資。使用說明請見 <a href="https://github.com/lrw-crypto/essay#readme">README</a>。比賽規定內文（含翻譯、改寫）不得以 AI 工具生成，所以批改預設只給改寫提示，句子要由學生自己寫。</p>
 </main>
 </body>
 </html>
